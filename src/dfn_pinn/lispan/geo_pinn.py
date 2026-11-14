@@ -17,8 +17,10 @@ dY/dy = Y_i / L_cat (cathode) and (1 - Y_i) / L_sep (separator).  The salt devia
 c = c0 exp(s(z) dev) with |dev| < 1, because dense cathodes concentrate the salt up to ~2x as Li2S fills the pores
 (FV, f = 5) and thick ones polarize it; s(z) is a physics estimate of the largest |ln c / c0|.
 
-Window: ln(r t_cut) = P6(ln r, theta_hat) [the v3 window, kept] + C_d(ln r, theta_hat, gamma_hat) fitted on the v5 FV
-design (scripts/lispan_geo_design.py).
+Window: ln(r t_cut) as a function of (rate feature, theta_hat, gamma_hat), fitted on the v5 FV design
+(scripts/lispan_geo_design.py).  Two kinds: "mlp" (default since 2026-11-14: a small tanh network 8-32-32-1, max error
+~2 % over the 6569 design points, 1.5 % on held-out interior points) and "poly" (v3 window P6 + a polynomial correction
+in all inputs; held-out max 8 % at degree 4, too coarse where the discharge reaches the full 1254 mAh/g S).
 """
 
 from dataclasses import dataclass
@@ -43,12 +45,29 @@ def network_params(p: LiSPANParams) -> LiSPANParams:
     return polyolefin_cell(p, L_REF_UM, 1.0)
 
 
+def window_mlp_numpy(window, X):
+    """ln(r t_cut) of the MLP window for normalized inputs X (n, 8) = (rate feature, theta_hat, gamma_hat)."""
+    h = np.asarray(X, float)
+    W = window["layers"]
+    for i in range(0, len(W) - 2, 2):
+        h = np.tanh(h @ np.asarray(W[i]).T + np.asarray(W[i + 1]))
+    return h @ np.asarray(W[-2]).T + np.asarray(W[-1])
+
+
+def rate_norm(rate, rate_min, rate_max):
+    return 2.0 * (np.log(rate) - math.log(rate_min)) / (math.log(rate_max) - math.log(rate_min)) - 1.0
+
+
 def geo_window_t_end(window, spec, geo_spec, rate, chem_values, geo_values, fraction):
     th = normalize(spec, chem_values).reshape(1, -1)
     g = normalize(geo_spec, geo_values).reshape(1, -1)
-    x = np.log([rate])
-    y = window_features(x, th, window["degree_base"]) @ np.asarray(window["coef_base"])
-    y = y + window_features(x, np.column_stack([th, g]), window["degree"]) @ np.asarray(window["coef"])
+    if window.get("kind", "poly") == "mlp":
+        X = np.column_stack([[rate_norm(rate, window["rate_min"], window["rate_max"])], th, g])
+        y = window_mlp_numpy(window, X).reshape(-1)
+    else:
+        x = np.log([rate])
+        y = window_features(x, th, window["degree_base"]) @ np.asarray(window["coef_base"])
+        y = y + window_features(x, np.column_stack([th, g]), window["degree"]) @ np.asarray(window["coef"])
     return fraction * float(np.exp(y)[0]) / rate
 
 
@@ -76,10 +95,18 @@ class LiSPANGeoPINN(LiSPANChemPINN):
         self.fourier_t, self.fourier_period = int(fourier_t), float(fourier_period)
         self.short_t = tuple(float(s) for s in short_t)
         self.ic_tau_s = float(ic_tau_s)
-        self.window = {k: window[k] for k in ("coef_base", "degree_base", "coef", "degree")}
-        self.window_deg_base, self.window_deg = int(window["degree_base"]), int(window["degree"])
-        self.register_buffer("window_coef", torch.as_tensor(window["coef_base"], dtype=torch.float64))
-        self.register_buffer("window_corr", torch.as_tensor(window["coef"], dtype=torch.float64))
+        self.window_kind = window.get("kind", "poly")
+        if self.window_kind == "mlp":
+            self.window = {k: window[k] for k in ("kind", "layers", "rate_min", "rate_max")}
+            self.register_buffer("window_coef", torch.zeros(1, dtype=torch.float64))     # unused (parent's cache key)
+            for i, a in enumerate(window["layers"]):
+                self.register_buffer(f"window_l{i}", torch.as_tensor(a, dtype=torch.float64))
+            self.n_window_layers = len(window["layers"])
+        else:
+            self.window = {k: window[k] for k in ("coef_base", "degree_base", "coef", "degree")}
+            self.window_deg_base, self.window_deg = int(window["degree_base"]), int(window["degree"])
+            self.register_buffer("window_coef", torch.as_tensor(window["coef_base"], dtype=torch.float64))
+            self.register_buffer("window_corr", torch.as_tensor(window["coef"], dtype=torch.float64))
         self._t_end_cache = {}
         self.register_buffer("chem_lo", torch.as_tensor([s["lo"] for s in self.chem_inputs], dtype=torch.float64))
         self.register_buffer("chem_hi", torch.as_tensor([s["hi"] for s in self.chem_inputs], dtype=torch.float64))
@@ -137,6 +164,15 @@ class LiSPANGeoPINN(LiSPANChemPINN):
         r = z[:, :1]
         x = torch.log(r)
         th = self.theta_hat(z)
+        if self.window_kind == "mlp":
+            w = self.window
+            xr = 2.0 * (x - math.log(w["rate_min"])) / (math.log(w["rate_max"]) - math.log(w["rate_min"])) - 1.0
+            h = torch.cat([xr, th, self.gamma_hat(z)], dim=1)
+            for i in range(0, self.n_window_layers - 2, 2):
+                h = torch.tanh(h @ getattr(self, f"window_l{i}").to(z.dtype).T + getattr(self, f"window_l{i + 1}").to(z.dtype))
+            y = h @ getattr(self, f"window_l{self.n_window_layers - 2}").to(z.dtype).T + \
+                getattr(self, f"window_l{self.n_window_layers - 1}").to(z.dtype)
+            return self.window_fraction * torch.exp(y) / r
         y = window_features_torch(x, th, self.window_deg_base) @ self.window_coef.to(z.dtype).view(-1, 1)
         y = y + window_features_torch(x, torch.cat([th, self.gamma_hat(z)], dim=1), self.window_deg) @ \
             self.window_corr.to(z.dtype).view(-1, 1)
@@ -494,5 +530,5 @@ def load_geo_model(checkpoint, device="cpu"):
 
 
 __all__ = ["LiSPANGeoPINN", "GeoTrainConfig", "GeoSampler", "geo_residuals", "evaluate_geo", "build_geo_model",
-           "load_geo_model", "warm_start_from_chem", "network_params", "geo_window_t_end", "geo_vector", "Y_INTERFACE",
+           "load_geo_model", "warm_start_from_chem", "network_params", "geo_window_t_end", "window_mlp_numpy", "geo_vector", "Y_INTERFACE",
            "SEP_POLYOLEFIN"]

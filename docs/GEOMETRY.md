@@ -2,8 +2,8 @@
 
 Status 2026-11-03 (night): step 0 (how much the network's fixed geometry biases the fitted parameters) done; real-cell
 resistance conversion added; step 1 (which geometry inputs are needed) done; network v5 (cathode thickness and SPAN
-scale factor as inputs, polyolefin separator fixed) IMPLEMENTED and smoke-tested, NOT trained: its FV design (window)
-and training run on Grace.
+scale factor as inputs, polyolefin separator fixed) IMPLEMENTED and smoke-tested; FV design done on Grace and window
+fitted (2026-11-14); NOT trained yet.
 
 ## The problem
 
@@ -150,9 +150,16 @@ coordinate with the interface fixed at Y = 0.8 (chain-rule factors in the residu
 dense cathodes concentrate the salt up to ~2x as Li2S fills the pores (FV at f = 5: 650 - 2090 mol/m3), s(z) a physics
 estimate.  Residual names and groups are those of v4 (`geo_residuals`), so the v4 training loop and recipe are reused.
 
-**Window:** ln(r t_cut) = P6 (the v3 window, kept) + a polynomial correction in (ln r, theta_hat, gamma_hat).  On the
-first 108 FV points of the design the v3 window alone is off by -6.5 to +12.7 % (worst: 200 um at 3 C); a degree-2
-correction brings it to 3.4 % (held out 8 %, few points).  The full design picks the degree by held-out error.
+**Window (fitted 2026-11-14 on the full Grace design, 6569 runs, all reached the cut-off):** the polynomial form
+(v3 window P6 + correction) was not good enough - v3 alone 16.2 %, correction degree 2 / 3 / 4: held-out max 12.0 /
+9.3 / 8.2 % (Grace output).  The worst points are not transport-limited: 28 % of the runs end at the full 1254 mAh/g S
+(low rates), a kink in ln(r t_cut) that low-degree polynomials smear.  Replaced by a small tanh network 8-32-32-1
+(inputs: normalized ln r, theta_hat, gamma_hat; L-BFGS on all points; `lispan_geo_design.py fit --window mlp`, the
+default): max 2.41 % and rms 0.10 % over all 6569 points; 3 random 80/20 splits: held-out interior max 1.08-1.64 %,
+held-out box corners (pure extrapolation when left out) 3.5-6.9 %.  Window fraction kept at 0.95 (the fit would allow
+0.967); on the 96 evaluation references the window ends at 94.7-95.1 % of the FV cut-off (the degree-2 polynomial on
+108 points: 91-98.5 %).  `configs/lispan_geo_design_v5.json` holds the network weights; the PINN evaluates it in torch
+(test: numpy and torch versions agree to 1e-10).
 
 **FV design** (`scripts/lispan_geo_design.py`): corners of the 7-d box (128), centre, Latin hypercube of 900 -> 986
 conditions inside the loading limit x 7 rates inside the transport domain = 6569 discharges, ~6 s each (~11 CPU h):
@@ -178,8 +185,8 @@ loading take a typical 1.5 +- 0.7 mg S/cm2 the same way.  Glass-fibre and solid-
 
 ## Next steps
 
-1. Owner on Grace: `sbatch slurm/lispan_geo_design_array.slrm` (~30 min), `python scripts/lispan_geo_design.py fit`,
-   copy `configs/lispan_geo_design_v5.json` back; check the window error; then `sbatch slurm/lispan_geo_array.slrm`.
+1. DONE 2026-11-14: design array on Grace (6569 runs), window fitted in the sandbox (MLP).  Next on Grace: pull the
+   design JSON and `sbatch slurm/lispan_geo_array.slrm`.
 2. Meanwhile: geometry in the two-curve tool (TwoCurveFit with geometry, prior / spread on f) and in
    `lispan_spandb_fit.py` (per-cell loading, thickness, separator flag).
 3. After training: gate, known-truth test with v5 at the step-0 geometries, SPAN-DB refit, comparison with v4.

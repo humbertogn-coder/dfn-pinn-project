@@ -100,7 +100,7 @@ def main():
     log(f"design {design_path.name}: chemistry " + ", ".join(f"{s['name']} [{s['lo']:.3g}, {s['hi']:.3g}]" for s in cfg.chem_inputs)
         + "; geometry " + ", ".join(f"{s['name']} [{s['lo']:.3g}, {s['hi']:.3g}]" for s in cfg.geo_inputs)
         + f"; rates [{cfg.rate_min:g}, {cfg.rate_max:g}] C; separator L {params.L_sep * 1e6:.0f} um porosity "
-        f"{params.eps_e_sep:.2f} beta {params.beta_sep:g}; window correction degree {window['degree']} (max "
+        f"{params.eps_e_sep:.2f} beta {params.beta_sep:g}; window {window.get('kind', 'poly')} (max "
         f"{100 * window['max_rel_err']:.2f} %, held out {100 * window['holdout_max_rel_err']:.2f} %, {window['n_samples']} FV runs)")
     cases = {} if args.no_eval else load_cases(design, log)
     for cid, c in sorted(cases.items()):
@@ -115,7 +115,7 @@ def main():
         src = Path(cfg.init_from)
         info = warm_start_from_chem(model, src if src.is_absolute() else ROOT / src)
         log(f"warm start from {cfg.init_from}: {info['layers']} layers (step {info['rate_step']}); geometry columns zero")
-    _, history, evals = train_rate(cfg, params, window["coef_base"], run_dir, refs=cases, log=log, resume=resume, model=model,
+    _, history, evals = train_rate(cfg, params, window.get("coef_base", [0.0]), run_dir, refs=cases, log=log, resume=resume, model=model,
                                    sampler_factory=GeoSampler, residual_fn=geo_residuals,
                                    evaluate_fn=evaluate_geo if cases else (lambda m, r: {}),
                                    score_fn=(lambda ev: ev["V_rmse_select_mV"]) if cases else None,

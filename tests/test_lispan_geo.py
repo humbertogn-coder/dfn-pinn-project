@@ -100,3 +100,20 @@ def test_residuals_and_gradients_finite():
     loss.backward()
     assert torch.isfinite(loss)
     assert all(torch.isfinite(q.grad).all() for q in m.parameters() if q.grad is not None)
+
+
+def test_mlp_window_numpy_matches_torch():
+    design = ROOT / "configs" / "lispan_geo_design_v5.json"
+    if not design.exists():
+        pytest.skip("design JSON not fitted")
+    d = json.loads(design.read_text())
+    if d["window"].get("kind") != "mlp":
+        pytest.skip("polynomial window")
+    from dfn_pinn.lispan.geo_pinn import geo_window_t_end
+    p = network_params(replace(LiSPANParams(), c_DL=1e-6, Z_CC=0.0, reversible=(True, False, False)))
+    cfg = GeoTrainConfig(inventory_hard=True, dtype="float64")
+    m = build_geo_model(cfg, p, d["window"]).to(torch.float64)
+    for rate, chem, geo in ((0.1, [0.0] * 5, [math.log(30.0), 2.0]), (2.0, [0.1, -0.1, 0.2, 0.5, 1.0], [math.log(60.0), 4.0])):
+        te_np = geo_window_t_end(d["window"], d["spec"], d["geo_spec"], rate, chem, geo, cfg.window_fraction)
+        te_t = float(m.t_end(m.make_z(rate, chem, 1, geo)))
+        assert te_t == pytest.approx(te_np, rel=1e-10)

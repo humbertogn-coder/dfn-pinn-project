@@ -11,9 +11,12 @@ Conditions z = (rate, 5 chemistry inputs of the v2/v3 box, ln L_cat, f) with the
     # 3. evaluation references (40/20 cells; sharded too):
     python scripts/lispan_geo_design.py refs --out configs/lispan_geo_design_v5.json --shard 0 --nshards 8
 
-Window: ln(r t_cut) = P6(ln r, theta_hat) + C_d(ln r, theta_hat, gamma_hat), where P6 is the degree-6 window of the v3
-chemistry design (glass-fibre reference cell) kept as it is and C_d a degree-d polynomial correction fitted here
-(gamma_hat = normalized ln L_cat and f); d is chosen by the error on held-out points.
+Window (--window, default mlp): ln(r t_cut) of the 6569 FV runs as a function of (rate feature, theta_hat, gamma_hat)
+fitted by a small tanh network 8-32-32-1 (L-BFGS, all points; cross-validation on 3 random 80/20 splits reports the
+held-out error separately for interior points and for the 7-d box corners, which are pure extrapolation when held out).
+Result 2026-11-14: max 2 % over all points, held-out interior <= 1.5 %, rms 0.1-0.3 %.  The alternative "poly" (v3
+window P6 + a degree-d polynomial correction) reached only 8 % held out at degree 4: about 28 % of the runs end at the
+full 1254 mAh/g S, a kink that low-degree polynomials cannot follow.
 """
 
 import argparse
@@ -147,6 +150,57 @@ def window_predict(coef_base, deg_base, coef_corr, deg_corr, r, th, g):
     return np.exp(y) / r
 
 
+def fit_mlp_window(Xn, y, width=32, seed=0, max_iter=4000):
+    """tanh MLP (inputs -> width -> width -> 1) fitted by L-BFGS to y; returns the layers as nested lists."""
+    import torch
+    torch.manual_seed(seed)
+    X = torch.as_tensor(Xn, dtype=torch.float64)
+    Y = torch.as_tensor(y, dtype=torch.float64).view(-1, 1)
+    net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], width), torch.nn.Tanh(), torch.nn.Linear(width, width),
+                              torch.nn.Tanh(), torch.nn.Linear(width, 1)).double()
+    with torch.no_grad():
+        net[-1].bias.fill_(float(Y.mean()))
+    opt = torch.optim.LBFGS(net.parameters(), max_iter=max_iter, history_size=50, line_search_fn="strong_wolfe",
+                            tolerance_grad=1e-12, tolerance_change=1e-14)
+
+    def closure():
+        opt.zero_grad()
+        loss = ((net(X) - Y) ** 2).mean()
+        loss.backward()
+        return loss
+    opt.step(closure)
+    return [t.detach().numpy().tolist() for layer in (net[0], net[2], net[4]) for t in (layer.weight, layer.bias)]
+
+
+def cmd_fit_mlp(a, spec, good, samples, r, th, g, tc):
+    from dfn_pinn.lispan.geo_pinn import rate_norm, window_mlp_numpy
+    Xn = np.column_stack([rate_norm(r, min(RATES), max(RATES)), th, g])
+    y = np.log(r * tc)
+    corner = (np.abs(np.column_stack([th, g])) > 0.999).all(axis=1)
+    cv = []
+    for rep in range(3):
+        idx = np.random.default_rng(100 + rep).permutation(len(good)); nt = len(good) // 5
+        te, tr = idx[:nt], idx[nt:]
+        w = {"layers": fit_mlp_window(Xn[tr], y[tr], a.mlp_width, seed=rep)}
+        e = np.exp(window_mlp_numpy(w, Xn).reshape(-1) - y) - 1.0
+        ti, tcn = te[~corner[te]], te[corner[te]]
+        cv.append({"holdout_interior_max": float(np.max(np.abs(e[ti]))),
+                   "holdout_corner_max": float(np.max(np.abs(e[tcn]))) if len(tcn) else 0.0,
+                   "holdout_rms": float(np.sqrt(np.mean(e[te] ** 2)))})
+        print(f"  split {rep}: held-out interior max {100 * cv[-1]['holdout_interior_max']:.2f} %, box corners max "
+              f"{100 * cv[-1]['holdout_corner_max']:.2f} % ({len(tcn)}), rms {100 * cv[-1]['holdout_rms']:.2f} %", flush=True)
+    layers = fit_mlp_window(Xn, y, a.mlp_width, seed=0)
+    w = {"kind": "mlp", "layers": layers, "rate_min": min(RATES), "rate_max": max(RATES)}
+    e = np.exp(window_mlp_numpy(w, Xn).reshape(-1) - y) - 1.0
+    emax, erms = float(np.max(np.abs(e))), float(np.sqrt(np.mean(e ** 2)))
+    hold = max(c["holdout_interior_max"] for c in cv)
+    print(f"  MLP window 8-{a.mlp_width}-{a.mlp_width}-1 on all {len(good)} points: max {100 * emax:.2f} %, rms {100 * erms:.2f} %",
+          flush=True)
+    w.update({"max_rel_err": emax, "rms_rel_err": erms, "holdout_max_rel_err": hold, "cv": cv, "n_samples": len(good),
+              "fraction_1pct_clear": 0.99 / (1 + max(emax, hold)), "width": a.mlp_width})
+    return w
+
+
 def cmd_fit(a):
     spec = check_spec(CHEM_SPECS["v2"])
     samples = load_samples()
@@ -154,6 +208,10 @@ def cmd_fit(a):
     print(f"{len(samples)} samples, {len(good)} reached the cut-off", flush=True)
     r, th, g = features(spec, good)
     tc = np.array([s["t_cut"] for s in good])
+    if a.window == "mlp":
+        window = cmd_fit_mlp(a, spec, good, samples, r, th, g, tc)
+        write_design(a, spec, window, len(samples) - len(good))
+        return
     cb, db = base_window()
     y = np.log(r * tc) - window_features(np.log(r), th, db) @ np.asarray(cb)
     best = None
@@ -180,17 +238,21 @@ def cmd_fit(a):
     base_only = np.exp(-y) - 1.0
     print(f"  base window alone (v3, glass-fibre cell): max {100 * np.max(np.abs(base_only)):.1f} %", flush=True)
     frac = 0.99 / (1 + max(best["max_rel_err"], best["holdout_max_rel_err"]))
+    window = {"kind": "poly", "coef_base": cb, "degree_base": db, "coef": best["coef"], "degree": best["degree"],
+              "max_rel_err": best["max_rel_err"], "rms_rel_err": best["rms_rel_err"],
+              "holdout_max_rel_err": best["holdout_max_rel_err"], "n_samples": len(good), "fraction_1pct_clear": frac}
+    write_design(a, spec, window, len(samples) - len(good))
+
+
+def write_design(a, spec, window, n_failed):
     cases = eval_cases(spec, a.out)
     design = {"spec": spec, "geo_spec": geo_box(), "Z_CC": 0.0, "reversible": [True, False, False], "window_rates": RATES,
               "rate_min": min(RATES), "rate_max": max(RATES), "separator": "polyolefin (geometry.SEP_POLYOLEFIN)",
               "domain": {"theta_max_A_m": 0.03, "loading_max_mg_cm2": 6.0},
-              "window": {"coef_base": cb, "degree_base": db, "coef": best["coef"], "degree": best["degree"],
-                         "max_rel_err": best["max_rel_err"], "rms_rel_err": best["rms_rel_err"],
-                         "holdout_max_rel_err": best["holdout_max_rel_err"], "n_samples": len(good),
-                         "fraction_1pct_clear": frac},
-              "n_samples_failed": len(samples) - len(good), "eval_cases": cases}
+              "window": window, "n_samples_failed": n_failed, "eval_cases": cases}
     Path(a.out).write_text(json.dumps(design, indent=1))
-    print(f"written {a.out}: window fraction keeping 1 % clear {frac:.3f}; {len(cases)} evaluation cases", flush=True)
+    print(f"written {a.out}: window ({window['kind']}) fraction keeping 1 % clear {window['fraction_1pct_clear']:.3f}; "
+          f"{len(cases)} evaluation cases", flush=True)
 
 
 def eval_cases(spec, out):
@@ -256,6 +318,8 @@ def main():
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--degrees", type=int, nargs="*", default=[2, 3, 4])
+    ap.add_argument("--window", choices=["mlp", "poly"], default="mlp")
+    ap.add_argument("--mlp-width", type=int, default=32)
     a = ap.parse_args()
     if a.cmd == "count":
         jobs = all_jobs(a.n_lhs, a.seed)
