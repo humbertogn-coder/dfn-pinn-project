@@ -264,6 +264,22 @@ consistency check, not an independent test.
 The misfit flag fires in 14 of the 26 noisy fits, because rms 4.5-5.6 mV is just above its 5 mV threshold.  The
 threshold assumes measurement noise well below 5 mV.
 
+## Network v5: geometry and the data-informed start (2026-11-19)
+
+- `TwoCurveFit(model, curves, geo={"L_cat_um": ..., "f": ...})` with a v5 checkpoint (`load_geo_model`,
+  `results/lispan_geo_runs/geo_v5_warm_s0/best.pt`): the geometry is given, not fitted; the model C-rate per gram of
+  sulfur is the same as before, the current density is ONE_C r f L / 100 um, so Z_CC is the series resistance per real
+  electrode area.  v4 checkpoints refuse a geometry, v5 checkpoints require one.  `fv_params` / `fv_curve` / `fv_check`
+  build the v5 FV cell (polyolefin separator) when the fit has a geometry.
+- Report: `geo`, `transport_load_A_m` (Theta = I L / porosity^1.5 per curve at the fitted w_S); flags `transport_load`
+  (info, Theta > 0.006: the network's voltage is ~5-20 mV high there, absorbed mostly by Z and d) and `outside_domain`
+  (warn, Theta > 0.03).  Network floor `NETWORK_SD["geo_v5_warm_s0"]` from the v5 known-truth test (docs/GEOMETRY.md).
+- `fit(..., data_start=True)` adds a start at the box centre with w_S = largest capacity of the slowest curve / 1080
+  mAh/g (the SPAN Studio tool's first start) to the n box-centre + Latin-hypercube starts.  Without it, 0.5 + 2 C pairs
+  in v5 cells fell into an alias minimum (w_S ~1.15, step 3 ~150 mV below the data, ~10 mV misfit) from every start.
+- Test: `tests/test_lispan_geo.py::test_two_curve_fit_with_geometry` (geometry required, Z scales with the cell's
+  current density, exact recovery of network-generated curves).
+
 ## Files
 
 - `src/dfn_pinn/lispan/two_curve.py`: Curve, TwoCurveFit (mapping, fit, report with flags, prediction), FV
@@ -274,7 +290,7 @@ threshold assumes measurement noise well below 5 mV.
 - `scripts/lispan_two_curve_synthetic.py`: known-truth test (FV curves of the design's evaluation chemistries at
   interior rates, w_S / d / Z_CC away from nominal, noise-free and noisy).  `--workers 2 --draws 2` took 52 min in
   the sandbox.
-- `tests/test_lispan_two_curve.py`: 5 tests:
+- `tests/test_lispan_two_curve.py`: 6 tests (incl.):
   - ramp inversion;
   - rate mapping and w_S bounds;
   - exact recovery of network-generated curves;

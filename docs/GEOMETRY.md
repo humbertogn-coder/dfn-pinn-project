@@ -134,7 +134,7 @@ Conclusions:
    separator is not (k0_1 -33 %, d +12.5 mV): 1 SPAN-DB cell, flagged instead of modelled.
 4. The chemistry dependence is small (p0 vs litHao within a few mV and ~10 %), as in step 0.
 
-## Network v5 (implemented 2026-11-03, not trained)
+## Network v5 (implemented 2026-11-03, trained 2026-11-18)
 
 **Inputs:** C-rate (per g S, 0.08 - 3 C), the 5 chemistry inputs of the v2 box, ln L_cat (20 - 200 um) and f (1 - 5,
 porosity 0.87 - 0.37).  Separator fixed: 25 um polyolefin, porosity 0.41, beta 2.33 (`geometry.SEP_POLYOLEFIN`).
@@ -183,13 +183,93 @@ thickness when present (then f = loading / (0.767 x L / 100 um), clipped to [1, 
 f = 3 +- 1 (porosity 0.62 +- 0.13) and refit at f = 2 and 4 to add the geometry spread to sd_total; cells without a
 loading take a typical 1.5 +- 0.7 mg S/cm2 the same way.  Glass-fibre and solid-electrolyte cells are flagged.
 
+## Network v5 results (trained 2026-11-14/18 on Grace, analysed 2026-11-19)
+
+**Runs** (Grace array 20528573, one core each, 300 000 steps, 4.0-4.4 days, MaxRSS 1.55-1.74 GB, ~400 SU in total; 0
+rollbacks, 36-38 skipped batches per run; owner folder `_claude_transfer/geo_v5_runs_20261119.tgz`, md5 f5f42e01...;
+code = commit 18fdac4).  Errors vs the FV references, rms outside the voltage cliffs, `best.pt`:
+
+| run | select (24) | test (72) | worst test | cliff shift |
+|---|---|---|---|---|
+| geo_v5_warm_s0 (step 285 000) | 0.64 mV | 4.52 mV | 21.8 mV | 0.24 % |
+| geo_v5_warm_s1 | 0.66 | 4.68 | 23.2 | 0.23 % |
+| geo_v5_s0 (scratch) | 0.90 | 8.25 | 35.9 | 0.43 % |
+| geo_v5_s1 (scratch) | 0.93 | 7.95 | 34.7 | 0.39 % |
+
+`final.pt` gives the same numbers within 0.1 mV.  The warm starts from chem_v4_warm_salt_s0 halve the test error.  The
+proposed gate (test mean < 2 mV, every test case < 5 mV) is NOT met; the cliff criterion (< 1 %) is.
+
+**Where the error is** (`report/geometry/make_v5_figures.py` -> `figures/v5_errors.png`): it depends on the cell and the
+current, almost not on the chemistry.  geo_v5_warm_s0, median over the 8 chemistries, at 0.1 / 0.5 / 2 C: 30 um f 2
+0.16 / 0.15 / 0.23 mV; 100 um f 1.5 0.16 / 0.23 / 2.75; 60 um f 4 0.31 / 2.06 / 11.2; 140 um f 3 0.49 / 3.94 / 20.7.
+As a function of the salt-transport load Theta = I L / porosity^1.5: <= 0.5 mV for Theta <= 0.0012 A/m, 2-4 mV at
+0.002-0.006, ~11 mV at 0.008, ~21 mV at 0.024 (domain limit 0.03).  Along the discharge it is a near-constant offset
+(network voltage too high: p0 at 140 um f 3, 2 C: +15 to +25 mV over the whole curve), like a missing series resistance
+of ~2-2.5 Ohm cm2 in the dense / thick cells: the network under-represents the electrolyte polarization at high
+transport load (as v4 at 3 C, ~10 %).  The salt residuals dominate the final loss (salt_c ~0.14, salt_s ~0.09,
+salt_total ~0.3) and the test error falls only slowly late in training (warm s0: 5.1 mV at 145 000, 4.5 at 285 000;
+scratch runs flat at ~8.3 from ~165 000) while the select error keeps falling, so a longer run would gain little.  The
+select cases (p0-p3 on the two light cells) hide this: they are all at Theta <= 0.0041.
+
+**SPAN-DB cells** (fastest calibration current, loading reported, f = 3 assumed, 107 cells): Theta median 0.0017,
+10-90 % 0.0003-0.008; 41 % <= 0.0012, 76 % <= 0.004, 90 % <= 0.008, 1 cell above 0.03 (Shi 2023 C2, 5.2 mg S/cm2);
+well-described cells median 0.0012, 90 % <= 0.0054.  Most literature fits are therefore in the region where v5 is
+within ~1-3 mV of the solver.
+
+**Known-truth test** (`scripts/lispan_geo_known_truth.py` -> `results/lispan/geometry/known_truth_v5_0.2+2.json`,
+figure `figures/v5_known_truth.png`; 34 min on 2 workers): FV curves of 4 known chemistries (p0, litHao, litChen,
+litSpan300) in 5 polyolefin cells (100 um f 1, 30 um f 2, 67 um f 3, 75 um f 4, 140 um f 3; 0.46-3.22 mg S/cm2), truth
+w_S 1, d 0, Z 20 Ohm cm2, fitted at 0.2 + 2 C like SPAN-DB cells (8 starts, 80 points to 0.9 q_end), blind 0.5 and 1 C.
+The same curves were fitted with v5 and the true geometry, v5 with the right loading but f = 3 (L from the loading),
+and v4.  Noise-free errors (rms over the 20 fits; v4 Z converted to the real cell with `z_cell`):
+
+| | U0_1 | U0_2 | U0_3 | k0_1 | b_12 | w_S | Z (real cell) | misfit | blind |
+|---|---|---|---|---|---|---|---|---|---|
+| v5, true geometry | 1.5 mV | 2.0 mV | 4.6 mV | 3.7 % | 0.64 % | 0.15 % | 2.2 Ohm cm2 | 0.1-2.0 mV | <= 2.4 mV |
+| v5, loading only (f = 3) | 3.3 | 1.9 | 5.2 | 6.7 % | 1.0 % | 0.13 % | 5.8 | 0.3-2.0 | <= 1.4 |
+| v4 (fixed test cell) | 12.7 | 16.0 | 51.7 | 74 % | 1.9 % | 3.3 % | 13.5 | 2.6-16.9 | <= 15.7 |
+
+Per cell (mean of the 4 chemistries, fitted - true): v4 shifts dU0_2 by -8.5 mV (67 um f 3), -15.0 mV (75 um f 4) and
+-9.4 mV (140 um f 3), k0_1 by -17 / -29 / -22 % (step 0 reproduced), and fails on the thin, light cell (30 um f 2,
+0.46 mg S/cm2: misfit 16 mV, Z at 0, dU0_2 +24 mV, k0_1 +151 %: its own glass-fibre test cell is already more resistive
+than the whole thin cell; a rerun with the data-informed start below gave the same).  v5 with the true geometry: mean
+dU0_2 within -0.0 to +1.2 mV and k0_1 within -1 to +5 % in every cell; the high-load network offset goes into Z
+(+2.4 to +3.1 Ohm cm2 in the 100 / 75 / 140 um cells) and d (+2.6 mV at 140 um).  v5 with only the loading (true f = 1 /
+2 / 4, f = 3 assumed): dU0_2 +5.7 / +2.8 / -5.3 mV and k0_1 +9 / +3 / -10 %, but d moves the other way, so the
+absolute U0_2 stays within ~3 mV; Z +12.6 Ohm cm2 when the true cathode is the open f = 1 cell.
+
+**Network floor:** `NETWORK_SD["geo_v5_warm_s0"]` in `two_curve.py` = the rms of the v5-true fits (w_S 0.15 %, dU0_2
+1.1 mV, dU0_3rel2 3.45, b_12 0.64 %, b_3 0.47 %, k0_1 3.7 %, d 1.5 mV, Z 2.2 Ohm cm2): v4-like, from 20 fits in 5 cells
+(v4's floor: 10 chemistries in one cell).
+
+**Tool changes (2026-11-19):** `TwoCurveFit(..., geo={'L_cat_um', 'f'})` for v5 (geometry given, not fitted; Z per
+real electrode area; `fv_params` / `fv_curve` / `fv_check` build the v5 cell), report keys `geo` and
+`transport_load_A_m`, flags `transport_load` (info, Theta > 0.006) and `outside_domain` (warn, Theta > 0.03); a
+data-informed start is added to the multi-start (w_S = largest capacity of the slowest curve / 1080 mAh/g, as the SPAN
+Studio tool).  Reason: at 0.5 + 2 C the box centre and all 7 Latin-hypercube starts fell into an alias minimum (w_S
+~1.15, step 3 pushed ~150 mV below the data, ~9.7 mV) for the 60 and 140 um cells (7 of 8 starts also for 30 um), while
+the true minimum (0.5-1.6 mV) is reached from the data-informed start.  The SPAN-DB v4 fits used only box centre +
+Latin hypercube: some of their larger misfits may be this alias, to be checked in the v5 refit.  Also: 34 of the 141 v4
+SPAN-DB fits sit at Z ~ 0 (median misfit 22.6 vs 18.1 mV for the others, median loading 0.89 vs 1.0 mg S/cm2), the
+signature of the thin-cell failure above.  Tests: `tests/test_lispan_geo.py` (7, incl. the v5 fit) and
+`tests/test_lispan_two_curve.py` (6) pass.
+
+**Decision proposed:** use `geo_v5_warm_s0/best.pt` as the v5 tool network although the network gate fails at high
+transport load: the known-truth test shows that its error there ends up in Z and d, not in the chemistry, and v5 removes
+the v4 geometry bias (dU0_2 -8 to -15 mV -> within ~1 mV).  Report Z of high-Theta cells with the +2-3 Ohm cm2 offset in
+mind, flag Theta > 0.006, exclude Theta > 0.03.  A better network for dense / thick cells would need more salt accuracy
+(more points at high Theta, salt weights), not more steps.
+
 ## Next steps
 
 1. DONE 2026-11-14: design array on Grace (6569 runs), window fitted in the sandbox (MLP).  Next on Grace: pull the
    design JSON and `sbatch slurm/lispan_geo_array.slrm`.
 2. Meanwhile: geometry in the two-curve tool (TwoCurveFit with geometry, prior / spread on f) and in
    `lispan_spandb_fit.py` (per-cell loading, thickness, separator flag).
-3. After training: gate, known-truth test with v5 at the step-0 geometries, SPAN-DB refit, comparison with v4.
+3. DONE 2026-11-19: training analysed, known-truth test with v5 (above), fit tool with geometry.
+4. Next: SPAN-DB refit with v5 (`lispan_spandb_fit.py`: per-cell loading, thickness when reported, f prior 3 and a
+   second fit at f = 2 / 4 for the spread, separator class flag), comparison with the v4 fits (including the Z ~ 0 cells
+   and the alias check), then the analysis, the web site export (docs/UPDATING.md in SPAN Studio) and the deck.
 
 ## Files
 
@@ -203,3 +283,6 @@ loading take a typical 1.5 +- 0.7 mg S/cm2 the same way.  Glass-fibre and solid-
 - Network v5: `src/dfn_pinn/lispan/geo_pinn.py`, `scripts/lispan_geo_design.py`, `scripts/lispan_geo_train.py`,
   `configs/lispan_geo_v5.json`, `configs/lispan_geo_variants_v5.txt`, `slurm/lispan_geo_design_array.slrm`,
   `slurm/lispan_geo_array.slrm`, `tests/test_lispan_geo.py`.
+- Network v5 results: runs `results/lispan_geo_runs/geo_v5_*` (git-ignored); `scripts/lispan_geo_known_truth.py` ->
+  `results/lispan/geometry/known_truth_v5_0.2+2.json` (+ `_thin_datastart.json`, .log); figures
+  `report/geometry/make_v5_figures.py` -> `report/geometry/figures/v5_errors.png`, `v5_known_truth.png`.

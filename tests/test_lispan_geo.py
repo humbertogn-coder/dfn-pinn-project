@@ -5,12 +5,13 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 
 from dfn_pinn.lispan.chem_pinn import n_window_features
 from dfn_pinn.lispan.geo_pinn import (GeoSampler, GeoTrainConfig, build_geo_model, geo_residuals, network_params)
-from dfn_pinn.lispan.geometry import (cell_params, f_from_porosity, in_domain, loading_mg_cm2, porosity,
+from dfn_pinn.lispan.geometry import (cell_params, f_from_porosity, in_domain, loading_mg_cm2, mass_ratio, porosity,
                                       thickness_from_loading, transport_load)
 from dfn_pinn.lispan.params import LiSPANParams
 from dfn_pinn.lispan.rate_pinn import ONE_C
@@ -117,3 +118,29 @@ def test_mlp_window_numpy_matches_torch():
         te_np = geo_window_t_end(d["window"], d["spec"], d["geo_spec"], rate, chem, geo, cfg.window_fraction)
         te_t = float(m.t_end(m.make_z(rate, chem, 1, geo)))
         assert te_t == pytest.approx(te_np, rel=1e-10)
+
+
+def test_two_curve_fit_with_geometry():
+    """TwoCurveFit with network v5: geometry required, Z acts on the current density of the given cell, and a fit of
+    curves made by the network itself at a known parameter vector stays at that vector."""
+    from dfn_pinn.lispan.two_curve import Curve, TwoCurveFit, model_rate
+    m, _ = _model()
+    geo = {"L_cat_um": 60.0, "f": 2.5}
+    q = np.linspace(20.0, 500.0, 30)
+    curves = [Curve(0.2, q, np.zeros_like(q), "a"), Curve(1.5, q, np.zeros_like(q), "b")]
+    with pytest.raises(ValueError):
+        TwoCurveFit(m, curves)                                         # v5 needs the geometry
+    fit = TwoCurveFit(m, curves, geo=geo)
+    assert fit.mr == pytest.approx(mass_ratio(60.0, 2.5))
+    x = np.array([0.0, 0.05, -0.05, 0.1, 0.2, 0.5, 0.01, 0.0])
+    xz = x.copy(); xz[-1] = 0.003
+    V0, Vz = fit.model_curves(x), fit.model_curves(xz)
+    for c, t, v0, vz in zip(curves, fit.t, V0, Vz):
+        r = model_rate(m.p, c.i_sp, 1.0)
+        I = ONE_C * r * mass_ratio(60.0, 2.5) * np.tanh(t / m.ramp_s)
+        assert np.allclose(v0 - vz, 0.003 * I, rtol=1e-10, atol=1e-12)
+    data = [Curve(c.i_sp, c.q, v, c.label) for c, v in zip(curves, V0)]
+    f2 = TwoCurveFit(m, data, geo=geo)
+    sol = f2.fit_from(x[f2.free])
+    assert np.sqrt(np.mean(sol.fun ** 2)) < 1e-6
+    assert f2.report([sol])["geo"] == pytest.approx(geo)

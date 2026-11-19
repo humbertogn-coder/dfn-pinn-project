@@ -10,6 +10,11 @@ chemistry inputs.  Four more parameters are analytic or a change of variables, s
     Z_CC  contact resistance [Ohm m2] (V - Z_CC I; the network is trained at Z_CC = 0)
     theta dU0_2, dU0_3rel2 [V], ln b_12, ln b_3, ln k0_1 (the network's inputs; box CHEM_INPUTS_V2)
 
+Network v5 (geo_pinn.LiSPANGeoPINN) also takes the cathode geometry (thickness L_cat, SPAN scale factor f; fixed
+polyolefin separator): pass geo={'L_cat_um': ..., 'f': ...} to TwoCurveFit.  The geometry is given, not fitted; the
+model C-rate per gram of sulfur is unchanged, the current density is ONE_C r f L_cat / 100 um, so Z_CC is the series
+resistance per real electrode area of that cell.
+
 Data: one curve per C-rate, capacity q [mAh/g, data basis] and voltage V [V] at a constant specific current i [A/g].
 A capacity q is reached at model time t with I0 tau ln cosh(t / tau) = charge (the 30 s tanh ramp of the model; the
 measured current is a step, the difference is a 21 s time offset that the inverse ramp removes).
@@ -45,6 +50,7 @@ EDGE = 0.02                         # parameter within 2 % of its box width from
 MISFIT_WARN, MISFIT_BAD = 5.0, 15.0 # mV: above ~2x / ~6x the network error vs FV the misfit is the model's, not the net's
 CORR_WARN = 0.95
 POOR_SD = 0.25                      # sd > 25 % of the box width -> poorly identified
+Q_START = 1080.0                    # mAh/g: w_S of the data-informed start = largest capacity of the slowest curve / this
 
 # Network error floor per trained network, in the units of the reported sd (w_S, b, k0 %; dU0, d mV; Z_CC Ohm cm2):
 # rms of the noise-free parameter errors of the known-truth test (scripts/lispan_two_curve_synthetic.py, 0.2 + 0.6 C,
@@ -63,7 +69,17 @@ NETWORK_SD = {
     # 5 mV-noise errors lie within 2 sd
     "chem_v4_warm_salt_s0": {"w_S": 0.18, "dU0_2": 1.10, "dU0_3rel2": 3.27, "b_12": 0.42, "b_3": 1.03, "k0_1": 3.48,
                              "d": 0.95, "Z_CC": 0.40},
+    # v5 (geometry inputs; checkpoint geo_v5_warm_s0/best.pt), known-truth test with the TRUE geometry at 0.2 + 2 C:
+    # 4 chemistries x 5 cells (30-140 um, f 1-4, 0.46-3.22 mg S/cm2), noise-free rms over all 20 fits, none flagged
+    # (scripts/lispan_geo_known_truth.py -> results/lispan/geometry/known_truth_v5_0.2+2.json; docs/GEOMETRY.md).
+    # Z_CC in Ohm cm2 of the real electrode; most of it is the network's high-transport-load offset absorbed by Z.
+    "geo_v5_warm_s0": {"w_S": 0.15, "dU0_2": 1.10, "dU0_3rel2": 3.45, "b_12": 0.64, "b_3": 0.47, "k0_1": 3.69,
+                       "d": 1.50, "Z_CC": 2.16},
 }
+# v5 network error vs the FV solver grows with the cathode's salt-transport load Theta = I L / porosity^1.5 (evaluation
+# of geo_v5_warm_s0, rms outside the cliffs): <= 0.5 mV for Theta <= 0.0012 A/m, 2-4 mV at 0.002-0.006, ~11 mV at 0.008,
+# ~21 mV at 0.024; mostly a near-constant offset that the fit puts into Z (+2-3 Ohm cm2) and d.
+THETA_WARN = 0.006
 
 
 def network_sd_for(checkpoint) -> dict | None:
@@ -129,9 +145,22 @@ class TwoCurveFit:
     """Least-squares fit of curves with the network.  Parameter order: w_S, the chemistry inputs, d, Z_CC; internally
     x = [ln w_S, theta..., d, Z_CC]."""
 
-    def __init__(self, model, curves, fixed: dict | None = None, w_limits=W_LIMITS, network_sd: dict | None = None):
+    def __init__(self, model, curves, fixed: dict | None = None, w_limits=W_LIMITS, network_sd: dict | None = None,
+                 geo: dict | None = None):
         self.model, self.curves = model, list(curves)
         self.network_sd = network_sd
+        self.geo, self.gv, self.mr = None, None, 1.0     # geometry (network v5 only) and its current-density ratio
+        if hasattr(model, "geo_inputs"):
+            from .geo_pinn import geo_vector
+            from .geometry import mass_ratio
+            self.gv = geo_vector(geo)
+            for gs, v in zip(model.geo_inputs, self.gv):
+                if not gs["lo"] - 1e-9 <= v <= gs["hi"] + 1e-9:
+                    raise ValueError(f"geometry {gs['name']} = {v:g} outside the network's [{gs['lo']:g}, {gs['hi']:g}]")
+            self.geo = {"L_cat_um": math.exp(self.gv[0]), "f": self.gv[1]}
+            self.mr = mass_ratio(self.geo["L_cat_um"], self.geo["f"])
+        elif geo is not None:
+            raise ValueError("a geometry was given but this network has no geometry inputs (v5 only)")
         self.p = model.p
         self.spec = model.chem_inputs
         self.k = len(self.spec)
@@ -204,9 +233,13 @@ class TwoCurveFit:
             for r, t in zip(self.rates(x), self.t):
                 if clip_rate:                                  # FD steps may poke out of the range by ~1e-3
                     r = min(max(r, self.model.rate_min), self.model.rate_max)
-                te = self.model.window_end(r, theta)
+                if self.gv is None:
+                    te = self.model.window_end(r, theta)
+                    Zs.append(self.model.make_z(r, theta, len(t)))
+                else:
+                    te = self.model.window_end(r, theta, self.gv)
+                    Zs.append(self.model.make_z(r, theta, len(t), self.gv))
                 Ts.append(torch.as_tensor(t / te, dtype=self.dtype).view(-1, 1))
-                Zs.append(self.model.make_z(r, theta, len(t)))
                 meta.append((r, len(t)))
                 row.append(float(t[-1] / te))
             Tm.append(row)
@@ -218,7 +251,7 @@ class TwoCurveFit:
             row = []
             for t in self.t:
                 r, n = meta[j]
-                I = ONE_C * r * np.tanh(t / self.model.ramp_s) if self.model.ramp_s > 0 else ONE_C * r
+                I = ONE_C * self.mr * r * (np.tanh(t / self.model.ramp_s) if self.model.ramp_s > 0 else 1.0)
                 row.append(V[i:i + n] + d - Z * I)
                 i += n; j += 1
             out.append(row)
@@ -251,6 +284,19 @@ class TwoCurveFit:
         return J
 
     # ------------------------------------------------------------------ fit
+    def data_start(self):
+        """Start at the box centre except w_S = (largest capacity of the slowest curve) / Q_START, clipped to its
+        bounds (the SPAN Studio fit tool's first start).  Added 2026-11-19: at 0.5 + 2 C the box centre and all Latin
+        hypercube starts can fall into an alias minimum (w_S ~1.15 with step 3 pushed below the data, ~10 mV) while
+        the true minimum (~1-2 mV) is reached from a w_S read off the data (docs/GEOMETRY.md, network v5)."""
+        x = self.starts(1)[0]
+        if 0 in self.free:
+            slow = min(self.curves, key=lambda c: c.i_sp)
+            w = float(np.max(slow.q)) / Q_START
+            k = self.free.index(0)
+            x[k] = min(max(math.log(max(w, 1e-6)), self.lo[0]), self.hi[0])
+        return x
+
     def starts(self, n, seed=0):
         """Box centre (chemistry 0 = Simanjuntak where 0 is inside, w_S mid-range, d 0, Z small) + Latin hypercube."""
         lo, hi = self.lo[self.free], self.hi[self.free]
@@ -281,9 +327,11 @@ class TwoCurveFit:
                              x_scale=self.steps[self.free] * 10, ftol=1e-10, xtol=1e-10, gtol=1e-10,
                              max_nfev=max_nfev)
 
-    def fit(self, n_starts=8, seed=0, max_nfev=200, log=None):
+    def fit(self, n_starts=8, seed=0, max_nfev=200, log=None, data_start=True):
+        """Multi-start fit: the n_starts of starts() plus, with data_start, the data-informed start (data_start())."""
         sols = []
-        for s, x0 in enumerate(self.starts(n_starts, seed)):
+        x0s = self.starts(n_starts, seed) + ([self.data_start()] if data_start else [])
+        for s, x0 in enumerate(x0s):
             sol = self.fit_from(x0, max_nfev)
             sols.append(sol)
             if log:
@@ -359,6 +407,18 @@ class TwoCurveFit:
         for lab, tm in beyond:
             flags.append({"flag": "beyond_window", "level": "warn", "msg": f"{lab}: data reach {tm:.3f} x the network "
                           f"window (extrapolation in time); shorten the data (--frac) or treat the end as unreliable"})
+        theta = self.transport_loads(x)
+        if theta is not None:
+            from .geometry import THETA_MAX
+            for i, (c, th) in enumerate(zip(self.curves, theta)):
+                lab = c.label or f"curve {i}"
+                if th > THETA_MAX * (1 + 1e-9):
+                    flags.append({"flag": "outside_domain", "level": "warn", "msg": f"{lab}: transport load "
+                                  f"{th:.4f} A/m above the network's domain {THETA_MAX} (salt depletion; not trained)"})
+                elif th > THETA_WARN:
+                    flags.append({"flag": "transport_load", "level": "info", "msg": f"{lab}: transport load {th:.4f} "
+                                  "A/m: the network's voltage is ~5-20 mV high at this current (mostly absorbed by Z "
+                                  "and d; chemistry within ~3 mV in the known-truth test)"})
         for a in range(len(self.free)):
             for b in range(a + 1, len(self.free)):
                 if abs(corr[a, b]) > CORR_WARN:
@@ -408,7 +468,17 @@ class TwoCurveFit:
             "starts": [{"rms_mV": 1e3 * float(np.sqrt(np.mean(s.fun ** 2))), "nfev": int(s.nfev),
                         "params": self.natural(self.full(s.x))} for s in sols],
             "x": x.tolist(),
+            "geo": self.geo,
+            "transport_load_A_m": self.transport_loads(x),
         }
+
+    def transport_loads(self, x):
+        """Salt-transport load Theta = I L / porosity^1.5 [A/m] of each curve at the fitted w_S (network v5), else None."""
+        if self.geo is None:
+            return None
+        from .geometry import transport_load
+        from .params import LiSPANParams
+        return [transport_load(LiSPANParams(), r, self.geo["L_cat_um"], self.geo["f"]) for r in self.rates(x)]
 
     # ------------------------------------------------------------------ prediction
     def predict(self, x, i_sp, q):
@@ -426,13 +496,18 @@ class TwoCurveFit:
 
 
 # ====================================================================== finite-volume counterpart
-def fv_params(net_params, spec, x):
+def fv_params(net_params, spec, x, geo: dict | None = None):
     """LiSPANParams of the FV solver for a full parameter vector x (as TwoCurveFit): chemistry inputs applied, U0
-    shifted by d, Z_CC set, no double layer (c_DL -> 0, as the network's references)."""
+    shifted by d, Z_CC set, no double layer (c_DL -> 0, as the network's references).  With geo (network v5) the cell
+    is the v5 cell: scaled cathode + the fixed polyolefin separator (geometry.polyolefin_cell)."""
     from .chem_pinn import apply_chem
     k = len(spec)
     p = apply_chem(replace(net_params, c_DL=1e-6, Z_CC=float(x[2 + k])), spec, [float(v) for v in x[1:1 + k]])
-    return replace(p, U0=tuple(u + float(x[1 + k]) for u in p.U0))
+    p = replace(p, U0=tuple(u + float(x[1 + k]) for u in p.U0))
+    if geo is not None:
+        from .geometry import polyolefin_cell
+        p = polyolefin_cell(p, float(geo["L_cat_um"]), float(geo["f"]))
+    return p
 
 
 FV_TIMEOUT_S = 180       # a stiff FV solve at an extreme parameter set can run for tens of minutes: give up instead
@@ -464,14 +539,18 @@ class _time_limit:
         return False
 
 
-def fv_curve(net_params, spec, x, i_sp, q, N=(20, 10), rtol=1e-6, ramp_s=30.0):
+def fv_curve(net_params, spec, x, i_sp, q, N=(20, 10), rtol=1e-6, ramp_s=30.0, geo: dict | None = None):
     """FV voltage at the capacities q [mAh/g, data basis] for specific current i_sp [A/g]; points beyond the FV cut-off
     are NaN.  Returns (V, Q_end in the data basis) or (None, None) on solver failure."""
     from .model import solve
     from .params import LiSPANProtocol
-    p = fv_params(net_params, spec, x)
+    p = fv_params(net_params, spec, x, geo)
     w = math.exp(x[0])
-    prot = LiSPANProtocol(current=i_sp * m_S_g(p) / w, ramp_s=ramp_s)
+    mr = 1.0
+    if geo is not None:
+        from .geometry import mass_ratio
+        mr = mass_ratio(float(geo["L_cat_um"]), float(geo["f"]))
+    prot = LiSPANProtocol(current=i_sp * m_S_g(net_params) * mr / w, ramp_s=ramp_s)
     for tol in (rtol, 10 * rtol):
         try:
             with _time_limit(FV_TIMEOUT_S):
@@ -490,7 +569,7 @@ def fv_check(fit: TwoCurveFit, x, N=(20, 10), refit=True, log=None):
     out = {"curves": []}
     fv = []
     for c in fit.curves:
-        V, Q_end = fv_curve(fit.p, fit.spec, x, c.i_sp, c.q, N=N, ramp_s=fit.model.ramp_s)
+        V, Q_end = fv_curve(fit.p, fit.spec, x, c.i_sp, c.q, N=N, ramp_s=fit.model.ramp_s, geo=fit.geo)
         fv.append(V)
         if V is None:
             out["curves"].append({"label": c.label, "failed": True})
@@ -507,7 +586,8 @@ def fv_check(fit: TwoCurveFit, x, N=(20, 10), refit=True, log=None):
     if refit:
         keep = [np.isfinite(V) for V in fv]
         synth = [Curve(c.i_sp, c.q[m], V[m], c.label) for c, V, m in zip(fit.curves, fv, keep)]
-        f2 = TwoCurveFit(fit.model, synth, fixed={fit.names[j]: fit.to_natural(j, v) for j, v in fit.fixed.items()})
+        f2 = TwoCurveFit(fit.model, synth, fixed={fit.names[j]: fit.to_natural(j, v) for j, v in fit.fixed.items()},
+                         geo=fit.geo)
         f2.lo, f2.hi = fit.lo, fit.hi
         sol = f2.fit_from(np.asarray(x)[f2.free])
         x2 = f2.full(sol.x)
