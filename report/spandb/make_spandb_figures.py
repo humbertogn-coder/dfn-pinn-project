@@ -122,7 +122,8 @@ def _first_number(txt):
 
 
 def z_cell_table(spandb, fits):
-    """Fitted Z converted to the real cell's area (two_curve.z_cell) for cells on an S or SPAN basis with a loading."""
+    """Fitted Z converted to the real cell's area (two_curve.z_cell) for cells on an S or SPAN basis with a loading.
+    Network v5 fits (with "geometry"): Z is already per real electrode area when the loading is reported."""
     import sys
     sys.path.insert(0, str(ROOT / "src"))
     from dfn_pinn.lispan.params import LiSPANParams
@@ -133,6 +134,13 @@ def z_cell_table(spandb, fits):
     p = LiSPANParams()
     out = {}
     for r in fits:
+        geo = r.get("geometry")
+        if geo is not None:          # network v5: the model cell carries the real current density -> Z is per real area
+            if not ({"loading_prior", "loading_basis_assumed"} & set(geo.get("notes", []))):
+                Z = 1e4 * r["fit"]["params"]["Z_CC"]
+                out[r["cell"]] = {"basis": r["x_bases"][0] if r["x_bases"] else None, "loading_mg_cm2":
+                                  geo["reported"]["loading_basis_mg_cm2"], "Z_fit_ohm_cm2": Z, "Z_cell_ohm_cm2": Z}
+            continue
         e = els.get(cells.get(r["cell"], {}).get("electrode_id", ""), {})
         ls, lp, sf = _first_number(e.get("loading_s_mg_cm2")), _first_number(e.get("loading_span_mg_cm2")), r.get("s_frac")
         basis = r["x_bases"][0] if r["x_bases"] else None
@@ -230,7 +238,7 @@ def fig_funnel(num):
     d = num["db"]
     rows = [("PDF articles in the SPAN folder", d["papers"], GREY),
             ("relevance A: profiles at \u2265 2 rates", d["relevance"].get("A", 0), GREY),
-            ("articles extracted so far", d["papers_extracted"], BLUE),
+            ("articles extracted", d["papers_extracted"], BLUE),
             ("cells with \u2265 2 discharge currents", num["cells_two_or_more_currents"], BLUE),
             (f"fitted (pair inside {num['range']})", num["fitted"], BLUE),
             ("misfit \u2264 25 mV", num["good"], AQUA),

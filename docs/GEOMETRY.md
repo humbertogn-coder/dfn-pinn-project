@@ -267,9 +267,12 @@ mind, flag Theta > 0.006, exclude Theta > 0.03.  A better network for dense / th
 2. Meanwhile: geometry in the two-curve tool (TwoCurveFit with geometry, prior / spread on f) and in
    `lispan_spandb_fit.py` (per-cell loading, thickness, separator flag).
 3. DONE 2026-11-19: training analysed, known-truth test with v5 (above), fit tool with geometry.
-4. Next: SPAN-DB refit with v5 (`lispan_spandb_fit.py`: per-cell loading, thickness when reported, f prior 3 and a
-   second fit at f = 2 / 4 for the spread, separator class flag), comparison with the v4 fits (including the Z ~ 0 cells
-   and the alias check), then the analysis, the web site export (docs/UPDATING.md in SPAN Studio) and the deck.
+4. DONE 2026-11-20: SPAN-DB refit with v5 (per-cell geometry, f prior 3 with refits at 2 / 4, loading prior, window
+   penalty), comparison with v4 under the same rules and the chemistry analysis: docs/SPANDB_FITS.md "Final database
+   refitted with network v5".
+5. Next (owner to decide): adopt `spandb_v5_final` as the reference set; SPAN Studio export with v5 (docs/UPDATING.md
+   in SPAN Studio; port the window penalty to fit.ts first) and deck update; understand why high-loading cells are
+   described less often.
 
 ## Files
 

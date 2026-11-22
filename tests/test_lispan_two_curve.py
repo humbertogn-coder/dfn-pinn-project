@@ -159,3 +159,25 @@ def test_hard_charge_inventory_is_exact_and_differentiable():
     with torch.no_grad():
         e1 = m._remaining(Y, T, z)[0]
         assert torch.allclose(e1, torch.exp(-torch.clamp(T * m._P(Y, T, z)[:, :1], max=60.0)))
+
+
+def test_window_penalty_residuals():
+    """One penalty residual per curve: zero inside the network window, 10 V x (T - 1) beyond it; Jacobian has the same
+    rows; the reported rms uses the data residuals only."""
+    from dfn_pinn.lispan.two_curve import WINDOW_PENALTY
+    m = small_model()
+    x = np.array([0.0, 0.05, -0.05, 0.1, 0.2, 0.5, 0.01, 0.002])
+    data = synthetic(m, x, [0.2, 1.0])                         # model rates 0.15 and 0.77 C: inside [0.1, 1]
+    fit = TwoCurveFit(m, data)
+    xf = x[fit.free]
+    r = fit.residuals(xf)
+    assert len(r) == fit.n_data + len(data)
+    assert np.all(r[fit.n_data:] == 0.0)                      # the synthetic data end at 0.9 of the window
+    assert fit.jacobian(xf).shape == (len(r), len(fit.free))
+    long = [Curve(c.i_sp, c.q * 1.3, c.V, c.label) for c in data]   # same voltages stretched past the window
+    f2 = TwoCurveFit(m, long)
+    r2 = f2.residuals(xf)
+    T = np.asarray(f2.last_T)
+    assert np.allclose(r2[f2.n_data:], WINDOW_PENALTY * np.maximum(0.0, T - 1.0))
+    assert np.any(r2[f2.n_data:] > 0)
+    assert TwoCurveFit(m, data, window_penalty=False).residuals(xf).shape == (fit.n_data,)

@@ -190,7 +190,7 @@ these papers define 1 C on the S + Se/Te mass).  11 such cells fitted; 3 describ
   voltage axis.
 - Doped-SPAN tests store c_rate_basis "S" while their definition is per (S + Se) or (S + Te).
 
-## All cells of the 120-paper snapshot (2026-11-03), network v4 - the presentation set
+## All cells of the 120-paper snapshot (2026-11-03), network v4 (superseded by the final database below)
 
 SPAN-DB with 120 papers extracted (542 triaged: A 97, B 169, C 32, D 244; 1185 cells, 4513 curves, 1066 flagged).
 Same rules as the 95-paper run.  The FV check now has a 180 s limit per solve (`two_curve.FV_TIMEOUT_S`): without it
@@ -225,6 +225,169 @@ two cells (2013 Wang C1, 2016 An C1) held their workers for more than 15 min in 
 - New data issues: 2014 20140515 C1/C2 (w_S 2.5-2.9: basis), Li 2017 C3 (d at -200 mV with an 11 mV fit: voltage axis);
   the issues of the 95-paper run remain.
 
+## Final database (2026-11-14), network v4 - the reference set
+
+SPAN-DB complete: 542 PDFs triaged (A 106, B 175, C 17, D 244), 297 articles extracted (every A, B and C paper with
+data), 2933 cells, 8001 curves (5732 ok, 2269 flagged).  Snapshot staged from the owner's folder
+(`_claude_transfer/spandb_final_db_20261114.tgz`, md5 c537103b..., and `spandb_final_curves_20261114.tgz`, md5
+7d6e9956...).  Same rules and network (chem_v4_warm_salt_s0) as the 120-paper run.  The 131 cells of that run were
+checked to be unchanged (every curve row, points file, test, cell, electrode and material row hashed in both snapshots:
+identical), and a refit of two of them reproduced the old JSONs bit for bit, so their results were reused; only the 40
+new cells with two or more currents were fitted (34 min):
+
+    python scripts/lispan_spandb_fit.py --spandb <span_db> --network results/lispan_chem_runs/chem_v4_warm_salt_s0/final.pt \
+        --out results/lispan/spandb_v4ws_final --workers 2 --fv-check --cells <the 40 new cells>
+    python scripts/lispan_spandb_fit.py --spandb <span_db> --out results/lispan/spandb_v4ws_final --summary-only
+    python report/spandb/make_spandb_figures.py --spandb <span_db> --results spandb_v4ws_final --tag v4_final --range "0.08-3 C"
+    python report/spandb/analyze_spandb.py --spandb <span_db> --results spandb_v4ws_final --tag v4_final --earlier spandb_v4ws_120
+
+**Funnel:** 171 cells with >= 2 currents -> 141 fitted (76 papers; 25 without two usable currents, 5 outside 0.08-3 C)
+-> 92 within 25 mV (median 15.2 mV) -> **55 described (38 papers)**.  Network vs FV at the fitted parameters: median
+1.06 mV; above 5 mV only Chen 2020 C4 (13.6), Wu 2023b C2 (5.6), 2014 20140515 C1 (5.0).
+
+**By electrolyte class** (fitted / <= 25 mV / described; Wilson 95 % interval of the described share):
+
+| class | fitted (papers) | <= 25 mV | described | described share |
+|---|---|---|---|---|
+| carbonate | 62 (40) | 50 | 28 | 45 % (33-57) |
+| dilute ether | 31 (23) | 15 | 10 | 32 % (19-50) |
+| LHCE | 10 (6) | 9 | 7 | 70 % (40-89) |
+| HCE | 4 (3) | 2 | 1 | 25 % (5-70) |
+| fluorinated | 5 (3) | 2 | 2 | 40 % (12-77) |
+| other liquid | 10 (7) | 6 | 3 | 30 % (11-60) |
+| polymer / solid | 16 (11) | 5 | 4 | 25 % (10-49) |
+
+Dilute ethers: DOL/DME 23 (13 within 25 mV, 8 described), DME 4 (all fail), DEE 1 (described), other 3 (1).  LGPS
+all-solid cells: 5, all fail (96-156 mV).  Logistic GEE (cells clustered by paper, carbonate = reference): LHCE odds
+ratio 2.8 (0.8-9.7, p = 0.10), every other class compatible with carbonate; sulfur loading: odds ratio 0.51 per e-fold
+(0.22-1.19, p = 0.12, 105 cells), i.e. denser / heavier electrodes tend to be described less often (consistent with the
+geometry test, not significant).
+
+**Blind predictions:** 172 in-between currents, median 25.8 mV, 82 within 25 mV (48 %); 60 extrapolated, median
+36.8 mV, 16 within 25 mV.  The in-between share dropped from 65 % (120-paper run) because the new cells carry many
+predictions (e.g. Huang 2018 C3: 4).
+
+**Out-of-sample check of the rules** (written on the first 47 cells): the 28 new fitted cells (12 papers) give 61 %
+within 25 mV and 11 described (39 %), against 66 % and 39 % for the 113 cells of the 120-paper run; the rules hold.
+
+**Parameters of the 55 described cells** (`report/spandb/analysis_v4_final.json`, figure `sdb_params_family.png`;
+linear mixed model value ~ class + (1 | paper)): absolute step potentials U0_1 / U0_2 / U0_3 (offsets + d) for carbonate
+2169 / 1979 / 1635 mV.  Class effects are within error except the polymer / solid cells' step 1 (+77 mV, 7-147,
+p = 0.03; 4 cells) and dilute ethers' step 1 (+38 mV, -5 to +82, p = 0.09).  Spread: U0_1 sd between papers 41 mV,
+within a paper 46 mV; U0_2 14 / 68 mV; U0_3 5 / 119 mV; real-cell resistance 72 / 41 Ohm cm2; utilization w_S per S
+0.21 / 0.13; ln k0_1 0.79 / 1.32.  Reading: the step potentials vary MORE between cells of one paper (different
+electrolytes, additives, electrodes) than between paper averages, while the resistance and the utilization vary mostly
+between papers (laboratory, loading, cell build).  Median real-cell resistance 37 Ohm cm2 over 40 described cells with
+a loading (9 at the lower bound 0).
+
+**Trends with the material** (mixed models, described liquid cells): no effect of the synthesis temperature on U0_1,
+U0_2 or U0_3 (47 cells / 32 papers, 155-500 C; slopes -0.04, -0.16, +0.02 mV/K, all p > 0.3) - hypothesis H3 not
+supported at this resolution; utilization independent of loading (-0.04 per e-fold, p = 0.71) and of S content (p =
+0.39) - H4 not supported; U0_2 rises with loading (+39 mV per e-fold, CI 0.1-78, p = 0.049, 39 cells / 27 papers):
+borderline, and of the size of the geometry bias (step 0/1), so not interpreted as chemistry until network v5.
+Se / Te doping (H5): medians U0_1 +22 mV, U0_2 +44 mV (Se, 7 cells) vs undoped, too few for a test; chalcogen-basis
+cells 11 fitted, 3 described.
+
+**Within-paper contrasts** (`sdb_contrasts.png`): 14 papers with >= 2 described cells, 20 pairs (electrolyte 5, additive
+5, electrolyte + additive 6, material 2, electrode 1, anode 1).  Examples (difference / combined sd_total):
+Chen 2024 HCE vs LHCE: Z +66 Ohm cm2 (z 20), d -50 mV; Chen 2018 LiPF6/EMC:FEC -> LiFSI/EMC: d -81 mV, Z +85;
+Qin 2024 DEE -> DEE/ETFE: d -22 mV, ionic-liquid additive Z -38; Guo 2023 dual additive: Z -79; Dai 2018 CTAC volume:
+Z +65; He 2022 TMS-N3 additive: U0_2 +118 mV, U0_3 +247 mV; Chen 2020 BEAQ redox mediator: U0_2 -56 mV, Z +93;
+Wang 2024 material C4 -> C7: U0_2 -208 mV, d -71 mV; Zuo 2024 C5 -> C6: no difference.  19 of 20 pairs differ by more
+than 2 combined sd in at least one parameter: sd_total (statistical + network floor) is the right yardstick for
+differences inside one cell build, but does not include model-form error, so a "significant" difference is an
+effective-parameter difference, not yet a mechanism.  Li 2017 C3 -> C4 (d at the -200 mV box edge) is not interpreted.
+
+**Data issues for SPAN-DB** (unchanged rules, new cells added): w_S > 1.6 (basis or mass): 2014 20140515 C1/C2, Warneke
+2017 C1, Chen 2018 C1, Chen 2020 C4, Lu 2020 C2, Jerez 2021 C1; d at the -200 mV box edge: Frey 2017 C1, Li 2017 C3,
+Song 2021 C1/C2, Jia 2024 C1/C2 (and the LGPS cells): check the voltage axis or the reference electrode of those panels.
+
+## Final database refitted with network v5 (geometry), 2026-11-19/20
+
+**Setup.** `scripts/lispan_spandb_fit.py --network results/lispan_geo_runs/geo_v5_warm_s0/best.pt --fv-check` on the
+2026-11-14 snapshot (171 cells with >= 2 currents; same curve and pair rules).  Each cell is fitted in a model cell with
+its own geometry (docstring of the script, docs/GEOMETRY.md): model-S loading m_eq = w_S x loading in the data basis (the
+model cell carries the real current density; one correction iteration on w_S), thickness when reported (17 cells), else
+f = 3 with refits at f = 2 and 4 (99 cells), loading prior 1.22 x 0.95 mg/cm2 when no loading is reported (25 cells,
+refits at x0.5 / x2); 23 geometries clipped to the box (f 1-5, L 20-200 um); the refit spread is added in quadrature to
+sd_total (`sd_total_geo`).  Z is per real electrode area (Z_cell = Z for cells with a reported loading).  22 fits carry
+the `transport_load` flag (Theta > 0.006 A/m), 1 `outside_domain` (Shi 2023 C2, 5.2 mg S/cm2).
+
+**Fit-tool changes made during the refit** (src/dfn_pinn/lispan/two_curve.py; docs/TWO_CURVE_TOOL.md):
+- data-informed start (w_S from the slowest curve) added to the multi-start;
+- Z upper bound 2000 Ohm cm2 per real area for v5 (`Z_MAX_GEO`; 500 Ohm cm2 cut 4 light, resistive cells: an HCE cell at
+  0.29 mg S/cm2 needed ~740, a solid-electrolyte cell ~1040);
+- **window penalty**: one residual per curve, 10 V x (T_end - 1) when the data run past the network window.  Without it
+  48 of 141 v4 fits and 49 of 141 v5 fits ended with data beyond the window (T up to 1.8; 43 v5 fits above 1.02), where
+  the network extrapolates in time; some of these were alias minima (e.g. Qin 2024 C3: w_S 0.49 and step 3 pushed to
+  the top of the box at 12.6 mV vs w_S 0.71 and a normal step 3 at 12.8 mV; Guo 2023 C4 the same) that produced false
+  within-paper shifts of U0_2 (+80 mV).  With the penalty: 13 v5 fits above T 1.02 (cells the model cannot fit inside
+  the window), and the alias cases return to the v4 solutions.  The 49 v5 cells and the 48 v4 cells were refitted with
+  the penalty; v4 with the same rules is kept as `results/lispan/spandb_v4ws_final_pen` (the original v4 reference set
+  `spandb_v4ws_final` is unchanged: penalty + data start lose 3 described cells there, 55 -> 52; the parameters of the
+  other described cells are identical, 19 non-described fits get worse by > 2 mV).
+
+**v4 vs v5 with the same fitting rules** (`report/spandb/compare_v4_v5.py --v4 spandb_v4ws_final_pen`,
+`compare_v4pen_v5.json`, figure `figures/sdb_v4pen_v5.png`; misfits are rms in mV):
+
+| | v4 (fixed test cell) | v5 (cell geometry) |
+|---|---|---|
+| fitted | 141 | 141 |
+| misfit <= 25 mV | 89 | 97 |
+| median misfit, all fitted / within 25 mV | 20.1 / 15.1 | 17.3 / 14.5 |
+| well described (cells / papers) | 52 / 36 | 56 / 37 |
+| blind, between calibration currents (172): median, <= 25 mV | 25.9, 80 | 27.0, 78 |
+| blind, outside (60-62): median, <= 25 mV | 38.8, 16 | 42.3, 17 |
+| network vs FV at the answer, cells <= 25 mV: median / max | 1.0 / 13.6 | 1.5 / 27.4 |
+
+Described by both 46, by v4 only 6 (An 2016 C1 and Chen 2020 C3 fail the network-vs-FV check narrowly at 5.0 / 5.1 mV,
+Huang 2023 C1 and Zhang 2020 C6 at 9.5 / 11.2 mV (transport load up to 0.0045 / 0.013 A/m), Dai 2018 C3 and He 2022 C2
+because one in-between prediction is 25.9 / 26.1 mV), by v5 only
+10 (5 dilute-ether cells, among them Li 2017 C1/C2 and Liu 2024 C2 whose v4 misfits were 29-58 mV).  The 35 v4 cells
+with Z at 0 (the thin-cell signature of the known-truth test): median misfit 23.2 -> 16.4 mV, described 13 -> 16.
+Per class (described / fitted, v4 -> v5): carbonate 27 -> 27 / 62, dilute ether 10 -> 14 / 31, LHCE 7 -> 6 / 10, HCE 1 / 4,
+fluorinated 2 / 5, other liquid 3 / 10, polymer / solid 2 -> 3 / 16.
+
+Parameters of the 46 cells described by both (v5 - v4, median and IQR): U0_1 +5.5 mV (0.2 to 11.9), U0_2 +10.3 mV
+(0.1 to 14.6), U0_3 -0.6 mV (-34 to 14), ln k0_1 +0.16, b_12 +0.05, utilization per S +0.003, Z_cell +14 Ohm cm2 (11 to
+20).  This is the size and sign the known-truth test predicted for coin-cell geometries (v4: dU0_2 -8 to -15 mV, Z_cell
+-10 to -3, w_S < 1 %; v5's high-load offset adds ~+2-3 Ohm cm2 to Z).
+
+**Chemistry with v5** (`report/spandb/analyze_spandb.py --results spandb_v5_final --tag v5_final` ->
+`analysis_v5_final.json/.csv`, figures `figures/v5_final/`; numbers vs v4 with the same rules `analysis_v4_pen`):
+1. LHCE: 6/10 described; GEE odds vs carbonate 1.9 (0.7-5.7, p 0.23) (v4 rules-matched 3.0, 0.9-10.4, p 0.08): the LHCE
+   advantage is weaker with v5 (still the highest share, interval wide).  Dilute ether 14/31, odds 1.07 (v4 0.62).
+2. Pure DME and LGPS still never described; polymer / solid 3/16 (odds 0.30, p 0.08).
+3. Loading and description: odds of being described 0.30 per e-fold of loading (0.15-0.61, p 0.001) with v5 and with v4
+   under the same rules (0.32, p 0.001; the original v4 run: 0.51, p 0.12) -> new, robust: high-loading cells are
+   described less often by the model.  To be understood (transport beyond the 1-D model, window, or data).
+4. U0_2 vs loading: +18 mV per e-fold (p 0.40) with v5, +33 (p 0.09) with v4 under the same rules, +39 (p 0.049) in the
+   original v4 run -> the loading trend of U0_2 was mostly the v4 geometry bias, as suspected.
+5. Mixed models (56 described cells, 37 papers), sd between papers / within a paper: U0_1 0 / 66 mV, U0_2 25 / 67, U0_3
+   93 / 94, Z_cell 160 / 44 Ohm cm2, utilization 0.25 / 0.10 (v4: U0_2 14 / 68, U0_3 5 / 119, Z_cell 72 / 41): the step
+   potentials of steps 1-2 still vary mainly within papers and the resistance between labs; U0_3 is no longer mainly
+   within-paper.  Class effects: dilute ether U0_1 +52 mV (5-99, p 0.03; v4 +38, p 0.09), polymer / solid U0_1 +91 mV
+   (12-171, p 0.02; v4 +77) and Z_cell +382 Ohm cm2 (180-585, p < 0.001; v4 +33, p 0.59: the v4 model cell could not
+   express the resistance of solid cells).
+6. Utilization: median 1.27 per S over 45 described S-basis cells (v4 1.22 over 41); no trend with loading or S content.
+7. Synthesis temperature: U0_2 -0.25 mV per degC (-0.48 to -0.02, p 0.03; 50 cells) with v5 (v4: -0.16, p 0.31): the
+   same direction as the within-lab SPAN300 -> SPAN500 series (-68 mV over 200 degC, -0.34 mV/degC); a signal to
+   confirm (several trends were tested).
+8. Within-paper contrasts (24 pairs in 15 papers; sd without the geometry prior, which is common to both cells; Z in
+   real-cell Ohm cm2 for v5, model-cell for v4): electrolyte / additive changes still move Z clearly - Chen 2024 LHCE ->
+   HCE +114 +- 6, Chen 2018 LiPF6 -> LiFSI +50 +- 4 (U0_2 +41 +- 20), Guo 2023 dual additive -44 +- 4, Qin 2024 +IL -22 +- 4,
+   Chen 2020 + BEAQ -33 +- 9 (v4 +93: sign differs; both fits have k0_1 at the box edge and are non-unique, so this pair is
+   not interpretable); material: Wang 2024 Se -> Te U0_2 -195 +- 24 mV with Z -8 +- 4.  He 2022 (TMS-N3) is no longer a
+   described pair (C2 lost).
+9. Out of sample: the 28 cells added last 18 within 25 mV (64 %), 12 described (43 %); the 113 earlier cells 79 (70 %)
+   and 44 (39 %).
+
+**Status.** `results/lispan/spandb_v5_final` (fit JSONs with `geo`, `geometry`, `sd_total_geo`) is the proposed new
+reference set; `spandb_v5_final_nopen` is the run before the window penalty (kept), `spandb_v4ws_final_pen` v4 with
+the same rules.  Logs: `results/lispan/spandb_v5_final.log` (+ `_run1.log`, `_zmax_rerun.log`, `_penalty_rerun.log`),
+`spandb_v4ws_final_pen_rerun.log`.  Figures `report/spandb/figures/v5_final/`, `v4_pen/`; numbers
+`report/spandb/numbers_v5_final.json`.
+
 ## Files
 
 - `scripts/lispan_spandb_fit.py` - the fits (rules above), `--summary-only` rebuilds the summary.
@@ -239,3 +402,8 @@ two cells (2013 Wang C1, 2016 An C1) held their workers for more than 15 min in 
   `report/spandb/numbers.json`.
 - `report/seminar/make_seminar_figures.py` -> `report/seminar/figures/` (network accuracy v2/v3, two-curve crops) for
   the group-seminar deck (Claude Slides artifact "PINN for Li-SPAN: group seminar").
+
+## Per-cycle fits (2026-11-20)
+
+The cycling series of the described cells are fitted cycle by cycle with the chemistry of these rate fits fixed
+(active sulfur and polarization growth per cycle): docs/SPANDB_CYCLES.md.

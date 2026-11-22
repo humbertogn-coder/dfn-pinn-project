@@ -277,6 +277,12 @@ threshold assumes measurement noise well below 5 mV.
 - `fit(..., data_start=True)` adds a start at the box centre with w_S = largest capacity of the slowest curve / 1080
   mAh/g (the SPAN Studio tool's first start) to the n box-centre + Latin-hypercube starts.  Without it, 0.5 + 2 C pairs
   in v5 cells fell into an alias minimum (w_S ~1.15, step 3 ~150 mV below the data, ~10 mV misfit) from every start.
+- Window penalty (2026-11-20, `WINDOW_PENALTY`, `TwoCurveFit(..., window_penalty=True)`): one extra residual per curve,
+  10 V x (T_end - 1) when the data reach past the network window (T > 1), where the network extrapolates in time.  Without
+  it about a third of the SPAN-DB fits (v4 and v5) ended beyond the window, some in alias minima (step 3 pushed to the top
+  of the box, w_S too low) that faked within-paper shifts (docs/SPANDB_FITS.md, v5 refit).  The reported rms and the
+  alternatives use the data residuals only (`n_data`).  The SPAN Studio fit tool (fit.ts) does not have it yet.
+- Z upper bound per real area for v5: `Z_MAX_GEO` = 0.2 Ohm m2 (2000 Ohm cm2); v2-v4 keep 0.05 Ohm m2 of the model cell.
 - Test: `tests/test_lispan_geo.py::test_two_curve_fit_with_geometry` (geometry required, Z scales with the cell's
   current density, exact recovery of network-generated curves).
 
@@ -308,3 +314,9 @@ Validation commands (sandbox, 2026-10-27):
     python scripts/lispan_two_curve_fit.py --dataset ma2026_SPAN-A --rates 0.2 0.5 --predict 0.3 --fv-check --plot
     python scripts/lispan_lit_v2form.py --dataset chen2019_ether --rates 0.4 1          # and the same for the others
     python report/phase3/make_two_curve_figure.py
+
+### d bound (2026-11-20)
+
+`TwoCurveFit(..., d_bound=0.2)`: the |d| bound is now an argument (default the module's `D_BOUND` = 0.2 V, unchanged
+for the rate fits).  The per-cycle fits of SPAN-DB cycling series (docs/SPANDB_CYCLES.md) use 0.5 V, because there d
+carries the whole polarization growth at one current (e.g. +60 Ohm cm2 at 4 mA/cm2 = 250 mV).

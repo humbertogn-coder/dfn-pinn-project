@@ -45,11 +45,16 @@ from .rate_pinn import ONE_C
 
 W_LIMITS = (0.2, 3.0)               # absolute bounds of w_S (as the Phase 2 literature fits)
 D_BOUND = 0.2                       # V, |d|
-Z_MAX = 0.05                        # Ohm m2 (500 Ohm cm2)
+Z_MAX = 0.05                        # Ohm m2 (500 Ohm cm2) of the v2-v4 model cell (0.77 mg S/cm2)
+Z_MAX_GEO = 0.2                     # Ohm m2 (2000 Ohm cm2) per real electrode area (v5): light, resistive cells
+                                    # (e.g. an HCE cell at 0.29 mg S/cm2) need more than 500 Ohm cm2 there
 EDGE = 0.02                         # parameter within 2 % of its box width from a bound -> flag
 MISFIT_WARN, MISFIT_BAD = 5.0, 15.0 # mV: above ~2x / ~6x the network error vs FV the misfit is the model's, not the net's
 CORR_WARN = 0.95
 POOR_SD = 0.25                      # sd > 25 % of the box width -> poorly identified
+WINDOW_PENALTY = 10.0               # V per unit of T beyond 1 (end of the network window): one penalty residual per curve,
+                                    # 1 % beyond the window weighs like ~10 mV rms over 80 points (added 2026-11-20:
+                                    # otherwise fits drift past the window, where the network extrapolates in time)
 Q_START = 1080.0                    # mAh/g: w_S of the data-informed start = largest capacity of the slowest curve / this
 
 # Network error floor per trained network, in the units of the reported sd (w_S, b, k0 %; dU0, d mV; Z_CC Ohm cm2):
@@ -146,9 +151,10 @@ class TwoCurveFit:
     x = [ln w_S, theta..., d, Z_CC]."""
 
     def __init__(self, model, curves, fixed: dict | None = None, w_limits=W_LIMITS, network_sd: dict | None = None,
-                 geo: dict | None = None):
+                 geo: dict | None = None, window_penalty: bool = True, d_bound: float = D_BOUND):
         self.model, self.curves = model, list(curves)
         self.network_sd = network_sd
+        self.window_penalty = window_penalty
         self.geo, self.gv, self.mr = None, None, 1.0     # geometry (network v5 only) and its current-density ratio
         if hasattr(model, "geo_inputs"):
             from .geo_pinn import geo_vector
@@ -171,8 +177,9 @@ class TwoCurveFit:
             span = max(c.i_sp for c in self.curves) / min(c.i_sp for c in self.curves)
             raise ValueError(f"the currents span x{span:.3g}, more than the network's rate range "
                              f"x{model.rate_max / model.rate_min:.3g} (or w_S would leave {w_limits})")
-        self.lo = np.array([math.log(w_lo)] + [s["lo"] for s in self.spec] + [-D_BOUND, 0.0])
-        self.hi = np.array([math.log(max(w_hi, w_lo))] + [s["hi"] for s in self.spec] + [D_BOUND, Z_MAX])
+        self.lo = np.array([math.log(w_lo)] + [s["lo"] for s in self.spec] + [-d_bound, 0.0])
+        self.z_max = Z_MAX if self.gv is None else Z_MAX_GEO
+        self.hi = np.array([math.log(max(w_hi, w_lo))] + [s["hi"] for s in self.spec] + [d_bound, self.z_max])
         self.fixed = {}
         for n, v in (fixed or {}).items():
             if n not in self.names:
@@ -191,6 +198,7 @@ class TwoCurveFit:
         self.t = [model_time(c.q, c.i_sp, model.ramp_s) for c in self.curves]
         n = np.array([len(c.q) for c in self.curves], float)
         self.weights = np.sqrt(n.mean() / n)              # every curve counts equally
+        self.n_data = int(n.sum())
         self.steps = np.array([2e-3] + [2e-3 if s["name"].startswith("dU0_") else 1e-2 for s in self.spec]
                               + [2e-3, 2e-4])
         self.last_T_max = None
@@ -256,6 +264,7 @@ class TwoCurveFit:
                 i += n; j += 1
             out.append(row)
         self.last_T = Tm[0]
+        self.last_T_all = Tm
         return out
 
     def model_curves(self, x):
@@ -264,8 +273,15 @@ class TwoCurveFit:
     def _res(self, Vm):
         return np.concatenate([w * (v - c.V) for w, v, c in zip(self.weights, Vm, self.curves)])
 
+    def _pen(self, T):
+        """Window penalty residuals (one per curve): WINDOW_PENALTY x (T_end - 1) for data beyond the network window."""
+        if not self.window_penalty:
+            return np.zeros(0)
+        return WINDOW_PENALTY * np.maximum(0.0, np.asarray(T, float) - 1.0)
+
     def residuals(self, xf):
-        return self._res(self.model_curves(self.full(xf)))
+        r = self._res(self.model_curves(self.full(xf)))
+        return np.concatenate([r, self._pen(self.last_T)])
 
     def jacobian(self, xf):
         x0 = self.full(xf)
@@ -278,9 +294,13 @@ class TwoCurveFit:
                 xp[j], xm[j] = x0[j] + h, x0[j] - h
             X += [xp, xm]
         C = self.curves_batch(X)
-        J = np.empty((sum(len(c.q) for c in self.curves), len(self.free)))
+        T = self.last_T_all
+        npen = len(self._pen(T[0]))
+        J = np.empty((sum(len(c.q) for c in self.curves) + npen, len(self.free)))
         for col, j in enumerate(self.free):
-            J[:, col] = (self._res(C[2 * col]) - self._res(C[2 * col + 1])) / (X[2 * col][j] - X[2 * col + 1][j])
+            dx = X[2 * col][j] - X[2 * col + 1][j]
+            J[:, col] = (np.concatenate([self._res(C[2 * col]), self._pen(T[2 * col])])
+                         - np.concatenate([self._res(C[2 * col + 1]), self._pen(T[2 * col + 1])])) / dx
         return J
 
     # ------------------------------------------------------------------ fit
@@ -335,7 +355,7 @@ class TwoCurveFit:
             sol = self.fit_from(x0, max_nfev)
             sols.append(sol)
             if log:
-                log(f"  start {s}: rms {1e3 * np.sqrt(np.mean(sol.fun ** 2)):.2f} mV, nfev {sol.nfev}, "
+                log(f"  start {s}: rms {1e3 * np.sqrt(np.mean(sol.fun[:self.n_data] ** 2)):.2f} mV, nfev {sol.nfev}, "
                     + ", ".join(f"{n} {v:.4g}" for n, v in self.natural(self.full(sol.x)).items()))
         sols.sort(key=lambda s: s.cost)
         return sols
@@ -384,7 +404,7 @@ class TwoCurveFit:
                     flags.append({"flag": "Z_CC_zero", "level": "info", "msg": "contact resistance at its lower "
                                   "bound 0 (the data ask for no extra ohmic drop)"})
                 elif at_hi:
-                    flags.append({"flag": "box_edge", "level": "warn", "param": n, "msg": f"Z_CC at {Z_MAX} Ohm m2"})
+                    flags.append({"flag": "box_edge", "level": "warn", "param": n, "msg": f"Z_CC at {self.z_max} Ohm m2"})
             elif n == "w_S" and (at_lo or at_hi):
                 which = "fastest" if at_lo else "slowest"
                 flags.append({"flag": "rate_edge", "level": "warn", "param": n,
@@ -398,7 +418,7 @@ class TwoCurveFit:
                 flags.append({"flag": "poorly_identified", "level": "warn", "param": n,
                               "msg": f"sd of {n} is {100 * sd_tot_int[col] / width:.0f} % of the box width"})
         rms = [1e3 * float(np.sqrt(np.mean((v - c.V) ** 2))) for v, c in zip(Vm, self.curves)]
-        rms_all = 1e3 * float(np.sqrt(np.mean(best.fun ** 2)))
+        rms_all = 1e3 * float(np.sqrt(np.mean(best.fun[:self.n_data] ** 2)))     # data residuals only (no penalty)
         if rms_all > MISFIT_WARN:
             flags.append({"flag": "misfit", "level": "warn" if rms_all <= MISFIT_BAD else "bad",
                           "msg": f"rms misfit {rms_all:.1f} mV, above the network's own error (~1-2.5 mV vs FV): the "
@@ -435,7 +455,7 @@ class TwoCurveFit:
                 z = np.abs(s.x - xf) / np.where(sd > 0, sd, np.inf)
                 accepted.append(self.full(s.x))
                 if np.max(z) > sd_rel_unique:
-                    alt.append({"rms_mV": 1e3 * float(np.sqrt(np.mean(s.fun ** 2))),
+                    alt.append({"rms_mV": 1e3 * float(np.sqrt(np.mean(s.fun[:self.n_data] ** 2))),
                                 "params": self.natural(self.full(s.x)), "max_shift_sd": float(np.max(z)),
                                 "shifted": [self.names[self.free[i]] for i in np.nonzero(z > 2.0)[0]]})
         if alt:
@@ -465,7 +485,7 @@ class TwoCurveFit:
             "b": [bb * math.exp(lb) for bb, lb in zip(self.p.b, chem_effects(self.spec, list(x[1:1 + self.k]))[1])],
             "k0_1_mult": math.exp(chem_effects(self.spec, list(x[1:1 + self.k]))[2][0]),
             "flags": flags, "alternatives": alt, "spread": spread, "n_equivalent_starts": len(accepted),
-            "starts": [{"rms_mV": 1e3 * float(np.sqrt(np.mean(s.fun ** 2))), "nfev": int(s.nfev),
+            "starts": [{"rms_mV": 1e3 * float(np.sqrt(np.mean(s.fun[:self.n_data] ** 2))), "nfev": int(s.nfev),
                         "params": self.natural(self.full(s.x))} for s in sols],
             "x": x.tolist(),
             "geo": self.geo,
@@ -598,7 +618,7 @@ def fv_check(fit: TwoCurveFit, x, N=(20, 10), refit=True, log=None):
             bias[n] = 1e3 * dv if (n == "d" or n.startswith("dU0_")) else (1e4 * dv if n == "Z_CC" else 100 * dv)
         out["network_bias"] = bias
         out["network_bias_units"] = "as sd (w_S, b, k0: %; dU0, d: mV; Z_CC: Ohm cm2)"
-        out["refit_rms_mV"] = 1e3 * float(np.sqrt(np.mean(sol.fun ** 2)))
+        out["refit_rms_mV"] = 1e3 * float(np.sqrt(np.mean(sol.fun[:f2.n_data] ** 2)))
         if log:
             log("  network bias at the solution: " + ", ".join(f"{n} {v:+.2f}" for n, v in bias.items()))
     return out

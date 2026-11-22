@@ -25,6 +25,17 @@ whose estimated model rates sit 1.25x inside the network's range; fallback: the 
 to (or contains) the estimate, widest first.  Predictions are scored inside the network window (T <= 1).
 Points: 80, uniform in capacity from 2 % to 90 % of the measured end capacity (the tool's CSV rule).
 Output: results/lispan/spandb/<cell>.json, summary.csv and summary.json.
+
+Network v5 (geometry inputs, checkpoint with "geo_inputs"; docs/GEOMETRY.md "SPAN-DB refit with v5"): every cell is
+fitted in a model cell with the cell's reported geometry.  The model cell must carry the same current density as the
+real one, so its sulfur content is the model-equivalent loading m_eq = w_S x (loading in the data's capacity basis)
+[mg model-S/cm2] (one correction iteration when the fitted w_S moves the loading by more than 5 %).  The cathode:
+  - thickness reported: L as reported, f = m_eq / (0.767 L / 100 um);
+  - porosity reported (no thickness): f from the porosity, L from m_eq;
+  - neither: f = 3 (prior, porosity 0.62), L from m_eq; refits at f = 2 and 4 give the geometry spread;
+  - no loading: m_eq = 1.22 x 0.95 mg/cm2 (typical utilization x SPAN-DB median loading), refits at x0.5 and x2;
+  - f clipped to [1, 5] and L to [20, 200] um (flag geometry_clipped); separator assumed polyolefin (flag otherwise).
+The spread (largest change of each parameter over the refits) is added in quadrature to sd_total -> sd_total_geo.
 """
 
 import argparse
@@ -45,6 +56,7 @@ import torch  # noqa: E402
 
 from dfn_pinn.lispan.chem_pinn import load_chem_model  # noqa: E402
 from dfn_pinn.lispan.two_curve import Curve, TwoCurveFit, fv_check, model_time, network_sd_for, w_bounds, W_LIMITS  # noqa: E402
+from lispan_spandb_geometry import num as num_text, separator_class  # noqa: E402
 
 OUT = ROOT / "results" / "lispan" / "spandb"
 _W = {}
@@ -88,6 +100,13 @@ def basis_key(b):
 
 def cell_curves(db, cell_id):
     """Chosen discharge curves of a cell: list of dicts (current A/g on the capacity basis, q, V, label, ...) and notes."""
+    rows, s_frac, act = curve_rows(db, cell_id)
+    return choose_rate_curves(rows, s_frac, act)
+
+
+def curve_rows(db, cell_id):
+    """Every usable discharge curve of a cell (all tests): list of dicts with the current [A/g] on the capacity basis,
+    raw points, cycle number, test, basis notes; plus the S fraction of the SPAN and the active fraction."""
     cell = db["cells"][cell_id]
     el = db["electrodes"].get(cell["electrode_id"], {})
     mat = db["materials"].get(el.get("material_id", ""), {})
@@ -142,6 +161,11 @@ def cell_curves(db, cell_id):
         rows.append({"curve_id": k["curve_id"], "test_id": k["test_id"], "test_type": t["test_type"], "i_sp": i / 1000.0,
                      "label": k["legend_label"] or k["rate_reported"], "cycle": cyc, "q_raw": d[:, 0], "v_raw": d[:, 1],
                      "qc": k["qc_status"], "x_basis": xb, "notes": notes, "figure": k["figure"]})
+    return rows, s_frac, act
+
+
+def choose_rate_curves(rows, s_frac, act):
+    """One curve per current from the rate test (rules in the module docstring)."""
     rate_rows = [r for r in rows if r["test_type"] == "rate"]
     by_test = {}
     for r in rate_rows:
@@ -259,10 +283,139 @@ def choose_pair(model, curves, q_ends):
     return best[1], best[2], "fallback_closest" if best[0][0] > 0 else "fallback_contains", w_est
 
 
+def load_network(network):
+    """Chemistry network (v2-v4) or geometry network (v5, checkpoint train config with 'geo_inputs')."""
+    ck = torch.load(network, map_location="cpu", weights_only=False)
+    if "geo_inputs" in ck.get("train", {}):
+        from dfn_pinn.lispan.geo_pinn import load_geo_model
+        return load_geo_model(network)[0]
+    return load_chem_model(network)[0]
+
+
 def _init(network):
     torch.set_num_threads(1)
-    _W["model"] = load_chem_model(network)[0]
+    _W["model"] = load_network(network)
     _W["net_sd"] = network_sd_for(network)
+
+
+# ---------------------------------------------------------------------- geometry (network v5)
+M_S_REF = 0.767          # mg S/cm2 of the reference model cell (100 um, f = 1)
+F_PRIOR, F_SPREAD = 3.0, (2.0, 4.0)
+LOADING_PRIOR, U_TYP, LOAD_SPREAD = 0.95, 1.22, (0.5, 2.0)   # SPAN-DB median loading, median utilization (v4)
+L_BOX, F_BOX = (20.0, 200.0), (1.0, 5.0)
+
+
+def cell_geometry(db, cell_id, x_basis, s_frac, act):
+    """Reported geometry of a cell: sulfur loading, loading in the data's capacity basis, thickness, porosity,
+    separator class."""
+    cell = db["cells"][cell_id]
+    el = db["electrodes"].get(cell["electrode_id"], {})
+    l_s = num_text(el.get("loading_s_mg_cm2"))
+    l_span = num_text(el.get("loading_span_mg_cm2"))
+    if l_s is None and l_span is not None and s_frac:
+        l_s = l_span * s_frac
+    basis_load = None
+    if x_basis == "S":
+        basis_load = l_s
+    elif x_basis == "SPAN":
+        basis_load = l_span if l_span is not None else (l_s / s_frac if (l_s is not None and s_frac) else None)
+    elif x_basis == "electrode" and l_s is not None and s_frac and act:
+        basis_load = l_s / (s_frac * act)
+    L = num_text(el.get("thickness_um"))
+    por = num_text(el.get("porosity"))
+    if por is not None and por > 1.0:
+        por /= 100.0
+    if por is not None and not 0.05 < por < 0.95:
+        por = None
+    return {"loading_S_mg_cm2": l_s, "loading_basis_mg_cm2": basis_load, "thickness_um": L, "porosity": por,
+            "separator": cell.get("separator"), "separator_class": separator_class(cell.get("separator")),
+            "cell_format": cell.get("cell_format")}
+
+
+def model_geometry(g, w, f_override=None, load_scale=1.0):
+    """Model cell {L_cat_um, f} and its provenance for active-sulfur factor w (the current density of the model cell
+    equals the real one: model-S loading m_eq = w x loading in the data basis)."""
+    from dfn_pinn.lispan.geometry import f_from_porosity
+    from dfn_pinn.lispan.params import LiSPANParams
+    notes = []
+    if g["loading_basis_mg_cm2"] is not None:
+        m_eq, src = w * g["loading_basis_mg_cm2"], "w_S x loading (data basis)"
+    elif g["loading_S_mg_cm2"] is not None:
+        m_eq, src = U_TYP * g["loading_S_mg_cm2"], "typical utilization x loading_S"
+        notes.append("loading_basis_assumed")
+    else:
+        m_eq, src = U_TYP * LOADING_PRIOR, "prior (no loading)"
+        notes.append("loading_prior")
+    m_eq *= load_scale
+    L, f = g["thickness_um"], None
+    if f_override is not None:
+        f, fsrc = f_override, "spread"
+    elif L is not None:
+        f, fsrc = m_eq / (M_S_REF * L / 100.0), "thickness"
+    elif g["porosity"] is not None:
+        f, fsrc = f_from_porosity(LiSPANParams(), g["porosity"]), "porosity"
+    else:
+        f, fsrc = F_PRIOR, "prior"
+        notes.append("f_prior")
+    if fsrc != "thickness" or f_override is not None:
+        L = 100.0 * m_eq / (M_S_REF * f)
+    clipped = False
+    if not F_BOX[0] <= f <= F_BOX[1]:
+        f = min(max(f, F_BOX[0]), F_BOX[1]); clipped = True
+        if fsrc == "thickness":
+            L = 100.0 * m_eq / (M_S_REF * f)            # keep the current density: thickness follows the clipped f
+    if not L_BOX[0] <= L <= L_BOX[1]:
+        L = min(max(L, L_BOX[0]), L_BOX[1]); clipped = True
+    if clipped:
+        notes.append("geometry_clipped")
+    return {"L_cat_um": L, "f": f, "m_eq_mg_cm2": m_eq, "loading_source": src, "f_source": fsrc, "notes": notes}
+
+
+def fit_geo(model, pair, g, w0, starts, net_sd):
+    """v5 fit with the cell's geometry: multi-start at the geometry of w0, one correction when the fitted w_S moves the
+    model-equivalent loading by more than 5 %, then the geometry spread (prior f / loading) from the solution."""
+    mg = model_geometry(g, w0)
+    fit = TwoCurveFit(model, pair, network_sd=net_sd, geo={"L_cat_um": mg["L_cat_um"], "f": mg["f"]})
+    sols = fit.fit(starts, 0)
+    w1 = math.exp(fit.full(sols[0].x)[0])
+    iters = 1
+    if abs(math.log(w1 / w0)) > 0.05:
+        mg = model_geometry(g, w1)
+        fit2 = TwoCurveFit(model, pair, network_sd=net_sd, geo={"L_cat_um": mg["L_cat_um"], "f": mg["f"]})
+        if fit2.free == fit.free:
+            x0s = [s.x for s in sols[:3]] + [fit2.data_start()]
+            sols = sorted((fit2.fit_from(x0) for x0 in x0s), key=lambda s: s.cost)
+        else:
+            sols = fit2.fit(starts, 0)
+        fit, iters = fit2, 2
+    rep = fit.report(sols)
+    x = np.asarray(rep["x"])
+    w = math.exp(x[0])
+    alts = []
+    if "f_prior" in mg["notes"]:
+        alts += [("f", fv, model_geometry(g, w, f_override=fv)) for fv in F_SPREAD]
+    if "loading_prior" in mg["notes"] or "loading_basis_assumed" in mg["notes"]:
+        alts += [("loading", sc, model_geometry(g, w, load_scale=sc)) for sc in LOAD_SPREAD]
+    spread, alt_rows = {}, []
+    for kind, val, ag in alts:
+        try:
+            fa = TwoCurveFit(model, pair, network_sd=net_sd, geo={"L_cat_um": ag["L_cat_um"], "f": ag["f"]})
+            sa = fa.fit_from(sols[0].x)
+            xa = fa.full(sa.x)
+        except ValueError as exc:
+            alt_rows.append({"kind": kind, "value": val, "error": str(exc)})
+            continue
+        pa = fa.natural(xa)
+        alt_rows.append({"kind": kind, "value": val, "L_cat_um": ag["L_cat_um"], "f": ag["f"], "params": pa,
+                         "rms_mV": 1e3 * float(np.sqrt(np.mean(sa.fun[:fa.n_data] ** 2)))})
+        for j, n in enumerate(fit.names):
+            dv = xa[j] - x[j]
+            dv = 1e3 * dv if (n == "d" or n.startswith("dU0_")) else (1e4 * dv if n == "Z_CC" else 100 * dv)
+            spread[n] = max(spread.get(n, 0.0), abs(dv))
+    sd_geo = {n: math.sqrt(v ** 2 + spread.get(n, 0.0) ** 2) for n, v in rep["sd_total"].items()}
+    geo_info = {**mg, "iterations": iters, "w_S_geometry": w if iters == 2 else w0, "spread": spread,
+                "spread_fits": alt_rows, "separator_class": g["separator_class"], "reported": g}
+    return fit, sols, rep, geo_info, sd_geo
 
 
 def run_cell(job):
@@ -286,9 +439,20 @@ def run_cell(job):
                     "currents_A_g": [c.i_sp for c in curves]}
         a, b, pair_rule, w_est = pair
         base.update(pair_rule=pair_rule, w_est=w_est)
-        fit = TwoCurveFit(model, [curves[a], curves[b]], network_sd=_W["net_sd"])
-        sols = fit.fit(args["starts"], 0)
-        rep = fit.report(sols)
+        geo_out = {}
+        if hasattr(model, "geo_inputs"):
+            g = cell_geometry(db, cell_id, info["x_bases"][0] if info["x_bases"] else "unknown", info["s_frac"],
+                              info["active_frac"])
+            fit, sols, rep, geo_info, sd_geo = fit_geo(model, [curves[a], curves[b]], g, w_est, args["starts"],
+                                                        _W["net_sd"])
+            geo_out = {"geo": [math.log(fit.geo["L_cat_um"]), fit.geo["f"]], "geometry": geo_info, "sd_total_geo": sd_geo}
+            if g["separator_class"] not in ("celgard_2400", "celgard_2500", "celgard_2325", "celgard_2320",
+                                            "celgard_2300", "celgard_other", "pe_20um", "pp_25um", "NR"):
+                geo_info["notes"].append("separator_not_polyolefin")
+        else:
+            fit = TwoCurveFit(model, [curves[a], curves[b]], network_sd=_W["net_sd"])
+            sols = fit.fit(args["starts"], 0)
+            rep = fit.report(sols)
         x = np.asarray(rep["x"])
         preds = []
         for k, c in enumerate(curves):
@@ -314,8 +478,11 @@ def run_cell(job):
                 "calibration_curves": [rows[a]["curve_id"], rows[b]["curve_id"]],
                 "calibration_cycles": [rows[a]["cycle"], rows[b]["cycle"]], "curve_notes": sorted({n for r in rows for n in r["notes"]}),
                 "currents_A_g": [c.i_sp for c in curves], "labels": [c.label for c in curves],
-                "fit": {k: rep[k] for k in ("params", "sd", "sd_total", "rms_mV", "rms_per_curve_mV", "T_max", "model_rates",
-                                            "U0", "b", "k0_1_mult", "flags", "spread", "x")},
+                "fit": {**{k: rep[k] for k in ("params", "sd", "sd_total", "rms_mV", "rms_per_curve_mV", "T_max", "model_rates",
+                                               "U0", "b", "k0_1_mult", "flags", "spread", "x")},
+                        **({"sd_total_geo": geo_out["sd_total_geo"], "transport_load_A_m": rep.get("transport_load_A_m")}
+                           if geo_out else {})},
+                **({k: geo_out[k] for k in ("geo", "geometry")} if geo_out else {}),
                 "curves": [{"label": c.label, "i_sp": c.i_sp, "q": c.q.tolist(), "V": c.V.tolist(), "V_fit": v.tolist()}
                            for c, v in zip([curves[a], curves[b]], Vm)],
                 "predictions": preds,
@@ -331,7 +498,8 @@ def write_summary(out, results, network, n_cells, wall_s):
         w = csv.writer(fh)
         w.writerow(["cell", "paper", "electrolyte_family", "info_level", "status", "calibration", "rms_mV", "w_S", "sd_w_S_pct",
                     "dU0_2_mV", "dU0_3rel2_mV", "b_12", "b_3", "k0_1", "d_mV", "Z_CC_ohm_cm2", "U0_1", "U0_2", "U0_3",
-                    "n_pred", "pred_rms_median_mV", "flags", "s_frac", "x_basis"])
+                    "n_pred", "pred_rms_median_mV", "flags", "s_frac", "x_basis", "L_cat_um", "f", "f_source",
+                    "m_eq_mg_cm2", "geo_notes"])
         for r in sorted(results, key=lambda r: r["cell"]):
             if r["status"] != "fitted":
                 w.writerow([r["cell"], r.get("paper"), r.get("electrolyte_family"), r.get("info_level"), r["status"], r.get("reason")])
@@ -344,7 +512,10 @@ def write_summary(out, results, network, n_cells, wall_s):
                         f"{1e3 * p['dU0_3rel2']:.1f}", f"{p['b_12']:.3f}", f"{p['b_3']:.3f}", f"{p['k0_1']:.3g}",
                         f"{1e3 * p['d']:.1f}", f"{1e4 * p['Z_CC']:.1f}", *[f"{u:.4f}" for u in f["U0"]],
                         len(pr), f"{np.median(pr):.1f}" if pr else "", ";".join(sorted({fl['flag'] for fl in f['flags'] if fl['level'] != 'info'})),
-                        r.get("s_frac"), ",".join(r.get("x_bases", []))])
+                        r.get("s_frac"), ",".join(r.get("x_bases", [])),
+                        *((f"{r['geometry']['L_cat_um']:.1f}", f"{r['geometry']['f']:.3f}", r["geometry"]["f_source"],
+                           f"{r['geometry']['m_eq_mg_cm2']:.3f}", ";".join(r["geometry"]["notes"]))
+                          if r.get("geometry") else ("", "", "", "", ""))])
     (out / "summary.json").write_text(json.dumps({"network": network, "n_cells": n_cells, "wall_s": wall_s,
                                                   "results": [{k: v for k, v in r.items() if k not in ("curves",)} for r in results]},
                                                  indent=1, default=float))
@@ -394,7 +565,9 @@ def main():
                 print(f"{r['cell']:34s} {r['electrolyte_family'][:12]:12s} L{r['info_level']:2s} rms {f['rms_mV']:6.1f} mV | "
                       f"w_S {f['params']['w_S']:.3f} d {1e3 * f['params']['d']:+5.0f} Z {1e4 * f['params']['Z_CC']:5.0f} | "
                       f"pred {len(pr)}: " + ", ".join(f"{p['rms_mV']:.0f}" for p in pr) + " mV | "
-                      + ",".join(sorted({fl['flag'] for fl in f['flags'] if fl['level'] != 'info'})) + f" ({r['wall_s']:.0f} s)", flush=True)
+                      + ",".join(sorted({fl['flag'] for fl in f['flags'] if fl['level'] != 'info'}))
+                      + (f" | L {r['geometry']['L_cat_um']:.0f} f {r['geometry']['f']:.2f} ({r['geometry']['f_source']})"
+                         if r.get("geometry") else "") + f" ({r['wall_s']:.0f} s)", flush=True)
             else:
                 print(f"{r['cell']:34s} {r['status']}: {r.get('reason')}", flush=True)
     write_summary(out, results, a.network, len(cells), time.time() - t0)
