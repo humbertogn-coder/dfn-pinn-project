@@ -1,0 +1,1095 @@
+{
+ "entries": [
+  {
+   "id": "corpus.screened",
+   "value": 542,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/screened",
+   "text": [
+    "542 publication records"
+   ]
+  },
+  {
+   "id": "corpus.publications",
+   "value": 297,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/publications_with_cells",
+   "text": [
+    "297 publications"
+   ]
+  },
+  {
+   "id": "corpus.cells",
+   "value": 2933,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/cells",
+   "text": [
+    "2,933 cells"
+   ]
+  },
+  {
+   "id": "corpus.curves",
+   "value": 8001,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/curves",
+   "text": [
+    "8,001"
+   ]
+  },
+  {
+   "id": "corpus.flagged",
+   "value": 2269,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/curves_by_qc/flagged",
+   "text": [
+    "2,269 (28%)"
+   ]
+  },
+  {
+   "id": "corpus.with_points",
+   "value": 7317,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/temperature/curves_with_points",
+   "text": [
+    "7,317 curves"
+   ]
+  },
+  {
+   "id": "corpus.stated_T",
+   "value": 2651,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/temperature/stated_temperature",
+   "text": [
+    "2,651"
+   ]
+  },
+  {
+   "id": "corpus.nominal",
+   "value": 6769,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/temperature/nominal_ambient_or_not_stated",
+   "text": [
+    "6,769 curves"
+   ]
+  },
+  {
+   "id": "surrogate.validation_mean",
+   "value": 4.519731330613575,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/validation_mean",
+   "text": [
+    "4.5 mV on the 72 validation cases"
+   ]
+  },
+  {
+   "id": "surrogate.validation_max",
+   "value": 21.821504367656814,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/validation_max",
+   "text": [
+    "maximum of 21.8 mV"
+   ]
+  },
+  {
+   "id": "surrogate.selection_mean",
+   "value": 0.6451879978816705,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/selection_mean",
+   "text": [
+    "0.65 mV on the 24 checkpoint-selection cases"
+   ]
+  },
+  {
+   "id": "surrogate.locked_mean",
+   "value": 1.9623800651654422,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/mean_mV",
+   "text": [
+    "the mean error is 2.0 mV"
+   ]
+  },
+  {
+   "id": "surrogate.locked_median",
+   "value": 0.5285391596834348,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/median_mV",
+   "text": [
+    "the median 0.5 mV"
+   ]
+  },
+  {
+   "id": "surrogate.locked_max",
+   "value": 17.671293705439435,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/max_mV",
+   "text": [
+    "the maximum 17.7 mV"
+   ]
+  },
+  {
+   "id": "cells.theta_median",
+   "value": 0.0022620388794672547,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/transport_load/median",
+   "text": [
+    "0.0023 A m⁻¹"
+   ]
+  },
+  {
+   "id": "cells.theta_share",
+   "value": 0.8359375,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/transport_load/share_le_0.006",
+   "text": [
+    "84% of the cells"
+   ]
+  },
+  {
+   "id": "known.true.U1",
+   "value": 1.5023088487339904,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_true/U1",
+   "text": [
+    "1.5, 2.0 and 4.6 mV"
+   ]
+  },
+  {
+   "id": "known.true.U3",
+   "value": 4.595262100812573,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_true/U3",
+   "text": [
+    "1.5, 2.0 and 4.6 mV"
+   ]
+  },
+  {
+   "id": "known.true.k1",
+   "value": 3.6868321202232295,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_true/k1",
+   "text": [
+    "3.7%"
+   ]
+  },
+  {
+   "id": "known.true.Z",
+   "value": 2.156552862034409,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_true/Z",
+   "text": [
+    "2.2 Ω cm²"
+   ]
+  },
+  {
+   "id": "known.fixed.U1",
+   "value": 12.7071249499313,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v4/U1",
+   "text": [
+    "12.7, 16.0 and 51.7 mV"
+   ]
+  },
+  {
+   "id": "known.fixed.U3",
+   "value": 51.74812488985083,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v4/U3",
+   "text": [
+    "12.7, 16.0 and 51.7 mV"
+   ]
+  },
+  {
+   "id": "known.fixed.k1",
+   "value": 73.53608871752326,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v4/k1",
+   "text": [
+    "74%"
+   ]
+  },
+  {
+   "id": "known.fixed.Z",
+   "value": 13.470633824204391,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v4/Z",
+   "text": [
+    "13.5 Ω cm²"
+   ]
+  },
+  {
+   "id": "known.loading.U1",
+   "value": 3.3041577125636072,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_load/U1",
+   "text": [
+    "3.3, 1.9 and 5.2 mV"
+   ]
+  },
+  {
+   "id": "known.loading.k1",
+   "value": 6.738057225084879,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_load/k1",
+   "text": [
+    "6.7%"
+   ]
+  },
+  {
+   "id": "known.loading.Z",
+   "value": 5.816680906809101,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/known_truth_rms/v5_load/Z",
+   "text": [
+    "5.8 Ω cm²"
+   ]
+  },
+  {
+   "id": "rate.cells",
+   "value": 171,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/cells_with_two_or_more_currents",
+   "text": [
+    "171 cells"
+   ]
+  },
+  {
+   "id": "rate.fitted",
+   "value": 141,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/fitted_all",
+   "text": [
+    "For 141 of them"
+   ]
+  },
+  {
+   "id": "rate.eligible",
+   "value": 128,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/eligible/n",
+   "text": [
+    "128 eligible cells from 69 publications"
+   ]
+  },
+  {
+   "id": "rate.two_currents",
+   "value": 23,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/structure/exactly_two_usable_currents",
+   "text": [
+    "23 cells have exactly two usable currents"
+   ]
+  },
+  {
+   "id": "rate.with_interp",
+   "value": 88,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/structure/with_scored_in_between_prediction",
+   "text": [
+    "88 cells have at least one scored interpolated prediction"
+   ]
+  },
+  {
+   "id": "rate.calibration",
+   "value": 94,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/calibration_within",
+   "text": [
+    "within 25 mV for 94 cells"
+   ]
+  },
+  {
+   "id": "rate.solver",
+   "value": 81,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/and_solver_check",
+   "text": [
+    "met by 81 of them"
+   ]
+  },
+  {
+   "id": "rate.scale",
+   "value": 78,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/and_scale_factor",
+   "text": [
+    "the bound on the scale factor by 78"
+   ]
+  },
+  {
+   "id": "rate.tested",
+   "value": 57,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/interpolation_tested",
+   "text": [
+    "57 have an interpolated prediction"
+   ]
+  },
+  {
+   "id": "rate.passed",
+   "value": 33,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/interpolation_passed",
+   "text": [
+    "33 pass it"
+   ]
+  },
+  {
+   "id": "rate.calibration_only",
+   "value": 21,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/calibration_only",
+   "text": [
+    "21 have none"
+   ]
+  },
+  {
+   "id": "rate.all",
+   "value": 54,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/all_criteria",
+   "text": [
+    "54 cells from 36 publications"
+   ]
+  },
+  {
+   "id": "rate.interp_n",
+   "value": 155,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/in_between_predictions/n",
+   "text": [
+    "155 interpolated predictions"
+   ]
+  },
+  {
+   "id": "rate.interp_median",
+   "value": 25.089512544058977,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/in_between_predictions/median_mV",
+   "text": [
+    "155 interpolated predictions is 25 mV"
+   ]
+  },
+  {
+   "id": "rate.extrap_median",
+   "value": 36.9269468069528,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/extrapolated_predictions/median_mV",
+   "text": [
+    "56 extrapolated predictions is 37 mV"
+   ]
+  },
+  {
+   "id": "rate.thresholds",
+   "value": 76,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/threshold_sensitivity/50/all_criteria",
+   "text": [
+    "12, 54, 67 and 76"
+   ]
+  },
+  {
+   "id": "rate.example_fit",
+   "value": 13.068002233355545,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig3/fit_mV",
+   "text": [
+    "misfit of 13 mV"
+   ]
+  },
+  {
+   "id": "rate.example_interp",
+   "value": 20.49727137284892,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig3/interpolation",
+   "text": [
+    "an error of 20 mV"
+   ]
+  },
+  {
+   "id": "rate.example_extrap",
+   "value": 86.83443641890976,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig3/extrapolation",
+   "text": [
+    "fails by 87 mV"
+   ]
+  },
+  {
+   "id": "rate.loading_or",
+   "value": 0.3200006097925632,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/loading/gee_all_complete_cases/odds_ratio_per_e_fold",
+   "text": [
+    "odds ratio of 0.32 per e-fold of loading (0.16–0.64, p = 0.001; 56 publications)"
+   ]
+  },
+  {
+   "id": "rate.loading_or_cal",
+   "value": 0.27268904766829555,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/loading/gee_outcome_calibration_within_25/odds_ratio_per_e_fold",
+   "text": [
+    "odds ratio 0.27, 0.10–0.74"
+   ]
+  },
+  {
+   "id": "rate.registration_cells",
+   "value": 115,
+   "source": "report/explore/explore_spandb.json",
+   "key": "rate_tests_model_free/cells",
+   "text": [
+    "115 cells from 62 publications"
+   ]
+  },
+  {
+   "id": "rate.registration_s",
+   "value": 0.4411764705882353,
+   "source": "report/explore/explore_spandb.json",
+   "key": "rate_tests_model_free/cells_with_stretch_below_0p9_at_5x",
+   "text": [
+    "In 44% of the cells"
+   ]
+  },
+  {
+   "id": "z.all",
+   "value": 0.5777777777777778,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "fitted_Z_vs_charge_branch_slope/all_fitted/spearman",
+   "text": [
+    "0.58 for all eligible cells with charge curves (55 cells, 33 publications)"
+   ]
+  },
+  {
+   "id": "z.cal",
+   "value": 0.7084321475625822,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "fitted_Z_vs_charge_branch_slope/calibration_compatible/spearman",
+   "text": [
+    "0.71 for the calibration-compatible cells (45 cells)"
+   ]
+  },
+  {
+   "id": "z.des",
+   "value": 0.7893772893772893,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "fitted_Z_vs_charge_branch_slope/all_criteria/spearman",
+   "text": [
+    "0.79 for the cells that meet all criteria (27 cells, 19 publications; interval from resampling publications 0.59–0.92)"
+   ]
+  },
+  {
+   "id": "z.ratio",
+   "value": 0.5904832862996943,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "fitted_Z_vs_charge_branch_slope/all_criteria/Z_over_slope_q/1",
+   "text": [
+    "median ratio of 0.59"
+   ]
+  },
+  {
+   "id": "z.k",
+   "value": 0.5784084964056557,
+   "source": "report/explore/explore_spandb.json",
+   "key": "caveats_of_fitted_parameters/Z_vs_k0_1/spearman",
+   "text": [
+    "rank correlation 0.58"
+   ]
+  },
+  {
+   "id": "z.eis",
+   "value": 0.2588235294117647,
+   "source": "report/explore/explore_spandb.json",
+   "key": "caveats_of_fitted_parameters/reported_EIS_vs_fitted_Z/spearman",
+   "text": [
+    "rank correlation 0.26, p = 0.33"
+   ]
+  },
+  {
+   "id": "pairs.n",
+   "value": 16,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "z_pairs/pairs",
+   "text": [
+    "Sixteen such pairs"
+   ]
+  },
+  {
+   "id": "pairs.significant",
+   "value": 13,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "z_pairs/abs_z_above_2",
+   "text": [
+    "In 13 pairs"
+   ]
+  },
+  {
+   "id": "pairs.charge",
+   "value": 9,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "z_pairs/same_sign_as_charge_slope",
+   "text": [
+    "in nine (rank correlation 0.70, p = 0.025)"
+   ]
+  },
+  {
+   "id": "u1.ether",
+   "value": 46.90259083178422,
+   "source": "report/findings_deck/numbers.json",
+   "key": "class_effects/U0_1_mV:ether (dilute)/0",
+   "text": [
+    "47 mV higher in dilute ether electrolytes than in carbonate electrolytes (14–80 mV, p = 0.005"
+   ]
+  },
+  {
+   "id": "sulfur.random",
+   "value": 3.9202187037497023,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "sulfur_content/random_intercept/slope_mV_per_wt",
+   "text": [
+    "3.9 mV per wt % in a random-intercept model (2.2–5.6; 246 cells, 113 publications"
+   ]
+  },
+  {
+   "id": "sulfur.between",
+   "value": 4.191611494863068,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "sulfur_content/between_publication/slope_mV_per_wt",
+   "text": [
+    "4.2 mV per wt % (2.2–6.1)"
+   ]
+  },
+  {
+   "id": "sulfur.within",
+   "value": 2.9837837644644942,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "sulfur_content/within_publication/slope_mV_per_wt",
+   "text": [
+    "3.0 mV per wt % with an interval that includes zero (−0.6 to 6.6, p = 0.10; 72 cells in 26 publications)"
+   ]
+  },
+  {
+   "id": "sulfur.positive",
+   "value": 12,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "sulfur_content/per_publication_slopes/positive",
+   "text": [
+    "only 12 of the 24 publications"
+   ]
+  },
+  {
+   "id": "cyc.pinn_series",
+   "value": 86,
+   "source": "report/cycles/cycles_v5_all.json",
+   "key": "summary/n_series",
+   "text": [
+    "Of 86 such series (77 cells, 47 publications)"
+   ]
+  },
+  {
+   "id": "cyc.pinn_usable",
+   "value": 47,
+   "source": "report/cycles/cycles_v5_all.json",
+   "key": "summary/usable_series",
+   "text": [
+    "47 series from 45 cells"
+   ]
+  },
+  {
+   "id": "reg.two_cycles",
+   "value": 551,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "funnel/with_two_or_more_cycles",
+   "text": [
+    "Of 551 series with two or more cycles"
+   ]
+  },
+  {
+   "id": "reg.ref10",
+   "value": 332,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "funnel/with_reference_at_cycle_10_or_later_and_a_later_cycle",
+   "text": [
+    "332 have a reference at cycle 10 or later"
+   ]
+  },
+  {
+   "id": "reg.accepted",
+   "value": 273,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "funnel/usable",
+   "text": [
+    "273 have at least one accepted later cycle (253 cells, 128 publications, 575 later cycles"
+   ]
+  },
+  {
+   "id": "reg.rejections",
+   "value": 95,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "funnel/rejection_reasons_later_cycles/no_overlap_70pct",
+   "text": [
+    "the overlap rule (95), the misfit threshold (69) or reached a bound of s (11)"
+   ]
+  },
+  {
+   "id": "reg.signal",
+   "value": 15.463422997380244,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "identifiability/signal_5pct_mV_q/1",
+   "text": [
+    "a median of 15 mV r.m.s."
+   ]
+  },
+  {
+   "id": "reg.signal_low",
+   "value": 9,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "identifiability/signal_below_5mV",
+   "text": [
+    "nine of 555 cycles"
+   ]
+  },
+  {
+   "id": "reg.cv",
+   "value": 12.824181694538153,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "identifiability/cv_rms_mV_q/both/1",
+   "text": [
+    "median error of 13 mV, against 21 mV for a translation alone and 56 mV for a scaling alone"
+   ]
+  },
+  {
+   "id": "reg.parity_s",
+   "value": 0.9548507603676009,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig6/s/pearson",
+   "text": [
+    "0.95 for the capacity scale and 0.98 for the voltage translation"
+   ]
+  },
+  {
+   "id": "reg.parity_mean",
+   "value": -0.0037049694180495826,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig6/s/mean_difference",
+   "text": [
+    "−0.004 and +3 mV"
+   ]
+  },
+  {
+   "id": "bal.series",
+   "value": 125,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/series",
+   "text": [
+    "In the 125 series from 74 publications"
+   ]
+  },
+  {
+   "id": "bal.F_obs",
+   "value": 0.23437065368567467,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/F_obs_q/1",
+   "text": [
+    "the median observed loss is 0.23"
+   ]
+  },
+  {
+   "id": "bal.F_scale",
+   "value": 0.21531270458675866,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/F_scale_q/1",
+   "text": [
+    "the median contraction term is 0.22"
+   ]
+  },
+  {
+   "id": "bal.F_cut",
+   "value": 0.019749236815950633,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/F_cut_q/1",
+   "text": [
+    "the median cut-off term is 0.02"
+   ]
+  },
+  {
+   "id": "bal.r",
+   "value": -0.01230027432099973,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/r_bal_q/1",
+   "text": [
+    "the median remainder is −0.01"
+   ]
+  },
+  {
+   "id": "bal.share",
+   "value": 0.968064811219443,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "base/fade10/share_scale_q/1",
+   "text": [
+    "is 97% (interquartile range 85–104%"
+   ]
+  },
+  {
+   "id": "bal.share_ci",
+   "value": 0.9283340406385583,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "base/fade10/share_ci_pub_boot/0",
+   "text": [
+    "93–99% when publications are resampled"
+   ]
+  },
+  {
+   "id": "bal.cut_share",
+   "value": 0.08492785197554369,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "base/fade10/share_cut_q/1",
+   "text": [
+    "8% (4–14%)"
+   ]
+  },
+  {
+   "id": "bal.above1",
+   "value": 43,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/share_above_1",
+   "text": [
+    "exceeds 100% in 43 series"
+   ]
+  },
+  {
+   "id": "bal.sum",
+   "value": 0.9203442376891312,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/sum_ratio_scale",
+   "text": [
+    "0.92 for the contraction and 0.10 for the cut-off"
+   ]
+  },
+  {
+   "id": "branch.cycles",
+   "value": 483,
+   "source": "report/explore/explore_spandb.json",
+   "key": "charge_curves/cycling/after_cycle_10/later_cycles",
+   "text": [
+    "483 later cycles, 228 series, 113 publications"
+   ]
+  },
+  {
+   "id": "branch.opposite",
+   "value": 337,
+   "source": "report/explore/explore_spandb.json",
+   "key": "charge_curves/cycling/after_cycle_10/charge_moves_opposite_ie_polarization",
+   "text": [
+    "in 337 cases (90%)"
+   ]
+  },
+  {
+   "id": "branch.dis",
+   "value": 44.389473190076025,
+   "source": "report/explore/explore_spandb.json",
+   "key": "charge_curves/cycling/after_cycle_10/median_discharge_voltage_loss_mV",
+   "text": [
+    "falls by 44 mV"
+   ]
+  },
+  {
+   "id": "branch.chg",
+   "value": 63.73374601372106,
+   "source": "report/explore/explore_spandb.json",
+   "key": "charge_curves/cycling/after_cycle_10/median_charge_voltage_rise_mV",
+   "text": [
+    "rises by 64 mV"
+   ]
+  },
+  {
+   "id": "fade.series",
+   "value": 263,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/series",
+   "text": [
+    "263 series that span at least 20 cycles (124 publications)"
+   ]
+  },
+  {
+   "id": "fade.median",
+   "value": 6.318271450476969,
+   "source": "report/explore/explore_spandb.json",
+   "key": "capacity_fade/rates_per_100_cycles/active_material_loss_q25_med_q75/1",
+   "text": [
+    "Its median is 6.3% per 100 cycles"
+   ]
+  },
+  {
+   "id": "fade.negative",
+   "value": 54,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/axis_range_fig8/negative",
+   "text": [
+    "negative in 54 series"
+   ]
+  },
+  {
+   "id": "fade.labels",
+   "value": 167,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/series_by_label/not_reported",
+   "text": [
+    "no statement is given (167 series)"
+   ]
+  },
+  {
+   "id": "fade.modified",
+   "value": 2.513611515711263,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/median/0",
+   "text": [
+    "Modified SPAN loses 2.5% of the capacity scale per 100 cycles, against 7.9%"
+   ]
+  },
+  {
+   "id": "fade.modified_p",
+   "value": 0.001474570803292187,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/mixed_normal_scores/p",
+   "text": [
+    "gives p = 0.0015"
+   ]
+  },
+  {
+   "id": "fade.modified_adj",
+   "value": 0.0014134379752543706,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/mixed_adjusted_span_ref_polymer/p",
+   "text": [
+    "p = 0.0014 after adjusting"
+   ]
+  },
+  {
+   "id": "fade.modified_pub",
+   "value": 0.005494163170755498,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/p_mann_whitney_publication_medians",
+   "text": [
+    "p = 0.0055 for the medians of each publication"
+   ]
+  },
+  {
+   "id": "fade.modified_perm",
+   "value": 0.015798420157984203,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/p_permutation_between_publications/p",
+   "text": [
+    "p = 0.016 for the permutation"
+   ]
+  },
+  {
+   "id": "fade.modified_diff",
+   "value": -5.426316841096641,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/modified_vs_rest/difference_of_medians",
+   "text": [
+    "−5.4 percentage points per 100 cycles (−7.8 to −2.1)"
+   ]
+  },
+  {
+   "id": "fade.h50",
+   "value": 3.086554471266345,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/common_horizon/50/modified/median/1",
+   "text": [
+    "0.7% for modified SPAN and 3.1% for the other series (63 and 141 series"
+   ]
+  },
+  {
+   "id": "fade.h100",
+   "value": 2.6730165389818428,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/common_horizon/100/modified/median/0",
+   "text": [
+    "2.7% against 4.7%"
+   ]
+  },
+  {
+   "id": "fade.h200",
+   "value": 5.562534683880621,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/common_horizon/200/modified/median/1",
+   "text": [
+    "1.8% against 5.6%"
+   ]
+  },
+  {
+   "id": "fade.long",
+   "value": 2.5350233167863996,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/by_span/3/median_modified",
+   "text": [
+    "(2.5% and 2.1%)"
+   ]
+  },
+  {
+   "id": "fade.pairs",
+   "value": 14,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/pairs",
+   "text": [
+    "in all 11 (14 pairs; sign test over publications p = 0.001"
+   ]
+  },
+  {
+   "id": "fade.pairs_median",
+   "value": 7.568373282585231,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/median_over_publications_scale_points",
+   "text": [
+    "7.6 percentage points"
+   ]
+  },
+  {
+   "id": "fade.sete",
+   "value": 2.8797138829866795,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/Se_Te_vs_rest_unmodified/median/0",
+   "text": [
+    "median of 2.9% (37 series, 19 publications)"
+   ]
+  },
+  {
+   "id": "fade.other",
+   "value": 2.364366485354984,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/other_modifier_vs_rest_unmodified/median/0",
+   "text": [
+    "has 2.4% (37 series, 21 publications)"
+   ]
+  },
+  {
+   "id": "fade.carbonate",
+   "value": 5.1981100295383555,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other/median/0",
+   "text": [
+    "Carbonate cells lose 5.2% and all other cells 6.9%"
+   ]
+  },
+  {
+   "id": "fade.carbonate_diff",
+   "value": -1.7002446959237387,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other/difference_of_medians",
+   "text": [
+    "−1.7 percentage points (−6.0 to +3.3; p = 0.31"
+   ]
+  },
+  {
+   "id": "fade.liquids",
+   "value": 0.7647913157383117,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other_liquids/p_mann_whitney_publication_medians",
+   "text": [
+    "5.2% and 5.4% (p = 0.76)"
+   ]
+  },
+  {
+   "id": "fade.polymer",
+   "value": 9.703095429348162,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/polymer_solid_vs_rest/median/0",
+   "text": [
+    "(9.7%; 18 series, 10 publications)"
+   ]
+  },
+  {
+   "id": "fade.subset",
+   "value": 1.013550200900311,
+   "source": "report/explore/robustness_cycles.json",
+   "key": "network_series/active_sulfur_loss_per_100/median_carbonate",
+   "text": [
+    "carbonate cells lost 1.0% and the others 5.4% per 100 cycles (p = 0.007 by series)"
+   ]
+  },
+  {
+   "id": "early.remainder",
+   "value": -0.09976849781738062,
+   "source": "report/explore/explore_spandb.json",
+   "key": "capacity_fade/first_cycles/capacity_balance_residual_q25_med_q75/1",
+   "text": [
+    "median remainder −0.10"
+   ]
+  },
+  {
+   "id": "first.cells",
+   "value": 315,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "first_cycle/cells_with_ratio",
+   "text": [
+    "For 315 cells from 152 publications"
+   ]
+  },
+  {
+   "id": "first.ratio",
+   "value": 1.3159202045317122,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "first_cycle/ratio_q/1",
+   "text": [
+    "1.32 times the capacity of the later cycle (interquartile range 1.24–1.47)"
+   ]
+  },
+  {
+   "id": "first.q1",
+   "value": 1795.24,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "first_cycle/reported_per_g_sulfur_only/q1_per_gS_q/1",
+   "text": [
+    "median of 1,795 mAh g_S⁻¹"
+   ]
+  },
+  {
+   "id": "first.share",
+   "value": 0.6513761467889908,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "first_cycle/reported_per_g_sulfur_only/share_above_1675",
+   "text": [
+    "in 65% of the cells"
+   ]
+  },
+  {
+   "id": "first.lino3",
+   "value": 1.8056762979451286,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "first_cycle/dilute_ether_by_LiNO3/True/ratio_median",
+   "text": [
+    "1.81 with LiNO₃ (38 cells, 18 publications) and 1.27 without (15 cells, 10 publications)"
+   ]
+  },
+  {
+   "id": "hyst.cells",
+   "value": 96,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "unique_cells",
+   "text": [
+    "(96 cells, 53 publications)"
+   ]
+  },
+  {
+   "id": "hyst.gap",
+   "value": 0.36600600275158435,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "gap_slowest_current_V_q/1",
+   "text": [
+    "0.37 V at the slowest current (interquartile range 0.28–0.46 V)"
+   ]
+  },
+  {
+   "id": "hyst.intercept",
+   "value": 0.32280934295388464,
+   "source": "paper/jes_revision/results/a6_unique_cell_checks.json",
+   "key": "gap_zero_current_V_q/1",
+   "text": [
+    "gives 0.32 V (0.28–0.38 V; 57 cells)"
+   ]
+  }
+ ],
+ "checked_against": "manuscript.md",
+ "missing": []
+}

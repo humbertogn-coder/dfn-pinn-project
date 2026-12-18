@@ -1,0 +1,498 @@
+{
+ "corpus": {
+  "screened": 542,
+  "relevance_counts": {
+   "D": 244,
+   "B": 175,
+   "A": 106,
+   "C": 17
+  },
+  "paper_type": {
+   "article": 420,
+   "review": 112,
+   "perspective": 10
+  },
+  "status": {
+   "extracted": 298,
+   "triaged": 244
+  },
+  "publications_with_cells": 297,
+  "publications_with_materials": 297,
+  "publications_with_curves": 281,
+  "records_marked_extracted_without_data": [
+   {
+    "paper_id": "2022_IFNJDBM_5327",
+    "doi": "10.1007/s12274-022-5327-x",
+    "journal": "Nano Res.",
+    "reason": "confirmed C in batch 51: review without own experiments (all profile figures reproduced from other papers); Garbled record with no captions or text evidence; fi"
+   }
+  ],
+  "records_without_doi": 5,
+  "records_without_doi_with_data": 3,
+  "duplicate_doi_among_records_with_doi": 0,
+  "years": [
+   2002,
+   2026
+  ],
+  "materials": 831,
+  "electrodes": 1276,
+  "cells": 2933,
+  "tests": 5424,
+  "curves": 8001,
+  "curves_by_direction": {
+   "discharge": 4203,
+   "charge": 3798
+  },
+  "curves_by_qc": {
+   "ok": 5732,
+   "flagged": 2269
+  },
+  "parab_2025_doi_in_corpus": false,
+  "curves_by_extraction_method": {
+   "raster": 7055,
+   "vector": 932,
+   "source_data": 10,
+   "vector_markers": 4
+  },
+  "curves_x_quantity": {
+   "specific_capacity": 7360,
+   "areal_capacity": 467,
+   "capacity": 140,
+   "volumetric_capacity": 26,
+   "relative_capacity": 8
+  },
+  "curves_x_basis": {
+   "SPAN": 2797,
+   "S": 2643,
+   "NR": 1671,
+   "electrode": 458,
+   "S+Se": 244,
+   "S+Te": 96,
+   "other": 92
+  },
+  "reporting_cells_with_curves": {
+   "cells": 935,
+   "thickness_reported": 162,
+   "loading_reported_S_or_SPAN": 749,
+   "cell_temperature_field": 339,
+   "li_thickness": 297,
+   "es_ratio": 333,
+   "separator_reported": 772
+  },
+  "curves_with_cycle_number": 5700,
+  "temperature": {
+   "curves_with_points": 7317,
+   "stated_temperature": 2651,
+   "stated_15_to_35": 2103,
+   "stated_outside": 548,
+   "not_stated": 4666,
+   "nominal_ambient_or_not_stated": 6769,
+   "discharge_charge_nominal": [
+    3559,
+    3210
+   ],
+   "share_of_selected_curves_with_stated_T": 0.3106810459447481
+  },
+  "li_in_cells": {
+   "all": 20,
+   "with_curves": 10
+  }
+ },
+ "rate_fits": {
+  "cells_with_two_or_more_currents": 171,
+  "status": {
+   "fitted": 141,
+   "skipped: fewer than two usable currents": 25,
+   "skipped: no pair inside the network's rate range": 5
+  },
+  "fitted_all": 141,
+  "excluded_no_ambient_rate_test": {
+   "n": 8,
+   "cells": [
+    "2012_Weret_052207jes_C1",
+    "2012_Weret_052207jes_C2",
+    "2019_Liu_1016_C5",
+    "2020_Jiang_202005991_C4",
+    "2020_Jiang_202005991_C5",
+    "2020_Jiang_202005991_C6",
+    "2021_Zhang_1c00381_C1",
+    "2023_Shi_3c00380_C4"
+   ],
+   "temperatures_C": [
+    -20.0,
+    60.0,
+    70.0
+   ]
+  },
+  "excluded_li_in": {
+   "n": 5,
+   "cells": [
+    "2018_Zhang_12010_C1",
+    "2018_Zhang_12010_C2",
+    "2020_Zhang_105083_C1",
+    "2020_Zhang_105083_C2",
+    "2020_Zhang_105083_C3"
+   ],
+   "overlap_with_temperature": 0
+  },
+  "eligible": {
+   "n": 128,
+   "publications": 69
+  },
+  "structure": {
+   "exactly_two_usable_currents": 23,
+   "three_or_more_usable_currents": 105,
+   "with_scored_in_between_prediction": 88,
+   "with_only_extrapolated_predictions": 11,
+   "without_any_scored_prediction": 29,
+   "in_between_predictions_total": 155,
+   "extrapolated_predictions_total": 56,
+   "cycle_of_rate_curves_stated": 29
+  },
+  "funnel_25mV": {
+   "eligible": 128,
+   "calibration_within": 94,
+   "and_solver_check": 81,
+   "and_scale_factor": 78,
+   "interpolation_tested": 57,
+   "interpolation_passed": 33,
+   "calibration_only": 21,
+   "all_criteria": 54,
+   "publications_all_criteria": 36
+  },
+  "threshold_sensitivity": {
+   "15": {
+    "eligible": 128,
+    "calibration_within": 50,
+    "and_solver_check": 40,
+    "and_scale_factor": 37,
+    "interpolation_tested": 28,
+    "interpolation_passed": 3,
+    "calibration_only": 9,
+    "all_criteria": 12,
+    "publications_all_criteria": 10
+   },
+   "25": {
+    "eligible": 128,
+    "calibration_within": 94,
+    "and_solver_check": 81,
+    "and_scale_factor": 78,
+    "interpolation_tested": 57,
+    "interpolation_passed": 33,
+    "calibration_only": 21,
+    "all_criteria": 54,
+    "publications_all_criteria": 36
+   },
+   "35": {
+    "eligible": 128,
+    "calibration_within": 103,
+    "and_solver_check": 88,
+    "and_scale_factor": 85,
+    "interpolation_tested": 62,
+    "interpolation_passed": 44,
+    "calibration_only": 23,
+    "all_criteria": 67,
+    "publications_all_criteria": 43
+   },
+   "50": {
+    "eligible": 128,
+    "calibration_within": 109,
+    "and_solver_check": 94,
+    "and_scale_factor": 91,
+    "interpolation_tested": 65,
+    "interpolation_passed": 50,
+    "calibration_only": 26,
+    "all_criteria": 76,
+    "publications_all_criteria": 46
+   }
+  },
+  "threshold_sensitivity_theta_le_0.006": {
+   "15": {
+    "eligible": 107,
+    "calibration_within": 40,
+    "and_solver_check": 38,
+    "and_scale_factor": 36,
+    "interpolation_tested": 27,
+    "interpolation_passed": 3,
+    "calibration_only": 9,
+    "all_criteria": 12,
+    "publications_all_criteria": 10
+   },
+   "25": {
+    "eligible": 107,
+    "calibration_within": 80,
+    "and_solver_check": 78,
+    "and_scale_factor": 76,
+    "interpolation_tested": 55,
+    "interpolation_passed": 31,
+    "calibration_only": 21,
+    "all_criteria": 52,
+    "publications_all_criteria": 35
+   },
+   "35": {
+    "eligible": 107,
+    "calibration_within": 87,
+    "and_solver_check": 85,
+    "and_scale_factor": 83,
+    "interpolation_tested": 60,
+    "interpolation_passed": 42,
+    "calibration_only": 23,
+    "all_criteria": 65,
+    "publications_all_criteria": 42
+   },
+   "50": {
+    "eligible": 107,
+    "calibration_within": 92,
+    "and_solver_check": 90,
+    "and_scale_factor": 88,
+    "interpolation_tested": 62,
+    "interpolation_passed": 48,
+    "calibration_only": 26,
+    "all_criteria": 74,
+    "publications_all_criteria": 45
+   }
+  },
+  "described": {
+   "n": 54,
+   "publications": 36,
+   "interpolation_tested": 33,
+   "calibration_only": 21,
+   "check_matches_recomputed_all_criteria": true,
+   "median_solver_vs_network_mV": 1.3612843659035498,
+   "median_solver_vs_data_mV": 14.059108471890003,
+   "theta_above_0.006": 2
+  },
+  "calibration_compatible_not_described": {
+   "n": 40,
+   "in_between_prediction_above_25": 32,
+   "solver_check_above_5": 13,
+   "scale_factor_above_1.6": 4
+  },
+  "in_between_predictions": {
+   "n": 155,
+   "median_mV": 25.089512544058977,
+   "within_25": 77,
+   "described_cells_median_mV": 17.63043979102934
+  },
+  "extrapolated_predictions": {
+   "n": 56,
+   "median_mV": 36.9269468069528,
+   "within_25": 18
+  },
+  "misfit_all_median_mV": 16.386095086475528,
+  "solver_vs_data_all_median_mV": 17.303401031037787,
+  "flags": {
+   "misfit": 128,
+   "box_edge": 73,
+   "poorly_identified": 58,
+   "Z_CC_zero": 35,
+   "beyond_window": 33,
+   "correlated": 32,
+   "non_unique": 27,
+   "transport_load": 21,
+   "rate_edge": 10,
+   "outside_domain": 1
+  },
+  "transport_load": {
+   "median": 0.0022620388794672547,
+   "share_le_0.006": 0.8359375,
+   "p10_p90": [
+    0.0005898020178371238,
+    0.008433182801901671
+   ],
+   "above_0.03": 1,
+   "above_0.006": 21
+  },
+  "geometry_reporting": {
+   "thickness_reported": 14,
+   "loading_reported": 95,
+   "neither": 32
+  },
+  "fit_wall_time_s": {
+   "n": 128,
+   "median": 78.80781614780426,
+   "q25": 68.3167575597763,
+   "q75": 92.10825026035309,
+   "note": "one CPU core; includes multistart, geometry refits and the solver check; single precision network"
+  },
+  "loading": {
+   "n": 95,
+   "publications": 56,
+   "quartile_edges": [
+    0.643,
+    1.0,
+    1.835
+   ],
+   "quartiles": [
+    {
+     "n": 24,
+     "described": 15,
+     "share": 0.625,
+     "wilson95": [
+      0.42709619037907065,
+      0.7884086656636855
+     ],
+     "publication_bootstrap95": [
+      0.43478260869565216,
+      0.8
+     ],
+     "calibration_within_25": 22
+    },
+    {
+     "n": 33,
+     "described": 18,
+     "share": 0.5454545454545454,
+     "wilson95": [
+      0.3798565794374957,
+      0.701573108741085
+     ],
+     "publication_bootstrap95": [
+      0.3333333333333333,
+      0.7272727272727273
+     ],
+     "calibration_within_25": 28
+    },
+    {
+     "n": 14,
+     "described": 4,
+     "share": 0.2857142857142857,
+     "wilson95": [
+      0.11721187910109099,
+      0.5464954117248438
+     ],
+     "publication_bootstrap95": [
+      0.0,
+      0.45454545454545453
+     ],
+     "calibration_within_25": 10
+    },
+    {
+     "n": 24,
+     "described": 3,
+     "share": 0.125,
+     "wilson95": [
+      0.04344255039315584,
+      0.3100428814785757
+     ],
+     "publication_bootstrap95": [
+      0.0,
+      0.3125
+     ],
+     "calibration_within_25": 11
+    }
+   ],
+   "gee_all_complete_cases": {
+    "n": 95,
+    "odds_ratio_per_e_fold": 0.3200006097925632,
+    "ci95": [
+     0.1591735957819397,
+     0.6433252309503391
+    ],
+    "p": 0.0013838765704287123
+   },
+   "gee_cells_with_known_electrolyte_class": {
+    "n": 93,
+    "odds_ratio_per_e_fold": 0.33769111052820094,
+    "ci95": [
+     0.16633117854181417,
+     0.6855917641508336
+    ],
+    "p": 0.0026583953127826895
+   },
+   "gee_outcome_calibration_within_25": {
+    "n": 95,
+    "odds_ratio_per_e_fold": 0.27268904766829555,
+    "ci95": [
+     0.10042154439623793,
+     0.7404717500145087
+    ],
+    "p": 0.010788187864960734
+   },
+   "classes_dropped_in_the_original_model": [
+    "not reported"
+   ]
+  },
+  "class_counts": {
+   "HCE": {
+    "fitted": 3,
+    "publications": 2,
+    "within_25": 2,
+    "described": 1,
+    "wilson95": [
+     0.0614903152761605,
+     0.7923450448735121
+    ]
+   },
+   "LHCE": {
+    "fitted": 9,
+    "publications": 5,
+    "within_25": 8,
+    "described": 6,
+    "wilson95": [
+     0.35419734749908977,
+     0.879418401317257
+    ]
+   },
+   "carbonate": {
+    "fitted": 62,
+    "publications": 40,
+    "within_25": 50,
+    "described": 26,
+    "wilson95": [
+     0.30477395467281665,
+     0.5433463826215384
+    ]
+   },
+   "ether (dilute)": {
+    "fitted": 30,
+    "publications": 22,
+    "within_25": 18,
+    "described": 14,
+    "wilson95": [
+     0.30232127224128236,
+     0.6385798671847496
+    ]
+   },
+   "fluorinated": {
+    "fitted": 5,
+    "publications": 3,
+    "within_25": 3,
+    "described": 2,
+    "wilson95": [
+     0.1176182311592533,
+     0.769280067791163
+    ]
+   },
+   "not reported": {
+    "fitted": 3,
+    "publications": 2,
+    "within_25": 2,
+    "described": 0,
+    "wilson95": [
+     0.0,
+     0.5615060804490177
+    ]
+   },
+   "other liquid": {
+    "fitted": 10,
+    "publications": 7,
+    "within_25": 6,
+    "described": 3,
+    "wilson95": [
+     0.10778928748621183,
+     0.6032267800204347
+    ]
+   },
+   "polymer / solid": {
+    "fitted": 6,
+    "publications": 5,
+    "within_25": 5,
+    "described": 2,
+    "wilson95": [
+     0.09676933255921683,
+     0.7000116786584712
+    ]
+   }
+  }
+ }
+}

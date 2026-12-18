@@ -1,0 +1,105 @@
+{
+ "rows_in_table": 98,
+ "unique_cells": 96,
+ "publications": 53,
+ "cells_listed_twice": [
+  "2021_Ma_129410_C1",
+  "2024_Jia_202401055_C2"
+ ],
+ "gap_slowest_current_V_q": [
+  0.284511536848506,
+  0.36600600275158435,
+  0.45804315255937866
+ ],
+ "cells_with_zero_current_intercept": 57,
+ "gap_zero_current_V_q": [
+  0.27877346124247704,
+  0.32280934295388464,
+  0.381410223425854
+ ],
+ "R_charge_over_R_discharge_median": 1.142734192697124,
+ "fitted_Z_vs_charge_branch_slope": {
+  "all_fitted": {
+   "cells": 55,
+   "publications": 33,
+   "spearman": 0.5777777777777778,
+   "p": 3.858978990929678e-06,
+   "spearman_ci95_publication_bootstrap": [
+    0.29651778041741167,
+    0.7896686859693732
+   ],
+   "Z_over_slope_q": [
+    0.44977593814456673,
+    0.754388200007712,
+    1.2526709972243641
+   ],
+   "median_Z": 64.08638225188228,
+   "median_slope": 54.826253175041295,
+   "Z_below_1": 5
+  },
+  "calibration_compatible": {
+   "cells": 45,
+   "publications": 27,
+   "spearman": 0.7084321475625822,
+   "p": 5.20013923826523e-08,
+   "spearman_ci95_publication_bootstrap": [
+    0.4623253295289258,
+    0.8636963124883916
+   ],
+   "Z_over_slope_q": [
+    0.413191867483467,
+    0.6703175877579166,
+    1.1545479957636076
+   ],
+   "median_Z": 47.67153695730746,
+   "median_slope": 54.965938809943715,
+   "Z_below_1": 5
+  },
+  "all_criteria": {
+   "cells": 27,
+   "publications": 19,
+   "spearman": 0.7893772893772893,
+   "p": 9.877829775285527e-07,
+   "spearman_ci95_publication_bootstrap": [
+    0.5940616309409875,
+    0.9207299765646184
+   ],
+   "Z_over_slope_q": [
+    0.40315603385172355,
+    0.5904832862996943,
+    0.7790917946406077
+   ],
+   "median_Z": 40.560562705215666,
+   "median_slope": 56.75324528247317,
+   "Z_below_1": 2
+  }
+ },
+ "first_cycle": {
+  "rows_in_table": 319,
+  "cells_with_ratio": 315,
+  "publications_with_ratio": 152,
+  "ratio_q": [
+   1.2443761015814543,
+   1.3159202045317122,
+   1.473213730157289
+  ],
+  "relative_drop_from_median_ratio": 0.24007550263591904,
+  "cells_with_both_voltage_changes": 121,
+  "discharge_voltage_change_mV_median_both": 262.5043579721769,
+  "charge_voltage_change_mV_median_both": 30.863691433734797,
+  "cells_with_discharge_voltage_change": 224,
+  "discharge_voltage_change_mV_median_all": 268.94869881623,
+  "dilute_ether_by_LiNO3": {
+   "True": {
+    "cells": 38,
+    "publications": 18,
+    "ratio_median": 1.8056762979451286
+   },
+   "False": {
+    "cells": 15,
+    "publications": 10,
+    "ratio_median": 1.271900660305875
+   }
+  }
+ }
+}

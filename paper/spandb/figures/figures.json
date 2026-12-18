@@ -1,0 +1,234 @@
+{
+ "fig1_workflow": {
+  "size": [
+   2106,
+   1199
+  ],
+  "counts": {
+   "screened": 542,
+   "extracted": 297,
+   "cells": 2933,
+   "curves": 8001,
+   "curves_rt": 6769,
+   "rate_cells": 171,
+   "fitted": 128,
+   "fitted_papers": 69,
+   "within_25": 94,
+   "described": 54,
+   "described_papers": 36,
+   "cyc_series": 444,
+   "cyc_trend": 263,
+   "cyc_papers": 124,
+   "pinn_series": 86,
+   "pinn_usable": 47,
+   "both_cycles": 1539,
+   "both_cells": 545,
+   "mid_cells": 302,
+   "mid_papers": 140
+  }
+ },
+ "fig2_pinn_accuracy": {
+  "size": [
+   3098,
+   970
+  ],
+  "panels": [
+   [
+    "report/findings_deck/figures/a1_theta.png",
+    "report/findings_deck/figures/f1_known_truth.png"
+   ]
+  ]
+ },
+ "fig3_rate_fits": {
+  "size": [
+   2932,
+   970
+  ],
+  "panels": [
+   [
+    "report/cycles_deck/figures/c1_rate_example.png",
+    "report/findings_deck/figures/f2_loading.png"
+   ]
+  ]
+ },
+ "fig4_resistance": {
+  "size": [
+   2387,
+   970
+  ],
+  "panels": [
+   [
+    "report/cycles_deck/figures/c11_charge_curves.png",
+    "report/findings_deck/figures/f4_pairs.png"
+   ]
+  ]
+ },
+ "fig5_potentials": {
+  "size": [
+   3207,
+   970
+  ],
+  "panels": [
+   [
+    "report/findings_deck/figures/f3_class_effects.png",
+    "report/findings_deck/figures/f5_sulfur_content.png"
+   ]
+  ]
+ },
+ "fig6_cycle_analysis": {
+  "size": [
+   3318,
+   970
+  ],
+  "panels": [
+   [
+    "report/findings_deck/figures/f6_cycle_example.png",
+    "report/cycles_deck/figures/c10_register_vs_network.png"
+   ]
+  ]
+ },
+ "fig7_fade": {
+  "size": [
+   2319,
+   970
+  ],
+  "panels": [
+   [
+    "report/cycles_deck/figures/c6_capacity_vs_material.png",
+    "report/cycles_deck/figures/c11_charge_curves.png"
+   ]
+  ]
+ },
+ "fig8_fade_factors": {
+  "size": [
+   2000,
+   1080
+  ],
+  "panels": [
+   [
+    "report/findings_deck/figures/f7_fade.png"
+   ]
+  ]
+ },
+ "figS1_pinn_errors": {
+  "size": [
+   2325,
+   690
+  ],
+  "panels": [
+   [
+    "report/geometry/figures/v5_errors.png"
+   ]
+  ]
+ },
+ "figS2_known_truth": {
+  "size": [
+   2400,
+   630
+  ],
+  "panels": [
+   [
+    "report/geometry/figures/v5_known_truth.png"
+   ]
+  ]
+ },
+ "figS3_example_fits": {
+  "size": [
+   2198,
+   1496
+  ],
+  "panels": [
+   [
+    "report/spandb/figures/v5_rt/sdb_examples.png"
+   ]
+  ]
+ },
+ "figS4_blind_predictions": {
+  "size": [
+   1175,
+   900
+  ],
+  "panels": [
+   [
+    "report/spandb/figures/v5_rt/sdb_predictions.png"
+   ]
+  ]
+ },
+ "figS5_registration_schematic": {
+  "size": [
+   2508,
+   977
+  ],
+  "panels": [
+   [
+    "paper/spandb/external/registration_schematic.png"
+   ]
+  ]
+ },
+ "figS6_cycle_known_truth": {
+  "size": [
+   2000,
+   1000
+  ],
+  "panels": [
+   [
+    "report/findings_deck/figures/a2_cycles_truth.png"
+   ]
+  ]
+ },
+ "figS7_first_cycle": {
+  "size": [
+   1547,
+   651
+  ],
+  "panels": [
+   [
+    "report/explore/figures/exp_first_cycle.png"
+   ]
+  ]
+ },
+ "figS8_rate_tests_model_free": {
+  "size": [
+   1515,
+   651
+  ],
+  "panels": [
+   [
+    "report/explore/figures/exp_rate.png"
+   ]
+  ]
+ },
+ "figS9_network_subset": {
+  "size": [
+   2000,
+   1280
+  ],
+  "panels": [
+   [
+    "report/cycles_deck/figures/c7_network_vs_all.png"
+   ]
+  ]
+ },
+ "figS10_same_publication_carbonate": {
+  "size": [
+   1301,
+   715
+  ],
+  "panels": [
+   [
+    "report/explore/figures/rob_within_paper.png"
+   ]
+  ]
+ },
+ "figS11_doped_pairs": {
+  "size": [
+   2000,
+   1240
+  ],
+  "panels": [
+   [
+    "report/cycles_deck/figures/c12_doped.png"
+   ]
+  ]
+ }
+}

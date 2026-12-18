@@ -1,0 +1,302 @@
+{
+ "O01": {
+  "text": "J. Wang, J. Yang, J. Xie, and N. Xu, Adv. Mater., 14, 963 (2002).",
+  "doi": "10.1002/1521-4095(20020705)14:13/14<963::AID-ADMA963>3.0.CO;2-P",
+  "status": "as given in the revision plan"
+ },
+ "O02": {
+  "text": "J. Fanous, M. Wegner, J. Grimminger, A. Andresen, and M. R. Buchmeiser, Chem. Mater., 23, 5024 (2011).",
+  "doi": "10.1021/cm202467u",
+  "status": "as given in the revision plan"
+ },
+ "O03": {
+  "text": "S. Wei, L. Ma, K. E. Hendrickson, Z. Tu, and L. A. Archer, J. Am. Chem. Soc., 137, 12143 (2015).",
+  "doi": "10.1021/jacs.5b08113",
+  "status": "as given in the revision plan"
+ },
+ "O04": {
+  "text": "W. Wang et al., ACS Energy Lett., 3, 2899 (2018).",
+  "doi": "10.1021/acsenergylett.8b01945",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O05": {
+  "text": "Q. Miao, N. Solan, G. Hyun, J. Holoubek, and P. Liu, ACS Energy Lett. (2023), doi:10.1021/acsenergylett.3c01711 [volume and pages to be completed].",
+  "doi": "10.1021/acsenergylett.3c01711",
+  "status": "volume and pages not given in the revision plan; complete before submission"
+ },
+ "O06": {
+  "text": "D. Kuai, S. Wang, S. Perez-Beltran, S. Yu, G. A. Real, P. Liu, and P. B. Balbuena, ACS Energy Lett., 9, 810 (2024).",
+  "doi": "10.1021/acsenergylett.3c02757",
+  "status": "first author corrected to Kuai (audit item C15)"
+ },
+ "O07": {
+  "text": "X. Zhao, C. Wang, Z. Li, X. Hu, A. Abdul Razzaq, and Z. Deng, J. Mater. Chem. A, 9, 19282 (2021).",
+  "doi": "10.1039/D1TA03300J",
+  "status": "as given in the revision plan"
+ },
+ "O08": {
+  "text": "E. K. Simanjuntak, T. Danner, P. Wang, M. R. Buchmeiser, and A. Latz, Electrochim. Acta, 497, 144571 (2024).",
+  "doi": "10.1016/j.electacta.2024.144571",
+  "status": "as given in the revision plan"
+ },
+ "O09": {
+  "text": "M. Raissi, P. Perdikaris, and G. E. Karniadakis, J. Comput. Phys., 378, 686 (2019).",
+  "doi": "10.1016/j.jcp.2018.10.045",
+  "status": "as given in the revision plan"
+ },
+ "O10": {
+  "text": "G. E. Karniadakis, I. G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang, and L. Yang, Nat. Rev. Phys., 3, 422 (2021).",
+  "doi": "10.1038/s42254-021-00314-5",
+  "status": "as given in the revision plan"
+ },
+ "O11": {
+  "text": "M. Hassanaly et al., J. Energy Storage, 98, 113103 (2024).",
+  "doi": "10.1016/j.est.2024.113103",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O12": {
+  "text": "M. Hassanaly et al., J. Energy Storage, 98, 113104 (2024).",
+  "doi": "10.1016/j.est.2024.113104",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O13": {
+  "text": "M. Dubarry, C. Truchot, and B. Y. Liaw, J. Power Sources, 219, 204 (2012).",
+  "doi": "10.1016/j.jpowsour.2012.07.016",
+  "status": "as given in the revision plan"
+ },
+ "O14": {
+  "text": "C. R. Birkl, M. R. Roberts, E. McTurk, P. G. Bruce, and D. A. Howey, J. Power Sources, 341, 373 (2017).",
+  "doi": "10.1016/j.jpowsour.2016.12.011",
+  "status": "as given in the revision plan"
+ },
+ "O15": {
+  "text": "F. J. Méndez-Corbacho et al., ChemElectroChem, 11, e202300830 (2024).",
+  "doi": "10.1002/celc.202300830",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O16": {
+  "text": "J. O. Ramsay and X. Li, J. R. Stat. Soc. B, 60, 351 (1998).",
+  "doi": "10.1111/1467-9868.00129",
+  "status": "as given in the revision plan"
+ },
+ "O17": {
+  "text": "S. Parab, J. Lee, M. Miyagishima, Q. Miao, B. Bhamwala, A. Liu, L. Ah, B. Sreenarayanan, K. Ryu, M. Li, N. Arakawa, R. Schmidt, M. Cai, F. Dai, P. Liu, S. Wang, and Y. S. Meng, Energy Environ. Sci., 18, 6283 (2025).",
+  "doi": "10.1039/D5EE00618J",
+  "status": "as given in the revision plan"
+ },
+ "O18": {
+  "text": "S. Huang and J. M. Cole, Sci. Data, 7, 260 (2020).",
+  "doi": "10.1038/s41597-020-00602-2",
+  "status": "as given in the revision plan"
+ },
+ "O19": {
+  "text": "Y. Benjamini and Y. Hochberg, J. R. Stat. Soc. B, 57, 289 (1995).",
+  "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+  "status": "as given in the revision plan"
+ },
+ "O20": {
+  "text": "X. Chen et al., Nat. Commun., 10, 1021 (2019).",
+  "doi": "10.1038/s41467-019-08818-6",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O21": {
+  "text": "Q. Wu et al., ACS Appl. Energy Mater., 6, 7138 (2023).",
+  "doi": "10.1021/acsaem.3c00815",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O22": {
+  "text": "L. Chen et al., Angew. Chem. Int. Ed., 64, e202422791 (2025).",
+  "doi": "10.1002/anie.202422791",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission; year 2025 (audit item C15)"
+ },
+ "O23": {
+  "text": "Z. Guo et al., Chin. Chem. Lett., 35, 108622 (2024).",
+  "doi": "10.1016/j.cclet.2023.108622",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O24": {
+  "text": "K. Qin et al., ACS Energy Lett., 9, 3869 (2024).",
+  "doi": "10.1021/acsenergylett.4c00859",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O25": {
+  "text": "Z. Chen et al., Electrochim. Acta, 282, 555 (2018).",
+  "doi": "10.1016/j.electacta.2018.06.093",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O26": {
+  "text": "K. Wang et al., Chem. Eng. J., 487, 150300 (2024).",
+  "doi": "10.1016/j.cej.2024.150300",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O27": {
+  "text": "N. Wang et al., Nat. Mater., 25, 791 (2026).",
+  "doi": "10.1038/s41563-026-02484-y",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O28": {
+  "text": "Y. Zhang et al., Energy Storage Mater., 21, 287 (2019).",
+  "doi": "10.1016/j.ensm.2018.12.010",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O29": {
+  "text": "W. Zhang et al., Nano Energy, 76, 105083 (2020).",
+  "doi": "10.1016/j.nanoen.2020.105083",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "O30": {
+  "text": "Y. He et al., ACS Energy Lett., 7, 2866 (2022).",
+  "doi": "10.1021/acsenergylett.2c01093",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "N01": {
+  "text": "A. Kilic, Ç. Odabaşı, R. Yildirim, and D. Eroglu, Chem. Eng. J., 390, 124117 (2020).",
+  "doi": "10.1016/j.cej.2020.124117",
+  "status": "as given in the revision plan"
+ },
+ "N02": {
+  "text": "J. Lee, J. Woo, Y. Kim, S. Kim, C. Paulina, H. Park, H.-T. Kim, S. Park, and J. Kim, ACS Cent. Sci., 12, 484 (2026).",
+  "doi": "10.1021/acscentsci.5c02433",
+  "status": "as given in the revision plan"
+ },
+ "N03": {
+  "text": "S. Zimmer, F. Wiesner, N. Vollmert, J. Steiger, T. Engelhard, M. Wessling, and R. G. Keller, J. Electrochem. Soc., 173, 024503 (2026).",
+  "doi": "10.1149/1945-7111/ae335e",
+  "status": "as given in the revision plan"
+ },
+ "N04": {
+  "text": "M. Wei, Batteries, 11, 290 (2025).",
+  "doi": "10.3390/batteries11080290",
+  "status": "as given in the revision plan"
+ },
+ "N05": {
+  "text": "M. Wei, Future Batteries, 8, 100125 (2025).",
+  "doi": "10.1016/j.fub.2025.100125",
+  "status": "as given in the revision plan"
+ },
+ "N06": {
+  "text": "J. Jung, H. Moon, M. Miyagishima, J. Zhang, Y. S. Meng, and S. Wang, EcoEnergy (2026), doi:10.1002/ece2.70138 [volume and article number to be completed].",
+  "doi": "10.1002/ece2.70138",
+  "status": "volume and article number not given in the revision plan"
+ },
+ "N07": {
+  "text": "A. L. B. Phan, P. M. Le, and C. Wang, Joule, 8, 1601 (2024).",
+  "doi": "10.1016/j.joule.2024.04.003",
+  "status": "as given in the revision plan"
+ },
+ "N08": {
+  "text": "Q. Miao, S. Wang, S. Yu, J. Feng, Z. Hui, H. Lin, M. Liu, S. Feng, S. Tan, W. Yan et al., J. Electrochem. Soc., 172, 120503 (2025).",
+  "doi": "10.1149/1945-7111/ae2210",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "N09": {
+  "text": "S. Langrud, A. Abdul Razzaq, S. Santhanagopalan, R. Brow, and W. Xing, J. Electrochem. Soc., 169, 070514 (2022).",
+  "doi": "10.1149/1945-7111/ac7bb0",
+  "status": "as given in the revision plan"
+ },
+ "N10": {
+  "text": "S. Warneke, M. Eusterholz, R. K. Zenn, A. Hintennach, R. E. Dinnebier, and M. R. Buchmeiser, J. Electrochem. Soc., 165, A6017 (2018).",
+  "doi": "10.1149/2.0061801jes",
+  "status": "as given in the revision plan"
+ },
+ "N11": {
+  "text": "T. Hofmann, J. Hamar, M. Rogge, C. Zoerr, S. Erhard, and J. P. Schmidt, J. Electrochem. Soc., 170, 090524 (2023).",
+  "doi": "10.1149/1945-7111/acf0ef",
+  "status": "as given in the revision plan"
+ },
+ "N12": {
+  "text": "Y. Wen and D. Schröder, J. Electrochem. Soc., 173, 170506 (2026).",
+  "doi": "10.1149/1945-7111/ae9df5",
+  "status": "as given in the revision plan"
+ },
+ "N13": {
+  "text": "J. Morales Escalante, S. Sahu, J. M. Foster, and B. Protas, J. Electrochem. Soc., 168, 110519 (2021).",
+  "doi": "10.1149/1945-7111/ac3159",
+  "status": "as given in the revision plan"
+ },
+ "N14": {
+  "text": "Z. Khalik, M. C. F. Donkers, J. Sturm, and H. J. Bergveld, J. Power Sources, 499, 229901 (2021).",
+  "doi": "10.1016/j.jpowsour.2021.229901",
+  "status": "as given in the revision plan"
+ },
+ "N15": {
+  "text": "J. Lin and E. Khoo, J. Power Sources, 605, 234446 (2024).",
+  "doi": "10.1016/j.jpowsour.2024.234446",
+  "status": "as given in the revision plan"
+ },
+ "N16": {
+  "text": "H. M. Dahn, A. J. Smith, J. C. Burns, D. A. Stevens, and J. R. Dahn, J. Electrochem. Soc., 159, A1405 (2012).",
+  "doi": "10.1149/2.013209JES",
+  "status": "as given in the revision plan"
+ },
+ "N17": {
+  "text": "S. Lee, J. B. Siegel, A. G. Stefanopoulou, J.-W. Lee, and T.-K. Lee, J. Electrochem. Soc., 167, 090531 (2020).",
+  "doi": "10.1149/1945-7111/ab8c83",
+  "status": "as given in the revision plan"
+ },
+ "N18": {
+  "text": "P. Gasper, N. Prakash, J. Schaeffer, R. Findeisen, and K. Harrison, J. Electrochem. Soc., 172, 043509 (2025).",
+  "doi": "10.1149/1945-7111/adcb6f",
+  "status": "as given in the revision plan"
+ },
+ "N19": {
+  "text": "S. Friedrich, F. Dengler, M. Bock, M. Stuckenberger, and A. Jossen, J. Electrochem. Soc., 172, 070516 (2025).",
+  "doi": "10.1149/1945-7111/add4a0",
+  "status": "as given in the revision plan"
+ },
+ "N20": {
+  "text": "T. Li, Y. Zhang, B. Nowacki, S. Navidi, T. Schmitt, S. Hu, and C. Hu, eTransportation, 29, 100593 (2026).",
+  "doi": "10.1016/j.etran.2026.100593",
+  "status": "as given in the revision plan"
+ },
+ "N21": {
+  "text": "Z. Wu, H. Liu, S. Yu, and P. Liu, J. Electrochem. Soc., 168, 110504 (2021).",
+  "doi": "10.1149/1945-7111/ac315b",
+  "status": "as given in the revision plan"
+ },
+ "N22": {
+  "text": "Z. Wu, H. Liu, J. Holoubek, C. Anderson, L. Shi, H. Khemchandani, D. Lu, D. Liu, C. Niu, J. Xiao, and P. Liu, ACS Energy Lett., 7, 2701 (2022).",
+  "doi": "10.1021/acsenergylett.2c01114",
+  "status": "as given in the revision plan"
+ },
+ "N23": {
+  "text": "P. Dechentz, E. Barbers, S. Clark, S. Lehner, B. Planden, M. Adachi, D. U. Sauer, D. A. Howey, and S. Paarmann, Electrochim. Acta, 150404 (2026).",
+  "doi": "10.1016/j.electacta.2026.150404",
+  "status": "journal pre-proof when the plan was written; first-author spelling as given in the plan, to be checked against the record"
+ },
+ "N24": {
+  "text": "K. L. Gering, M. G. Shirk, S. Kim, C. M. Walker, E. J. Dufek, and Q. Wang, Front. Energy Res., 11, 1125175 (2023).",
+  "doi": "10.3389/fenrg.2023.1125175",
+  "status": "as given in the revision plan"
+ },
+ "N25": {
+  "text": "T. Poux, P. Novák, and S. Trabesinger, J. Electrochem. Soc., 163, A1139 (2016).",
+  "doi": "10.1149/2.0181607jes",
+  "status": "as given in the revision plan"
+ },
+ "N26": {
+  "text": "Z.-Q. Jin, Y.-G. Liu, W.-K. Wang, A.-B. Wang, B.-W. Hu, M. Shen, T. Gao, P.-C. Zhao, and Y.-S. Yang, Energy Storage Mater., 14, 272 (2018).",
+  "doi": "10.1016/j.ensm.2018.04.013",
+  "status": "as given in the revision plan"
+ },
+ "N27": {
+  "text": "S. S. Zhang, Electrochim. Acta, [volume to be completed], 344 (2012).",
+  "doi": "10.1016/j.electacta.2012.03.081",
+  "status": "volume not given in the revision plan (pages 344–348)"
+ },
+ "N29": {
+  "text": "A. Jokar et al., J. Electrochem. Soc., 163, A2876 (2016).",
+  "doi": "10.1149/2.0191614JES",
+  "status": "author list abbreviated in the revision plan; complete from the source before submission"
+ },
+ "N30": {
+  "text": "C. R. Birkl, E. McTurk, S. Zekoll, F. H. Richter, M. R. Roberts, P. G. Bruce, and D. A. Howey, J. Electrochem. Soc., 164, A2644 (2017).",
+  "doi": "10.1149/2.1401712jes",
+  "status": "as given in the revision plan"
+ },
+ "D01": {
+  "text": "Chen et al., ACS Appl. Mater. Interfaces (2019), doi:10.1021/acsami.9b09215 [authors, volume and pages to be completed from the source].",
+  "doi": "10.1021/acsami.9b09215",
+  "status": "metadata from the database record (first author, journal, year, DOI); authors, volume and pages to be completed"
+ }
+}
