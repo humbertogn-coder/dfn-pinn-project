@@ -1,5 +1,16 @@
 # Two-curve fits of the SPAN-DB cells (2026-10-30)
 
+> **Notes of 2026-11-27** (`docs/SPANDB_EXPLORATION.md`). (1) **The current reference set is
+> `results/lispan/spandb_v5_rt`** (section "Room-temperature rule" below): eleven of the 141 fitted cells had used a
+> rate test that was not run at room temperature (-20, -10, 60 or 70 degC). The fit tool now prefers the
+> room-temperature test, and cells without one are kept out of "described" and of the statistics. Five more fitted
+> cells (the LGPS cells) have a Li-In alloy anode, so their voltage is about 0.6 V below the lithium scale and the
+> fit cannot describe them; they are also left out (128 fitted, 54 described). The polymer/solid effects reported
+> below rested on three described cells, one of them at 60 degC, and are withdrawn, as is "LGPS is never
+> described". (2) The fitted Z agrees with the resistance seen in the charge curves (rank correlation 0.79 for
+> described cells), but Z and k0_1 share the polarization and the fitted step potentials are discharge-branch
+> parameters, not equilibrium potentials.
+
 First run of the two-curve tool (docs/TWO_CURVE_TOOL.md) over every SPAN-DB cell with discharge curves at two or more
 currents.  Network: `chem_v2_norar_s0` (0.1-1 C).  SPAN-DB snapshot: after batch 10 (38 articles, 415 cells, 1670
 curves).  Refit with the wide-range network v4 on 2026-11-02: section "Network v4" below.
@@ -388,9 +399,91 @@ the same rules.  Logs: `results/lispan/spandb_v5_final.log` (+ `_run1.log`, `_zm
 `spandb_v4ws_final_pen_rerun.log`.  Figures `report/spandb/figures/v5_final/`, `v4_pen/`; numbers
 `report/spandb/numbers_v5_final.json`.
 
+## Room-temperature rule and anode reference (2026-11-27)
+
+The continuum model and the network are for room temperature, but the choice of the rate test did not look at the
+temperature of the test. The fit also takes every voltage as measured against lithium, but five fitted cells have a
+lithium-indium alloy anode (`docs/SPANDB_EXPLORATION.md` 3.13).
+
+**Rule.** `test_temperature(db, test_id)` reads the temperature from the notes of the test (a number followed by
+degC, between -60 and 120), else from the temperature field of the cell when it is a single number. Room temperature
+= 15 to 35 degC, or not stated. `choose_rate_curves` now ranks the candidate tests with the room-temperature tests
+first and then by the number of currents (default; `--no-prefer-room-temperature` gives the earlier choice).
+The fit JSON (`info`) and `summary.csv` carry `test_temperature_C` and `room_temperature`.
+
+    python scripts/lispan_spandb_fit.py --spandb <span_db> --network results/lispan_geo_runs/geo_v5_warm_s0/best.pt \
+        --update-from results/lispan/spandb_v5_final --out results/lispan/spandb_v5_rt --workers 2
+    python report/spandb/make_spandb_figures.py --spandb <span_db> --results spandb_v5_rt --tag v5_rt --range "0.08-3 C"
+    python report/spandb/analyze_spandb.py --spandb <span_db> --results spandb_v5_rt --tag v5_rt --earlier spandb_v4ws_120
+
+`--update-from` copies every cell whose chosen curves are the same as in the earlier folder (168 of 171) and fits
+the others: He 2022 C1-C3, now with their 22 degC test.
+
+| He 2022 | -10 degC test (before) | 22 degC test (now) |
+|---|---|---|
+| C1 (LHCE): Z, misfit, largest blind error | 276 +- 5 Ohm cm2, 10.9 mV, 15 mV | 333 +- 5.5 Ohm cm2, 14.0 mV, 20 mV: described |
+| C3 (carbonate) | 327 +- 6 Ohm cm2, 17.3 mV, 23 mV | 399 +- 12 Ohm cm2, 22.8 mV, 38 mV: not described |
+| C2 (LHCE) | 312 Ohm cm2, 18.0 mV, 26 mV | 398 Ohm cm2, 22.5 mV, 38 mV: not described |
+| LHCE minus carbonate | Z -51 +- 8, U0_2 +53 mV | Z -66 +- 14, U0_2 -48 mV |
+| Common shift d | -145 / -165 mV | +26 / +27 mV |
+
+**Cells without a room-temperature rate test** (8; kept in the folder with `room_temperature = False`, never
+"described", left out of the statistics unless `analyze_spandb.py --all-temperatures`): Weret 2012 C1-C2 (60 degC),
+Liu 2019 C5 (60), Jiang 2020 C4-C6 (-20), Zhang 2021 C1 (70), Shi 2023 C4 (60).
+
+**Cells with a Li-In alloy anode** (5 fitted; `anode_reference(anode)` returns "Li-In"; left out of the statistics
+unless `analyze_spandb.py --all-anodes`): Zhang 2018 C1-C2 and Zhang 2020 C1-C3, all with the solid electrolyte
+LGPS. A Li-In alloy sits about 0.6 V above lithium, so the curves are about 0.6 V lower than against lithium. The
+common shift of the fit is limited to +-200 mV, and all five fits end at that edge with a misfit of 99 to 172 mV.
+These are the "LGPS cells never described" of the sections above: the cause is the voltage scale, not the
+electrolyte. They are not refitted with a shifted voltage, because the liquid-electrolyte model does not represent
+a solid-electrolyte cell.
+
+**Statistics with the two rules** (`report/spandb/analysis_v5_rt.json/.csv`, figures
+`report/spandb/figures/v5_rt/`, `numbers_v5_rt.json`): 128 fitted cells, **54 described** in 36 papers.
+
+| | v5_final (every cell) | v5_rt (room temperature, lithium reference) |
+|---|---|---|
+| Described / fitted: carbonate | 27 / 62 | 26 / 62 |
+| dilute ether | 14 / 31 | 14 / 30 |
+| LHCE | 6 / 10 | 6 / 9 |
+| HCE | 1 / 4 | 1 / 3 |
+| fluorinated; other liquid | 2 / 5; 3 / 10 | 2 / 5; 3 / 10 |
+| polymer / solid | 3 / 16 | 2 / 6 |
+| LHCE odds of "described" vs carbonate | 1.9 (0.7-5.7, p 0.23) | 2.8 (1.0-7.9, p 0.057) |
+| Odds of "described" per e-fold of loading | 0.30 (0.15-0.61, p 0.001) | 0.34 (0.17-0.69, p 0.003; 93 cells) |
+| Polymer / solid odds of "described" vs carbonate | 0.30 (p 0.08) | 0.69 (0.16-3.1, p 0.63) |
+| Dilute ether, U0_1 vs carbonate | +52 mV (5-99, p 0.03) | +47 mV (14-80, p 0.005) |
+| LHCE, Z_cell vs carbonate | -9 Ohm cm2 (p 0.85) | +67 Ohm cm2 (-6 to 140, p 0.07) |
+| Dilute ether, Z_cell vs carbonate | +13 Ohm cm2 (p 0.76) | +46 Ohm cm2 (-15 to 108, p 0.14) |
+| Polymer / solid, U0_1 and Z_cell | +91 mV (p 0.02), +382 Ohm cm2 (p < 0.001) | not estimable (2 described cells) |
+| U0_2 vs synthesis temperature | -0.25 mV per degC (p 0.03; 50 cells) | -0.19 mV per degC (-0.42 to 0.04, p 0.10; 49 cells, 31 papers) |
+| U0_2 vs loading | +18 mV per e-fold (p 0.40) | +5 mV per e-fold (p 0.80) |
+| sd between papers / within a paper: U0_1, U0_2, U0_3 (mV) | 0 / 66, 25 / 67, 93 / 94 | 1 / 61, 16 / 67, 97 / 90 |
+| sd between / within: Z_cell (Ohm cm2), utilization | 160 / 44, 0.25 / 0.10 | 64 / 44, 0.24 / 0.10 |
+| Pairs of described cells in the same paper | 24 in 15 papers | 23 in 14 papers |
+| Out of sample: newest cells, described | 12 of 28 | 12 of 27 |
+| Out of sample: earlier cells, described | 44 of 113 | 42 of 101 |
+
+Reading: the loading result and the ether shift of step 1 hold. The polymer / solid effects are withdrawn, and
+polymer / solid cells are not described less often once the Li-In and the hot cells are left out. The
+resistance spread between papers is smaller (64 instead of 160 Ohm cm2) because the hot and cold cells carried the
+extreme values. The synthesis-temperature trend of U0_2 keeps its sign and loses significance; the model-free
+version of that trend is in `docs/SPANDB_EXPLORATION.md` 3.6. The within-paper contrasts are the same except He
+2022 (removed): Chen 2024 LHCE -> HCE +114 +- 6 Ohm cm2, Chen 2018 LiPF6 -> LiFSI +50 +- 4, Guo 2023 dual additive
+-44 +- 4, Qin 2024 + IL -22 +- 4, Chen 2019 -32 +- 4, Wu 2023 additive -164 +- 10.
+
+**Status.** `results/lispan/spandb_v5_rt` is the reference set from 2026-11-27. `spandb_v5_final` (every
+temperature) is kept unchanged; `spandb_v5_roomT` holds the first refit of the three He 2022 cells (kept). Log:
+`results/lispan/spandb_v5_rt.log`. Tests: `tests/test_lispan_spandb_fit.py` (temperature reading, the preference
+for the room-temperature test, the anode reference).
+
 ## Files
 
-- `scripts/lispan_spandb_fit.py` - the fits (rules above), `--summary-only` rebuilds the summary.
+- `scripts/lispan_spandb_fit.py` - the fits (rules above), `--summary-only` rebuilds the summary, `--update-from` refits only
+  the cells whose chosen curves changed.
+- `results/lispan/spandb_v5_rt/` - network v5 with the room-temperature rule (reference set from 2026-11-27).
+- `results/lispan/spandb_v5_final/` - network v5, every temperature (reference set until 2026-11-27).
 - `results/lispan/spandb/` - run 2 (this document): per-cell JSON, summary.csv/json, run.log.
 - `results/lispan/spandb_run1/` - run 1 (before the rules above), kept for reference.
 - `results/lispan/spandb_v3s1/` - network v3 (partial).

@@ -896,6 +896,25 @@ The fits work as a quality check of SPAN-DB. Flagged for checking in the databas
 | Nov 3 | 95 papers | v4 | 115 | 100 | 69 | 41 |
 | Nov 3 | **120 papers** | v4 | **131** | **113** | **75** | **44** |
 
+### XII.10 The complete database (November 14)
+
+SPAN-DB is complete: 297 extracted articles (every A, B and C paper), 2933 cells, 8001 curves. With the same rules and
+network: 171 cells with two or more currents, 141 fitted (76 papers), 92 within 25 mV (median 15.2 mV), **55 described
+(38 papers)**; network vs FV median 1.06 mV. The 28 cells added since the 120-paper run behave like the earlier ones (61 %
+vs 66 % within 25 mV, 39 % described in both). Described share by class: LHCE 7/10, carbonate 28/62, dilute ether
+10/31 (DOL/DME 8/23, DME 0/4), polymer/solid 4/16 (LGPS 0/5). In-between blind predictions: 172, median 25.8 mV, 48 %
+within 25 mV.
+
+The new analysis script (`report/spandb/analyze_spandb.py`, docs/SPANDB_FITS.md "Final database") adds the Track C
+analyses: (A) logistic GEE with paper clusters: LHCE odds ratio 2.8 (0.8-9.7) vs carbonate, loading 0.51 per e-fold
+(0.22-1.19); (B) mixed models: step potentials vary more inside a paper than between papers (U0_2 sd 68 vs 14 mV),
+resistance and utilization mostly between papers (72 vs 41 Ohm cm2; 0.21 vs 0.13); only polymer/solid step 1 differs
+from carbonate (+77 mV, 7-147); (C) no synthesis-temperature trend (H3), utilization independent of loading and S
+content (H4); U0_2 rises with loading (+39 mV per e-fold, p = 0.049), the size of the geometry bias, left to network v5;
+(D) 20 within-paper pairs in 14 papers: electrolytes and additives move mostly the resistance and the common shift
+(e.g. Chen 2024 HCE +66 Ohm cm2, Guo 2023 additives -79, Chen 2018 d -81 mV), materials the step potentials (Wang 2024
+U0_2 -208 mV). Figures in report/spandb/figures/v4_final/.
+
 ## Part XIII. Cell geometry: how much the fixed geometry matters (step 0 DONE; geometry network PROPOSED)
 
 The network knows one cell: the Simanjuntak test cell, with a 100 µm cathode of low SPAN fraction (porosity 0.87, 0.77 mg S/cm² in the model) and a 618 µm glass-fibre separator. A known-truth test with other geometries shows that this mismatch is **invisible in the fit** (misfit 3–7 mV for coin-cell-like cells) but shifts the step potentials by 10–15 mV and the step-1 rate constant by 20–30 %. The sulfur utilization w\_S is **not** affected (< 1 %), and the series resistance is recovered to within 3–10 Ω cm² once it is converted to the real cell’s area (Part X.7). Within one geometry the shifts are nearly the same for every chemistry, which is why comparisons inside a paper hold (docs/GEOMETRY.md; scripts/lispan\_geometry\_bias.py; results/lispan/geometry/).

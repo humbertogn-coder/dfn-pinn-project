@@ -43,3 +43,48 @@ def test_rate_order_uses_the_common_window():
     # a partial slow curve (only the tail) must not be compared outside the range it covers
     rows = [_row("0.05", 0.05, 2.2, q_start=500.0, q_end=650.0), _row("0.1", 0.1, 2.15), _row("0.5", 0.5, 2.05)]
     assert F.rate_order_check(rows) == []
+
+
+def _temp(notes, cell_T="NR"):
+    db = {"tests": {"t1": {"cell_id": "c1", "notes": notes}}, "cells": {"c1": {"temperature_C": cell_T}}}
+    return F.test_temperature(db, "t1")
+
+
+def test_test_temperature_from_notes_and_cell_field():
+    assert _temp("-10 C. Rate capability Fig. 4a") == -10.0
+    assert _temp("22 C. Only the profiles are shown") == 22.0
+    assert _temp("−20 °C, 3 mg cm−2; Fig. 5c") == -20.0          # Unicode minus
+    assert _temp("60 °C C-rate test, cell #4") == 60.0
+    assert _temp("profiles at 0.5-10 C, charged at 0.5 C") is None             # C-rates, not degC
+    assert _temp("SPAN made at 500 °C; rate test") is None                # synthesis temperature
+    assert _temp("rate test", cell_T="60") == 60.0
+    assert _temp("rate test", cell_T="room temperature (value NR)") is None
+    assert _temp("rate test", cell_T="-10; 22 (separate tests)") is None
+    assert F.is_room_temperature(None) and F.is_room_temperature(25.0) and not F.is_room_temperature(-10.0)
+    assert not F.is_room_temperature(60.0)
+
+
+def test_room_temperature_test_is_preferred():
+    def rows(test, v0):
+        return [dict(_row(lab, i, v0 - 0.1 * i), test_id=test, test_type="rate", curve_id=f"{test}_{lab}", qc="ok", x_basis="S",
+                     notes=[]) for lab, i in (("0.2", 0.2), ("0.5", 0.5), ("1", 1.0), ("2", 2.0))]
+    cold, warm = rows("T1", 1.9), rows("T2", 2.1)[:3]              # the cold test has more currents
+    temps = {"T1": -10.0, "T2": 22.0}
+    out, info = F.choose_rate_curves(cold + warm, 0.4, 0.8, temps=temps)
+    assert {r["test_id"] for r in out} == {"T2"} and info["room_temperature"] and info["test_temperature_C"] == 22.0
+    out, info = F.choose_rate_curves(cold + warm, 0.4, 0.8, temps=temps, prefer_room_temperature=False)
+    assert {r["test_id"] for r in out} == {"T1"} and not info["room_temperature"] and info["test_temperature_C"] == -10.0
+    # a cell with only a cold test is still fitted, and marked
+    out, info = F.choose_rate_curves(cold, 0.4, 0.8, temps=temps)
+    assert len(out) == 4 and not info["room_temperature"]
+
+
+def test_anode_reference():
+    assert F.anode_reference("Li metal foil") == "Li"
+    assert F.anode_reference("") == "Li" and F.anode_reference(None) == "Li"
+    assert F.anode_reference("Li-In alloy (indium foil 100 um + lithium foil 50 um)") == "Li-In"
+    assert F.anode_reference("lithium-indium foil") == "Li-In"
+    assert F.anode_reference("Li\u2013In alloy") == "Li-In"
+    assert F.anode_reference("Li metal (pressed onto SE layer) - NOT Li-In; voltages are vs Li") == "Li"
+    assert F.anode_reference("Li in excess, 16 mm") == "Li"          # the word "in" is not indium
+

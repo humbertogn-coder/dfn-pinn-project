@@ -1,0 +1,2966 @@
+{
+ "date": "2026-11-27",
+ "claim": "carbonate 1.0 % vs other 5.4 % of the active sulfur per 100 cycles (42 series, p 0.007)",
+ "temperature_rule": "parts D-E use the cycling tests at room temperature only (15-35 degC, or no stated temperature); parts A-C test the claim on the series it was made with",
+ "network_series": {
+  "n_series": 42,
+  "n_cells": 40,
+  "n_papers": 28,
+  "papers_in_both_groups": 1,
+  "active_sulfur_loss_per_100": {
+   "n_carbonate": 23,
+   "n_other": 19,
+   "papers": 28,
+   "papers_carbonate": 17,
+   "papers_other": 12,
+   "median_carbonate": 1.013550200900311,
+   "median_other": 5.373292259227385,
+   "iqr_carbonate": [
+    -1.0947224336568793,
+    4.5203522399257405
+   ],
+   "iqr_other": [
+    2.7484953286308014,
+    10.370172912326456
+   ],
+   "p_series": 0.006851957447613693,
+   "p_paper": 0.04878188267844301,
+   "p_permutation_papers": 0.03539292141571686,
+   "median_difference": 4.359742058327074,
+   "median_difference_ci95_boot_papers": [
+    0.302465743350992,
+    10.851493192735933
+   ]
+  },
+  "voltage_loss_per_100_mV": {
+   "n_carbonate": 23,
+   "n_other": 19,
+   "papers": 28,
+   "papers_carbonate": 17,
+   "papers_other": 12,
+   "median_carbonate": 9.643858629913245,
+   "median_other": 27.67618885762254,
+   "iqr_carbonate": [
+    2.3029516997805377,
+    39.77742510345321
+   ],
+   "iqr_other": [
+    8.081297250910415,
+    50.00295330926748
+   ],
+   "p_series": 0.3497818754123053,
+   "p_paper": 0.739809535239069,
+   "p_permutation_papers": 0.38032393521295743,
+   "median_difference": 18.032330227709295,
+   "median_difference_ci95_boot_papers": [
+    -24.145227140825174,
+    36.21350004881876
+   ]
+  },
+  "measured_capacity_loss_per_100": {
+   "n_carbonate": 23,
+   "n_other": 19,
+   "papers": 28,
+   "papers_carbonate": 17,
+   "papers_other": 12,
+   "median_carbonate": 3.6350951685955266,
+   "median_other": 7.399691511628341,
+   "iqr_carbonate": [
+    1.4169246895348122,
+    7.8483070837168984
+   ],
+   "iqr_other": [
+    2.62359199283771,
+    11.26185531387748
+   ],
+   "p_series": 0.12319343148026195,
+   "p_paper": 0.2233302163926154,
+   "p_permutation_papers": 0.20515896820635873,
+   "median_difference": 3.7645963430328147,
+   "median_difference_ci95_boot_papers": [
+    -1.5103012388799963,
+    8.498655069721401
+   ]
+  },
+  "leave_one_paper_out": {
+   "p_range": [
+    0.0019041933520048935,
+    0.02004155150785551
+   ],
+   "median_difference_range": [
+    3.8103069579139968,
+    4.682903775711185
+   ]
+  },
+  "group_medians_of_covariates": {
+   "span": {
+    "carbonate": 198.0,
+    "other": 245.0
+   },
+   "ref_cycle": {
+    "carbonate": 10.0,
+    "other": 15.0
+   },
+   "model_rate_C": {
+    "carbonate": 0.4392014821413773,
+    "other": 0.4257181892346258
+   },
+   "loading_S_mg_cm2": {
+    "carbonate": 0.91,
+    "other": 1.39
+   },
+   "s_frac": {
+    "carbonate": 0.4436,
+    "other": 0.418
+   }
+  },
+  "mixed_models": [
+   {
+    "formula": "yn ~ carb",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.8164440870616637,
+    "ci95": [
+     -1.417917310258461,
+     -0.2149708638648664
+    ],
+    "p": 0.007803185560929945
+   },
+   {
+    "formula": "yn ~ carb + lnspan",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.8031341412039722,
+    "ci95": [
+     -1.410760121054544,
+     -0.19550816135340054
+    ],
+    "p": 0.009580963869649874
+   },
+   {
+    "formula": "yn ~ carb + lnspan + lnref",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.7747075972874965,
+    "ci95": [
+     -1.4108666344185816,
+     -0.13854856015641137
+    ],
+    "p": 0.016994673562729032
+   },
+   {
+    "formula": "yn ~ carb + lnrate",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.8204673100920182,
+    "ci95": [
+     -1.4426880959871882,
+     -0.1982465241968483
+    ],
+    "p": 0.00975399599976044
+   },
+   {
+    "formula": "yn ~ carb + lnload",
+    "n": 36,
+    "papers": 25,
+    "beta_carbonate": -0.9330665076804541,
+    "ci95": [
+     -1.5963302364589858,
+     -0.2698027789019224
+    ],
+    "p": 0.005829169319388419
+   },
+   {
+    "formula": "yn ~ carb + s_frac",
+    "n": 39,
+    "papers": 27,
+    "beta_carbonate": -0.6704761754658068,
+    "ci95": [
+     -1.2523906863747145,
+     -0.08856166455689929
+    ],
+    "p": 0.023930001353111283
+   },
+   {
+    "formula": "yn ~ carb + doped",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.8158945466276668,
+    "ci95": [
+     -1.4245940877620429,
+     -0.20719500549329073
+    ],
+    "p": 0.008611212984183079
+   },
+   {
+    "formula": "yn ~ carb + lnspan + lnref + lnrate",
+    "n": 42,
+    "papers": 28,
+    "beta_carbonate": -0.7962448415732131,
+    "ci95": [
+     -1.4413192314035412,
+     -0.1511704517428849
+    ],
+    "p": 0.015551553333587258
+   },
+   {
+    "formula": "yn ~ carb + lnspan + lnref + lnrate + lnload",
+    "n": 36,
+    "papers": 25,
+    "beta_carbonate": -0.8894924405872288,
+    "ci95": [
+     -1.615658861152498,
+     -0.1633260200219594
+    ],
+    "p": 0.016359717877644942
+   }
+  ],
+  "ols_winsorized_cluster_robust": {
+   "beta_carbonate_pct_per_100": -5.005186711398434,
+   "ci95": [
+    -8.71805453402851,
+    -1.2923188887683574
+   ],
+   "p": 0.008237946719415919
+  },
+  "analysis_choices": {
+   "threshold_and_span": [
+    {
+     "misfit_threshold_mV": 15.0,
+     "min_span": 20,
+     "n_carbonate": 9,
+     "n_other": 9,
+     "papers": 15,
+     "papers_carbonate": 8,
+     "papers_other": 7,
+     "median_carbonate": 1.9243957656481328,
+     "median_other": 5.973042395051693,
+     "iqr_carbonate": [
+      0.7715273600952239,
+      5.445971195250215
+     ],
+     "iqr_other": [
+      3.8118125498271738,
+      17.978151327166092
+     ],
+     "p_series": 0.11196135426374831,
+     "p_paper": 0.1205905205905206
+    },
+    {
+     "misfit_threshold_mV": 15.0,
+     "min_span": 50,
+     "n_carbonate": 9,
+     "n_other": 8,
+     "papers": 14,
+     "papers_carbonate": 8,
+     "papers_other": 6,
+     "median_carbonate": 1.9243957656481328,
+     "median_other": 5.619334799348039,
+     "iqr_carbonate": [
+      0.7715273600952239,
+      5.445971195250215
+     ],
+     "iqr_other": [
+      3.211527318718755,
+      12.269052428752277
+     ],
+     "p_series": 0.1995886466474702,
+     "p_paper": 0.22843822843822847
+    },
+    {
+     "misfit_threshold_mV": 15.0,
+     "min_span": 100,
+     "n_carbonate": 5,
+     "n_other": 6,
+     "papers": 10,
+     "papers_carbonate": 4,
+     "papers_other": 6,
+     "median_carbonate": 2.562309877110349,
+     "median_other": 5.619334799348039,
+     "iqr_carbonate": [
+      0.7715273600952239,
+      8.205749677272696
+     ],
+     "iqr_other": [
+      4.175266213281477,
+      9.267775195723676
+     ],
+     "p_series": 0.42857142857142855,
+     "p_paper": 0.17142857142857143
+    },
+    {
+     "misfit_threshold_mV": 20.0,
+     "min_span": 20,
+     "n_carbonate": 19,
+     "n_other": 18,
+     "papers": 28,
+     "papers_carbonate": 16,
+     "papers_other": 12,
+     "median_carbonate": 0.7715273600952239,
+     "median_other": 5.659486849593378,
+     "iqr_carbonate": [
+      -1.4209453094931197,
+      3.0785215808558077
+     ],
+     "iqr_other": [
+      2.4708283593223186,
+      8.079686843319568
+     ],
+     "p_series": 0.0027615441228930155,
+     "p_paper": 0.011403035251223163
+    },
+    {
+     "misfit_threshold_mV": 20.0,
+     "min_span": 50,
+     "n_carbonate": 19,
+     "n_other": 17,
+     "papers": 28,
+     "papers_carbonate": 16,
+     "papers_other": 12,
+     "median_carbonate": 0.7715273600952239,
+     "median_other": 5.945681439959371,
+     "iqr_carbonate": [
+      -1.4209453094931197,
+      3.0785215808558077
+     ],
+     "iqr_other": [
+      2.1931613900138354,
+      8.275442966760792
+     ],
+     "p_series": 0.00320934379342207,
+     "p_paper": 0.011403035251223163
+    },
+    {
+     "misfit_threshold_mV": 20.0,
+     "min_span": 100,
+     "n_carbonate": 12,
+     "n_other": 15,
+     "papers": 20,
+     "papers_carbonate": 10,
+     "papers_other": 10,
+     "median_carbonate": 1.733348833815886,
+     "median_other": 5.945681439959371,
+     "iqr_carbonate": [
+      0.3956487226457169,
+      4.517413553543703
+     ],
+     "iqr_other": [
+      2.6493904185101083,
+      7.883930719878341
+     ],
+     "p_series": 0.06727796053834897,
+     "p_paper": 0.12122450301291662
+    },
+    {
+     "misfit_threshold_mV": 25.0,
+     "min_span": 20,
+     "n_carbonate": 23,
+     "n_other": 19,
+     "papers": 28,
+     "papers_carbonate": 17,
+     "papers_other": 12,
+     "median_carbonate": 1.013550200900311,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      -1.0947224336568793,
+      4.5203522399257405
+     ],
+     "iqr_other": [
+      2.7484953286308014,
+      10.370172912326456
+     ],
+     "p_series": 0.006851957447613693,
+     "p_paper": 0.04878188267844301
+    },
+    {
+     "misfit_threshold_mV": 25.0,
+     "min_span": 50,
+     "n_carbonate": 23,
+     "n_other": 17,
+     "papers": 28,
+     "papers_carbonate": 17,
+     "papers_other": 12,
+     "median_carbonate": 1.013550200900311,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      -1.0947224336568793,
+      4.5203522399257405
+     ],
+     "iqr_other": [
+      2.1931613900138354,
+      8.87530243101667
+     ],
+     "p_series": 0.012784129388593196,
+     "p_paper": 0.04392834866884675
+    },
+    {
+     "misfit_threshold_mV": 25.0,
+     "min_span": 100,
+     "n_carbonate": 15,
+     "n_other": 15,
+     "papers": 20,
+     "papers_carbonate": 11,
+     "papers_other": 10,
+     "median_carbonate": 2.407697252743624,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      0.7726209523020737,
+      5.3352040793011515
+     ],
+     "iqr_other": [
+      2.6303800198261795,
+      8.575372698888732
+     ],
+     "p_series": 0.09709106759647709,
+     "p_paper": 0.3787382518865303
+    },
+    {
+     "misfit_threshold_mV": 30.0,
+     "min_span": 20,
+     "n_carbonate": 26,
+     "n_other": 19,
+     "papers": 30,
+     "papers_carbonate": 19,
+     "papers_other": 12,
+     "median_carbonate": 1.0138580577612064,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      -1.7436523668164234,
+      6.668248954313331
+     ],
+     "iqr_other": [
+      2.7484953286308014,
+      10.370172912326456
+     ],
+     "p_series": 0.019676485001055444,
+     "p_paper": 0.08477960894224487
+    },
+    {
+     "misfit_threshold_mV": 30.0,
+     "min_span": 50,
+     "n_carbonate": 25,
+     "n_other": 18,
+     "papers": 29,
+     "papers_carbonate": 18,
+     "papers_other": 12,
+     "median_carbonate": 1.0141659146221016,
+     "median_other": 5.659486849593378,
+     "iqr_carbonate": [
+      0.20313743266220838,
+      7.075674874001036
+     ],
+     "iqr_other": [
+      2.4708283593223186,
+      11.11760815298135
+     ],
+     "p_series": 0.031232244921543854,
+     "p_paper": 0.11239908770654287
+    },
+    {
+     "misfit_threshold_mV": 30.0,
+     "min_span": 100,
+     "n_carbonate": 17,
+     "n_other": 15,
+     "papers": 22,
+     "papers_carbonate": 13,
+     "papers_other": 10,
+     "median_carbonate": 2.527081720767695,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      0.7737145445089234,
+      7.285454360371013
+     ],
+     "iqr_other": [
+      2.6303800198261795,
+      8.575372698888732
+     ],
+     "p_series": 0.326182923185952,
+     "p_paper": 0.8281609739814659
+    },
+    {
+     "misfit_threshold_mV": 40.0,
+     "min_span": 20,
+     "n_carbonate": 27,
+     "n_other": 19,
+     "papers": 30,
+     "papers_carbonate": 19,
+     "papers_other": 12,
+     "median_carbonate": 1.013550200900311,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      -1.0947224336568793,
+      6.260823034625625
+     ],
+     "iqr_other": [
+      2.075046081209214,
+      10.370172912326456
+     ],
+     "p_series": 0.04012675126651609,
+     "p_paper": 0.2161099763008778
+    },
+    {
+     "misfit_threshold_mV": 40.0,
+     "min_span": 50,
+     "n_carbonate": 26,
+     "n_other": 18,
+     "papers": 29,
+     "papers_carbonate": 18,
+     "papers_other": 12,
+     "median_carbonate": 1.7106237268219675,
+     "median_other": 5.659486849593378,
+     "iqr_carbonate": [
+      0.2104952570365696,
+      6.668248954313331
+     ],
+     "iqr_other": [
+      2.015988426806903,
+      11.11760815298135
+     ],
+     "p_series": 0.06095331953923362,
+     "p_paper": 0.26193283344736606
+    },
+    {
+     "misfit_threshold_mV": 40.0,
+     "min_span": 100,
+     "n_carbonate": 17,
+     "n_other": 15,
+     "papers": 22,
+     "papers_carbonate": 13,
+     "papers_other": 10,
+     "median_carbonate": 2.527081720767695,
+     "median_other": 5.373292259227385,
+     "iqr_carbonate": [
+      0.5936084894936046,
+      7.285454360371013
+     ],
+     "iqr_other": [
+      1.8895000644803615,
+      8.575372698888732
+     ],
+     "p_series": 0.5208948207168557,
+     "p_paper": 0.8767870883365486
+    },
+    {
+     "misfit_threshold_mV": null,
+     "min_span": 20,
+     "n_carbonate": 28,
+     "n_other": 21,
+     "papers": 33,
+     "papers_carbonate": 20,
+     "papers_other": 14,
+     "median_carbonate": 1.5896123064194239,
+     "median_other": 5.945681439959371,
+     "iqr_carbonate": [
+      -1.1689371690925057,
+      6.556271450251306
+     ],
+     "iqr_other": [
+      2.1931613900138354,
+      11.902811374233027
+     ],
+     "p_series": 0.026950495721813947,
+     "p_paper": 0.08966897350601853
+    },
+    {
+     "misfit_threshold_mV": null,
+     "min_span": 50,
+     "n_carbonate": 27,
+     "n_other": 20,
+     "papers": 32,
+     "papers_carbonate": 19,
+     "papers_other": 14,
+     "median_carbonate": 2.407697252743624,
+     "median_other": 5.959361917505532,
+     "iqr_carbonate": [
+      -0.17163302920380646,
+      6.72940592483455
+     ],
+     "iqr_other": [
+      2.1341037356115247,
+      12.761334804133371
+     ],
+     "p_series": 0.03786164703398924,
+     "p_paper": 0.11307387617862287
+    },
+    {
+     "misfit_threshold_mV": null,
+     "min_span": 100,
+     "n_carbonate": 17,
+     "n_other": 16,
+     "papers": 23,
+     "papers_carbonate": 13,
+     "papers_other": 11,
+     "median_carbonate": 2.527081720767695,
+     "median_other": 5.659486849593378,
+     "iqr_carbonate": [
+      0.31573631899290405,
+      7.285454360371013
+     ],
+     "iqr_other": [
+      1.9232154184424768,
+      9.622737671671564
+     ],
+     "p_series": 0.3774866177946965,
+     "p_paper": 0.8620150697772326
+    }
+   ],
+   "room_temperature_rate_fit_and_cycling_test_only": {
+    "series_left_out": 1,
+    "n_carbonate": 23,
+    "n_other": 18,
+    "papers": 27,
+    "papers_carbonate": 17,
+    "papers_other": 11,
+    "median_carbonate": 1.013550200900311,
+    "median_other": 5.098574709020847,
+    "iqr_carbonate": [
+     -1.0947224336568793,
+     4.5203522399257405
+    ],
+    "iqr_other": [
+     2.4708283593223186,
+     8.725337564952701
+    ],
+    "p_series": 0.011241892940017767,
+    "p_paper": 0.09036914497175809
+   },
+   "rate_described_only": {
+    "n_carbonate": 15,
+    "n_other": 8,
+    "papers": 19,
+    "papers_carbonate": 13,
+    "papers_other": 6,
+    "median_carbonate": 1.013550200900311,
+    "median_other": 5.673167327139539,
+    "iqr_carbonate": [
+     0.2178530814109308,
+     4.004140536180282
+    ],
+    "iqr_other": [
+     3.407149759873839,
+     9.877618733804592
+    ],
+    "p_series": 0.019412050237194937,
+    "p_paper": 0.02852720035382574
+   },
+   "not_rate_described": {
+    "n_carbonate": 8,
+    "n_other": 11,
+    "papers": 17,
+    "papers_carbonate": 8,
+    "papers_other": 9,
+    "median_carbonate": 1.5896123064194239,
+    "median_other": 4.823857158814308,
+    "iqr_carbonate": [
+     -6.217518015963678,
+     5.405387274118336
+    ],
+    "iqr_other": [
+     2.562949311901949,
+     10.370172912326456
+    ],
+    "p_series": 0.20600142891164563,
+    "p_paper": 0.2765939942410531
+   },
+   "one_series_per_cell": {
+    "n_carbonate": 23,
+    "n_other": 17,
+    "papers": 28,
+    "papers_carbonate": 17,
+    "papers_other": 12,
+    "median_carbonate": 1.013550200900311,
+    "median_other": 5.945681439959371,
+    "iqr_carbonate": [
+     -1.0947224336568793,
+     4.5203522399257405
+    ],
+    "iqr_other": [
+     2.1931613900138354,
+     11.865043393636244
+    ],
+    "p_series": 0.00862616401191833,
+    "p_paper": 0.039489007456034765
+   },
+   "liquids_only": {
+    "n_carbonate": 23,
+    "n_other": 13,
+    "papers": 24,
+    "papers_carbonate": 17,
+    "papers_other": 8,
+    "median_carbonate": 1.013550200900311,
+    "median_other": 5.945681439959371,
+    "iqr_carbonate": [
+     -1.0947224336568793,
+     4.5203522399257405
+    ],
+    "iqr_other": [
+     3.8118125498271738,
+     11.952626786771047
+    ],
+    "p_series": 0.0041658553104971,
+    "p_paper": 0.015863902179691653
+   },
+   "carbonate_vs_dilute_ether": {
+    "n_carbonate": 23,
+    "n_other": 4,
+    "papers": 20,
+    "papers_carbonate": 17,
+    "papers_other": 3,
+    "median_carbonate": 1.013550200900311,
+    "median_other": 9.247979292381583,
+    "iqr_carbonate": [
+     -1.0947224336568793,
+     4.5203522399257405
+    ],
+    "iqr_other": [
+     3.684816729182322,
+     26.91473036502675
+    ],
+    "p_series": 0.027464387464387466,
+    "p_paper": 0.07192982456140351
+   },
+   "reference_from_cycle_5": {
+    "n_carbonate": 20,
+    "n_other": 19,
+    "papers": 25,
+    "papers_carbonate": 14,
+    "papers_other": 12,
+    "median_carbonate": 2.4673894867556596,
+    "median_other": 5.373292259227385,
+    "iqr_carbonate": [
+     0.6356311607264257,
+     7.38759863604694
+    ],
+    "iqr_other": [
+     3.4707716039402534,
+     10.370172912326456
+    ],
+    "p_series": 0.03632512253664099,
+    "p_paper": 0.06786186499477573
+   },
+   "reference_from_cycle_10": {
+    "n_carbonate": 20,
+    "n_other": 19,
+    "papers": 25,
+    "papers_carbonate": 14,
+    "papers_other": 12,
+    "median_carbonate": 2.4673894867556596,
+    "median_other": 5.373292259227385,
+    "iqr_carbonate": [
+     0.6356311607264257,
+     7.38759863604694
+    ],
+    "iqr_other": [
+     2.7484953286308014,
+     11.89444313075906
+    ],
+    "p_series": 0.061693984565603384,
+    "p_paper": 0.06046912263398003
+   },
+   "loss_at_50_cycles_after_reference": {
+    "n_carbonate": 23,
+    "n_other": 17,
+    "papers": 28,
+    "papers_carbonate": 17,
+    "papers_other": 12,
+    "median_carbonate": 0.45892006024147447,
+    "median_other": 1.6519146336238855,
+    "iqr_carbonate": [
+     -4.151878511548935,
+     1.8204442665195775
+    ],
+    "iqr_other": [
+     -1.5288728578824795,
+     4.243447174996873
+    ],
+    "p_series": 0.09512970748766797,
+    "p_paper": 0.17683555588278854
+   },
+   "loss_at_100_cycles_after_reference": {
+    "n_carbonate": 15,
+    "n_other": 15,
+    "papers": 20,
+    "papers_carbonate": 11,
+    "papers_other": 10,
+    "median_carbonate": 2.1928828202138595,
+    "median_other": 3.303829267247782,
+    "iqr_carbonate": [
+     0.42730021420393505,
+     5.501218007010872
+    ],
+    "iqr_other": [
+     -2.4999120543305886,
+     8.792193657110703
+    ],
+    "p_series": 0.6482039260122094,
+    "p_paper": 0.915878445665947
+   },
+   "loss_at_200_cycles_after_reference": {
+    "n_carbonate": 11,
+    "n_other": 11,
+    "papers": 17,
+    "papers_carbonate": 9,
+    "papers_other": 9,
+    "median_carbonate": 4.38576564042773,
+    "median_other": 3.72375755796982,
+    "iqr_carbonate": [
+     0.4819676629814029,
+     8.392312787929823
+    ],
+    "iqr_other": [
+     -1.7215599785270208,
+     14.658989096217024
+    ],
+    "p_series": 1.0,
+    "p_paper": 1.0
+   }
+  }
+ },
+ "registration_vs_network": {
+  "n_cycles": 116,
+  "n_cells": 45,
+  "active_material": {
+   "pearson": 0.9548507603676007,
+   "spearman": 0.9514627301733749,
+   "median_abs_difference": 0.0067798418227102974,
+   "p90_abs_difference": 0.0393982315998509,
+   "mean_difference_reg_minus_net": -0.0037049694180495826
+  },
+  "voltage_loss_mV": {
+   "pearson": 0.9776737094107705,
+   "spearman": 0.9704071041402375,
+   "median_abs_difference": 3.7203797408189647,
+   "p90_abs_difference": 28.988954294328586,
+   "mean_difference_reg_minus_net": 2.9179280066891704
+  },
+  "median_misfit_mV": {
+   "registration": 9.489925783854009,
+   "network": 16.628476819881204
+  },
+  "known_truth_simulated_cells": {
+   "n_aged_states": 54,
+   "max_abs_error_s": 0.009791352559129884,
+   "dV_over_true_resistance_part": [
+    1.054993802557578,
+    1.2602379916037152,
+    2.656518461071605
+   ],
+   "kinetic_loss_only_states": {
+    "n": 18,
+    "s_range": [
+     0.7510360016196136,
+     0.8091405951222155
+    ],
+    "dV_mV_range": [
+     15.897519267966723,
+     54.60281474356384
+    ]
+   },
+   "note": "the registered voltage loss contains the resistance growth AND the kinetic cost of the same current on less active sulfur; the network separates the second part"
+  }
+ },
+ "all_series_model_free": {
+  "reference_from_cycle_2": {
+   "series_found": 444,
+   "series_usable": 368,
+   "series_with_trend": 282,
+   "cells": 261,
+   "papers": 135,
+   "later_cycles": 874,
+   "median_registration_misfit_mV": 9.723822921137003,
+   "end_capacity_residual_q_minus_s_x": [
+    -0.10713307958589685,
+    -0.04301566878082275,
+    0.0004157126104594733
+   ],
+   "active_material_loss_per_100": {
+    "n_carbonate": 155,
+    "n_other": 127,
+    "papers": 135,
+    "papers_carbonate": 86,
+    "papers_other": 66,
+    "median_carbonate": 2.0894403456126103,
+    "median_other": 3.73454918668839,
+    "iqr_carbonate": [
+     -8.685220661471716,
+     12.777379310486353
+    ],
+    "iqr_other": [
+     -2.6288300731943357,
+     16.386891140472827
+    ],
+    "p_series": 0.09722223802655855,
+    "p_paper": 0.24237125668964188,
+    "p_permutation_papers": 0.17627457514161946,
+    "median_difference": 1.6451088410757797,
+    "median_difference_ci95_boot_papers": [
+     -1.6229687948627944,
+     6.0759858827734945
+    ]
+   },
+   "capacity_loss_per_100": {
+    "n_carbonate": 155,
+    "n_other": 127,
+    "papers": 135,
+    "papers_carbonate": 86,
+    "papers_other": 66,
+    "median_carbonate": 7.478138982091248,
+    "median_other": 6.131971000420041,
+    "iqr_carbonate": [
+     1.7556903511994466,
+     16.99259720376302
+    ],
+    "iqr_other": [
+     0.5822874313878739,
+     21.53413158172043
+    ],
+    "p_series": 0.7534585288158527,
+    "p_paper": 0.8191705759001353,
+    "p_permutation_papers": 0.6004665111629457,
+    "median_difference": -1.3461679816712069,
+    "median_difference_ci95_boot_papers": [
+     -5.134113819636193,
+     5.437701178920696
+    ]
+   },
+   "voltage_loss_per_100_mV": {
+    "n_carbonate": 155,
+    "n_other": 127,
+    "papers": 135,
+    "papers_carbonate": 86,
+    "papers_other": 66,
+    "median_carbonate": 23.31074516475516,
+    "median_other": 29.606684573599722,
+    "iqr_carbonate": [
+     -1.2302308328468206,
+     70.56921986747918
+    ],
+    "iqr_other": [
+     4.640196972173129,
+     98.02848809598495
+    ],
+    "p_series": 0.10391070008531024,
+    "p_paper": 0.12156414979769377,
+    "p_permutation_papers": 0.518160613128957,
+    "median_difference": 6.295939408844561,
+    "median_difference_ci95_boot_papers": [
+     -12.106763860890384,
+     25.418419327667294
+    ]
+   },
+   "liquids_only": {
+    "n_carbonate": 155,
+    "n_other": 104,
+    "papers": 125,
+    "papers_carbonate": 86,
+    "papers_other": 53,
+    "median_carbonate": 2.0894403456126103,
+    "median_other": 3.285507027879018,
+    "iqr_carbonate": [
+     -8.685220661471716,
+     12.777379310486353
+    ],
+    "iqr_other": [
+     -3.9015419703530267,
+     13.095479350778634
+    ],
+    "p_series": 0.3343781301829176,
+    "p_paper": 0.6819531513455754
+   },
+   "liquids_li_metal": {
+    "n_carbonate": 150,
+    "n_other": 98,
+    "papers": 122,
+    "papers_carbonate": 84,
+    "papers_other": 52,
+    "median_carbonate": 2.130386759350839,
+    "median_other": 2.7938542749939375,
+    "iqr_carbonate": [
+     -7.708106466156208,
+     12.641343267422013
+    ],
+    "iqr_other": [
+     -4.9537594712808435,
+     12.650670039778902
+    ],
+    "p_series": 0.619174329631788,
+    "p_paper": 0.926856909726637
+   },
+   "carbonate_vs_dilute_ether": {
+    "n_carbonate": 155,
+    "n_other": 47,
+    "papers": 107,
+    "papers_carbonate": 86,
+    "papers_other": 28,
+    "median_carbonate": 2.0894403456126103,
+    "median_other": 3.9625283230654675,
+    "iqr_carbonate": [
+     -8.685220661471716,
+     12.777379310486353
+    ],
+    "iqr_other": [
+     -2.784380501629232,
+     22.757905110165133
+    ],
+    "p_series": 0.14867482804093146,
+    "p_paper": 0.21465532743796978
+   },
+   "carbonate_vs_LHCE_HCE_fluorinated": {
+    "n_carbonate": 155,
+    "n_other": 38,
+    "papers": 102,
+    "papers_carbonate": 86,
+    "papers_other": 21,
+    "median_carbonate": 2.0894403456126103,
+    "median_other": 3.075880651855263,
+    "iqr_carbonate": [
+     -8.685220661471716,
+     12.777379310486353
+    ],
+    "iqr_other": [
+     -5.189431297011429,
+     9.062491932671634
+    ],
+    "p_series": 0.7202746076457553,
+    "p_paper": 0.8908218074911579
+   },
+   "carbonate_vs_polymer_solid": {
+    "active_material": {
+     "n_carbonate": 155,
+     "n_other": 19,
+     "papers": 95,
+     "papers_carbonate": 86,
+     "papers_other": 12,
+     "median_carbonate": 2.0894403456126103,
+     "median_other": 8.492526331266582,
+     "iqr_carbonate": [
+      -8.685220661471716,
+      12.777379310486353
+     ],
+     "iqr_other": [
+      2.0370807078787943,
+      24.436646554294782
+     ],
+     "p_series": 0.016475881605936406,
+     "p_paper": 0.030610353820619062,
+     "p_permutation_papers": 0.1752749083638787,
+     "median_difference": 6.403085985653972,
+     "median_difference_ci95_boot_papers": [
+      -0.4486167928198423,
+      22.45554414994232
+     ]
+    },
+    "capacity": {
+     "n_carbonate": 155,
+     "n_other": 19,
+     "papers": 95,
+     "papers_carbonate": 86,
+     "papers_other": 12,
+     "median_carbonate": 7.478138982091248,
+     "median_other": 12.878935746700742,
+     "iqr_carbonate": [
+      1.7556903511994466,
+      16.99259720376302
+     ],
+     "iqr_other": [
+      5.691695505431049,
+      45.07733421674364
+     ],
+     "p_series": 0.01404525500647569,
+     "p_paper": 0.014972583372945061,
+     "p_permutation_papers": 0.3315561479506831,
+     "median_difference": 5.4007967646094945,
+     "median_difference_ci95_boot_papers": [
+      -2.628189294712423,
+      36.58193039813668
+     ]
+    }
+   },
+   "span_at_least_100": {
+    "n_carbonate": 69,
+    "n_other": 58,
+    "papers": 65,
+    "papers_carbonate": 39,
+    "papers_other": 31,
+    "median_carbonate": 3.1877137459596576,
+    "median_other": 3.3104703428503983,
+    "iqr_carbonate": [
+     0.12949860497833546,
+     12.590689745484848
+    ],
+    "iqr_other": [
+     -0.9121953594754006,
+     8.66277129252803
+    ],
+    "p_series": 0.40650298702418586,
+    "p_paper": 0.7495474474141479
+   },
+   "loss_at_50_cycles": {
+    "n_carbonate": 117,
+    "n_other": 93,
+    "papers": 113,
+    "papers_carbonate": 72,
+    "papers_other": 52,
+    "median_carbonate": -0.2623866915485884,
+    "median_other": 0.24453261963784945,
+    "iqr_carbonate": [
+     -10.810867741334928,
+     4.301624576016028
+    ],
+    "iqr_other": [
+     -5.890181334441591,
+     6.49947641786296
+    ],
+    "p_series": 0.09695788504810472,
+    "p_paper": 0.24518736470287983
+   },
+   "loss_at_100_cycles": {
+    "n_carbonate": 69,
+    "n_other": 58,
+    "papers": 65,
+    "papers_carbonate": 39,
+    "papers_other": 31,
+    "median_carbonate": 1.16212771297165,
+    "median_other": 1.0210887987424144,
+    "iqr_carbonate": [
+     -7.994889339384215,
+     8.193179853474641
+    ],
+    "iqr_other": [
+     -7.746105777172602,
+     8.707290093996466
+    ],
+    "p_series": 0.9594687920464142,
+    "p_paper": 0.7495474474141479
+   },
+   "loss_at_200_cycles": {
+    "n_carbonate": 33,
+    "n_other": 32,
+    "papers": 37,
+    "papers_carbonate": 21,
+    "papers_other": 20,
+    "median_carbonate": 2.362698765168114,
+    "median_other": 1.457681412447398,
+    "iqr_carbonate": [
+     -3.49845054127782,
+     8.713756387974458
+    ],
+    "iqr_other": [
+     -7.16804732601295,
+     15.799895331495348
+    ],
+    "p_series": 0.8593971980361884,
+    "p_paper": 0.9480107273361829
+   },
+   "by_class": {
+    "HCE": {
+     "series": 6,
+     "papers": 6,
+     "active_material_loss": 5.5104587319435545,
+     "capacity_loss": 8.763266663653825,
+     "voltage_loss_mV": 86.87864258257574,
+     "median_span": 94.0
+    },
+    "LHCE": {
+     "series": 29,
+     "papers": 13,
+     "active_material_loss": 2.8838912320652144,
+     "capacity_loss": 5.247891990288791,
+     "voltage_loss_mV": 26.156372565679785,
+     "median_span": 95.0
+    },
+    "carbonate": {
+     "series": 155,
+     "papers": 86,
+     "active_material_loss": 2.0894403456126103,
+     "capacity_loss": 7.478138982091248,
+     "voltage_loss_mV": 23.31074516475516,
+     "median_span": 98.0
+    },
+    "ether (dilute)": {
+     "series": 47,
+     "papers": 28,
+     "active_material_loss": 3.9625283230654675,
+     "capacity_loss": 10.624134924212806,
+     "voltage_loss_mV": 38.1369304436173,
+     "median_span": 98.0
+    },
+    "fluorinated": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 0.19652081954319134,
+     "capacity_loss": 1.435038830566447,
+     "voltage_loss_mV": 26.380439478988,
+     "median_span": 81.0
+    },
+    "not reported": {
+     "series": 4,
+     "papers": 3,
+     "active_material_loss": 11.17677271652139,
+     "capacity_loss": 23.586162422543207,
+     "voltage_loss_mV": 142.7107734476934,
+     "median_span": 69.0
+    },
+    "other liquid": {
+     "series": 19,
+     "papers": 10,
+     "active_material_loss": 0.4469342717111928,
+     "capacity_loss": 3.178366379152571,
+     "voltage_loss_mV": 14.548326240212415,
+     "median_span": 145.0
+    },
+    "polymer / solid": {
+     "series": 19,
+     "papers": 12,
+     "active_material_loss": 8.492526331266582,
+     "capacity_loss": 12.878935746700742,
+     "voltage_loss_mV": 38.41422070189418,
+     "median_span": 148.0
+    }
+   },
+   "mixed_models": [
+    {
+     "formula": "yn ~ carb",
+     "n": 282,
+     "papers": 135,
+     "beta_carbonate": -0.1297514592849211,
+     "ci95": [
+      -0.3884212637405981,
+      0.1289183451707559
+     ],
+     "p": 0.32553938538786875
+    },
+    {
+     "formula": "yn ~ carb + lnspan",
+     "n": 282,
+     "papers": 135,
+     "beta_carbonate": -0.12329971154682942,
+     "ci95": [
+      -0.3829990379052455,
+      0.13639961481158666
+     ],
+     "p": 0.3520868155653494
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref",
+     "n": 282,
+     "papers": 135,
+     "beta_carbonate": -0.07484292115996743,
+     "ci95": [
+      -0.3335135803370775,
+      0.18382773801714264
+     ],
+     "p": 0.5706533363835674
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + doped",
+     "n": 282,
+     "papers": 135,
+     "beta_carbonate": -0.08558591508743327,
+     "ci95": [
+      -0.34045154989231674,
+      0.16927971971745023
+     ],
+     "p": 0.5104279006519474
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnload",
+     "n": 193,
+     "papers": 98,
+     "beta_carbonate": 0.03785255025179804,
+     "ci95": [
+      -0.28574777343519187,
+      0.361452873938788
+     ],
+     "p": 0.8186643791513335
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnrate",
+     "n": 125,
+     "papers": 61,
+     "beta_carbonate": 0.05430746064787663,
+     "ci95": [
+      -0.3115545258574893,
+      0.4201694471532425
+     ],
+     "p": 0.7711039383465276
+    }
+   ],
+   "selection": {
+    "inside_network_set": {
+     "n_carbonate": 21,
+     "n_other": 17,
+     "papers": 25,
+     "papers_carbonate": 16,
+     "papers_other": 10,
+     "median_carbonate": 0.12949860497833546,
+     "median_other": 5.106164045785818,
+     "iqr_carbonate": [
+      -1.7492252706389058,
+      2.436487263844493
+     ],
+     "iqr_other": [
+      2.0789964953200135,
+      8.807474085871526
+     ],
+     "p_series": 0.010645266507516543,
+     "p_paper": 0.13307596168829836
+    },
+    "outside_network_set": {
+     "n_carbonate": 134,
+     "n_other": 110,
+     "papers": 124,
+     "papers_carbonate": 79,
+     "papers_other": 61,
+     "median_carbonate": 2.513611515711272,
+     "median_other": 3.5847670048566185,
+     "iqr_carbonate": [
+      -10.6035385832089,
+      13.408677831317439
+     ],
+     "iqr_other": [
+      -4.603169762663064,
+      17.310277094336453
+     ],
+     "p_series": 0.23859973100557152,
+     "p_paper": 0.49599996370009636
+    }
+   }
+  },
+  "reference_from_cycle_5": {
+   "series_found": 345,
+   "series_usable": 291,
+   "series_with_trend": 267,
+   "cells": 247,
+   "papers": 124,
+   "later_cycles": 627,
+   "median_registration_misfit_mV": 7.018689911338436,
+   "end_capacity_residual_q_minus_s_x": [
+    -0.021865592906703646,
+    -0.0014568953551280517,
+    0.012790275265579576
+   ],
+   "active_material_loss_per_100": {
+    "n_carbonate": 135,
+    "n_other": 132,
+    "papers": 124,
+    "papers_carbonate": 74,
+    "papers_other": 67,
+    "median_carbonate": 5.75041393893259,
+    "median_other": 5.262543820620096,
+    "iqr_carbonate": [
+     0.589593920448344,
+     15.188134283760606
+    ],
+    "iqr_other": [
+     0.010272467298077521,
+     16.3285172975531
+    ],
+    "p_series": 0.8398337284953097,
+    "p_paper": 0.389351490781511,
+    "p_permutation_papers": 0.8877040986337887,
+    "median_difference": -0.48787011831249405,
+    "median_difference_ci95_boot_papers": [
+     -4.648029095295743,
+     4.89323307711622
+    ]
+   },
+   "capacity_loss_per_100": {
+    "n_carbonate": 135,
+    "n_other": 132,
+    "papers": 124,
+    "papers_carbonate": 74,
+    "papers_other": 67,
+    "median_carbonate": 6.862167190916803,
+    "median_other": 6.517391287677963,
+    "iqr_carbonate": [
+     1.593232586948443,
+     16.468184214026593
+    ],
+    "iqr_other": [
+     0.2973332039801033,
+     19.88698931942254
+    ],
+    "p_series": 0.6901405634831816,
+    "p_paper": 0.6305369339497644,
+    "p_permutation_papers": 0.9443518827057648,
+    "median_difference": -0.34477590323883955,
+    "median_difference_ci95_boot_papers": [
+     -4.334377915556963,
+     4.21054612665295
+    ]
+   },
+   "voltage_loss_per_100_mV": {
+    "n_carbonate": 135,
+    "n_other": 132,
+    "papers": 124,
+    "papers_carbonate": 74,
+    "papers_other": 67,
+    "median_carbonate": 41.979145165980164,
+    "median_other": 37.37351463595401,
+    "iqr_carbonate": [
+     10.118484207157046,
+     76.27030231485055
+    ],
+    "iqr_other": [
+     7.756263007789687,
+     100.10395036754576
+    ],
+    "p_series": 0.5485209582147671,
+    "p_paper": 0.5618772231349933,
+    "p_permutation_papers": 0.5728090636454515,
+    "median_difference": -4.605630530026154,
+    "median_difference_ci95_boot_papers": [
+     -19.45068203889084,
+     24.76601245101637
+    ]
+   },
+   "liquids_only": {
+    "n_carbonate": 135,
+    "n_other": 111,
+    "papers": 116,
+    "papers_carbonate": 74,
+    "papers_other": 55,
+    "median_carbonate": 5.75041393893259,
+    "median_other": 3.9625283230654675,
+    "iqr_carbonate": [
+     0.589593920448344,
+     15.188134283760606
+    ],
+    "iqr_other": [
+     -1.2138384185530964,
+     14.21139926484908
+    ],
+    "p_series": 0.629410358913341,
+    "p_paper": 0.926010082636443
+   },
+   "liquids_li_metal": {
+    "n_carbonate": 128,
+    "n_other": 105,
+    "papers": 113,
+    "papers_carbonate": 72,
+    "papers_other": 54,
+    "median_carbonate": 5.62516634966156,
+    "median_other": 3.588279569159398,
+    "iqr_carbonate": [
+     0.6399485856576912,
+     14.80461253898553
+    ],
+    "iqr_other": [
+     -1.7894081388335097,
+     14.173784440554218
+    ],
+    "p_series": 0.399297610595132,
+    "p_paper": 0.9077719602897325
+   },
+   "carbonate_vs_dilute_ether": {
+    "n_carbonate": 135,
+    "n_other": 49,
+    "papers": 98,
+    "papers_carbonate": 74,
+    "papers_other": 29,
+    "median_carbonate": 5.75041393893259,
+    "median_other": 3.9625283230654675,
+    "iqr_carbonate": [
+     0.589593920448344,
+     15.188134283760606
+    ],
+    "iqr_other": [
+     -1.0305729073374197,
+     20.48359501961486
+    ],
+    "p_series": 0.9550507461442108,
+    "p_paper": 0.6051913354201416
+   },
+   "carbonate_vs_LHCE_HCE_fluorinated": {
+    "n_carbonate": 135,
+    "n_other": 43,
+    "papers": 90,
+    "papers_carbonate": 74,
+    "papers_other": 22,
+    "median_carbonate": 5.75041393893259,
+    "median_other": 5.327618422843939,
+    "iqr_carbonate": [
+     0.589593920448344,
+     15.188134283760606
+    ],
+    "iqr_other": [
+     0.8369254798424142,
+     12.484206355213317
+    ],
+    "p_series": 0.9593457204595859,
+    "p_paper": 0.8925195514670559
+   },
+   "carbonate_vs_polymer_solid": {
+    "active_material": {
+     "n_carbonate": 135,
+     "n_other": 18,
+     "papers": 82,
+     "papers_carbonate": 74,
+     "papers_other": 11,
+     "median_carbonate": 5.75041393893259,
+     "median_other": 9.703095429348231,
+     "iqr_carbonate": [
+      0.589593920448344,
+      15.188134283760606
+     ],
+     "iqr_other": [
+      4.823176536786399,
+      25.726599434435048
+     ],
+     "p_series": 0.04716754298764436,
+     "p_paper": 0.039198202428226206,
+     "p_permutation_papers": 0.4405198267244252,
+     "median_difference": 3.9526814904156407,
+     "median_difference_ci95_boot_papers": [
+      -1.9449373071639027,
+      19.46245722329124
+     ]
+    },
+    "capacity": {
+     "n_carbonate": 135,
+     "n_other": 18,
+     "papers": 82,
+     "papers_carbonate": 74,
+     "papers_other": 11,
+     "median_carbonate": 6.862167190916803,
+     "median_other": 12.300984719190586,
+     "iqr_carbonate": [
+      1.593232586948443,
+      16.468184214026593
+     ],
+     "iqr_other": [
+      5.705282683079659,
+      33.409303968782325
+     ],
+     "p_series": 0.04177472282880426,
+     "p_paper": 0.04309149763148572,
+     "p_permutation_papers": 0.24058647117627457,
+     "median_difference": 5.438817528273783,
+     "median_difference_ci95_boot_papers": [
+      -2.622665843636182,
+      27.886339630205963
+     ]
+    }
+   },
+   "span_at_least_100": {
+    "n_carbonate": 69,
+    "n_other": 59,
+    "papers": 67,
+    "papers_carbonate": 41,
+    "papers_other": 32,
+    "median_carbonate": 3.1886094926645345,
+    "median_other": 3.9625283230654675,
+    "iqr_carbonate": [
+     1.3156530771446844,
+     14.261953108843537
+    ],
+    "iqr_other": [
+     0.8504477785174216,
+     9.566403718035097
+    ],
+    "p_series": 0.36882534980241233,
+    "p_paper": 0.8894746643773354
+   },
+   "loss_at_50_cycles": {
+    "n_carbonate": 111,
+    "n_other": 97,
+    "papers": 108,
+    "papers_carbonate": 66,
+    "papers_other": 54,
+    "median_carbonate": 1.4716394519178944,
+    "median_other": 0.9629798918484034,
+    "iqr_carbonate": [
+     -0.33046841833257456,
+     6.276074151257332
+    ],
+    "iqr_other": [
+     -1.7630028336517167,
+     6.49947641786296
+    ],
+    "p_series": 0.5497768075044929,
+    "p_paper": 0.9348345848215722
+   },
+   "loss_at_100_cycles": {
+    "n_carbonate": 69,
+    "n_other": 59,
+    "papers": 67,
+    "papers_carbonate": 41,
+    "papers_other": 32,
+    "median_carbonate": 3.480990991378541,
+    "median_other": 2.4513485552009606,
+    "iqr_carbonate": [
+     0.42917588306998766,
+     12.799093714959353
+    ],
+    "iqr_other": [
+     -3.100396334693023,
+     8.884628609716188
+    ],
+    "p_series": 0.1918955571662121,
+    "p_paper": 0.5154501448653351
+   },
+   "loss_at_200_cycles": {
+    "n_carbonate": 33,
+    "n_other": 31,
+    "papers": 40,
+    "papers_carbonate": 24,
+    "papers_other": 20,
+    "median_carbonate": 4.984399429272224,
+    "median_other": 3.480543441937467,
+    "iqr_carbonate": [
+     0.6143182170414097,
+     9.969186303125454
+    ],
+    "iqr_other": [
+     -0.26831234915173363,
+     16.175981300144876
+    ],
+    "p_series": 0.6191555892391121,
+    "p_paper": 0.6289610950504346
+   },
+   "by_class": {
+    "HCE": {
+     "series": 6,
+     "papers": 6,
+     "active_material_loss": 5.5104587319435545,
+     "capacity_loss": 7.914573396242496,
+     "voltage_loss_mV": 70.79086535212879,
+     "median_span": 90.0
+    },
+    "LHCE": {
+     "series": 34,
+     "papers": 14,
+     "active_material_loss": 5.380782995273746,
+     "capacity_loss": 7.402373667539328,
+     "voltage_loss_mV": 39.33575815247557,
+     "median_span": 81.0
+    },
+    "carbonate": {
+     "series": 135,
+     "papers": 74,
+     "active_material_loss": 5.75041393893259,
+     "capacity_loss": 6.862167190916803,
+     "voltage_loss_mV": 41.979145165980164,
+     "median_span": 100.0
+    },
+    "ether (dilute)": {
+     "series": 49,
+     "papers": 29,
+     "active_material_loss": 3.9625283230654675,
+     "capacity_loss": 9.89716254101553,
+     "voltage_loss_mV": 38.878454291606154,
+     "median_span": 90.0
+    },
+    "fluorinated": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 1.1274563046036457,
+     "capacity_loss": 0.9941026149522598,
+     "voltage_loss_mV": 59.368276682545314,
+     "median_span": 63.0
+    },
+    "not reported": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 30.714218755199656,
+     "capacity_loss": 32.84131342761369,
+     "voltage_loss_mV": 125.92204230781088,
+     "median_span": 60.0
+    },
+    "other liquid": {
+     "series": 19,
+     "papers": 10,
+     "active_material_loss": 3.3530706140554845,
+     "capacity_loss": 3.1440764845679836,
+     "voltage_loss_mV": 17.20409229689705,
+     "median_span": 145.0
+    },
+    "polymer / solid": {
+     "series": 18,
+     "papers": 11,
+     "active_material_loss": 9.703095429348231,
+     "capacity_loss": 12.300984719190586,
+     "voltage_loss_mV": 45.72738770661532,
+     "median_span": 170.0
+    }
+   },
+   "mixed_models": [
+    {
+     "formula": "yn ~ carb",
+     "n": 267,
+     "papers": 124,
+     "beta_carbonate": -0.041658605221511075,
+     "ci95": [
+      -0.30900445841627433,
+      0.22568724797325215
+     ],
+     "p": 0.7600559891466523
+    },
+    {
+     "formula": "yn ~ carb + lnspan",
+     "n": 267,
+     "papers": 124,
+     "beta_carbonate": -0.02387047530912458,
+     "ci95": [
+      -0.28676422004844015,
+      0.239023269430191
+     ],
+     "p": 0.8587522952421875
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref",
+     "n": 267,
+     "papers": 124,
+     "beta_carbonate": -0.03174261897189655,
+     "ci95": [
+      -0.2918774133722673,
+      0.22839217542847418
+     ],
+     "p": 0.8109798711455118
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + doped",
+     "n": 267,
+     "papers": 124,
+     "beta_carbonate": -0.043528489616408275,
+     "ci95": [
+      -0.2974102990579549,
+      0.21035331982513839
+     ],
+     "p": 0.7368412117317948
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnload",
+     "n": 183,
+     "papers": 92,
+     "beta_carbonate": 0.182881185587237,
+     "ci95": [
+      -0.12008722763230559,
+      0.4858495988067796
+     ],
+     "p": 0.23677133917937287
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnrate",
+     "n": 119,
+     "papers": 57,
+     "beta_carbonate": 0.1876899167756184,
+     "ci95": [
+      -0.17325699084624738,
+      0.5486368243974842
+     ],
+     "p": 0.3081232957098293
+    }
+   ]
+  },
+  "reference_from_cycle_10": {
+   "series_found": 331,
+   "series_usable": 273,
+   "series_with_trend": 263,
+   "cells": 243,
+   "papers": 124,
+   "later_cycles": 575,
+   "median_registration_misfit_mV": 7.219161458609698,
+   "end_capacity_residual_q_minus_s_x": [
+    -0.012812412380662552,
+    0.001176483117927729,
+    0.014386039106161874
+   ],
+   "active_material_loss_per_100": {
+    "n_carbonate": 135,
+    "n_other": 128,
+    "papers": 124,
+    "papers_carbonate": 76,
+    "papers_other": 64,
+    "median_carbonate": 5.198110029538411,
+    "median_other": 6.898354725462086,
+    "iqr_carbonate": [
+     0.7069486952649586,
+     15.852260018959925
+    ],
+    "iqr_other": [
+     0.5429887411308778,
+     20.75526685794155
+    ],
+    "p_series": 0.3357575817116555,
+    "p_paper": 0.3124061037911079,
+    "p_permutation_papers": 0.5768077307564146,
+    "median_difference": 1.7002446959236757,
+    "median_difference_ci95_boot_papers": [
+     -3.2539197409339287,
+     5.957601268934414
+    ]
+   },
+   "capacity_loss_per_100": {
+    "n_carbonate": 135,
+    "n_other": 128,
+    "papers": 124,
+    "papers_carbonate": 76,
+    "papers_other": 64,
+    "median_carbonate": 7.107127992996453,
+    "median_other": 7.405101331877496,
+    "iqr_carbonate": [
+     1.7611781141071678,
+     16.468184214026593
+    ],
+    "iqr_other": [
+     1.5680956003613318,
+     22.572824993954697
+    ],
+    "p_series": 0.3573570748086313,
+    "p_paper": 0.4705640857954807,
+    "p_permutation_papers": 0.8930356547817394,
+    "median_difference": 0.29797333888104305,
+    "median_difference_ci95_boot_papers": [
+     -3.5037801117022918,
+     5.666228714246262
+    ]
+   },
+   "voltage_loss_per_100_mV": {
+    "n_carbonate": 135,
+    "n_other": 128,
+    "papers": 124,
+    "papers_carbonate": 76,
+    "papers_other": 64,
+    "median_carbonate": 43.17363657165719,
+    "median_other": 41.91869768725937,
+    "iqr_carbonate": [
+     13.417183527511758,
+     81.28303885559612
+    ],
+    "iqr_other": [
+     10.12345851283263,
+     97.3982485214398
+    ],
+    "p_series": 0.7598155423794738,
+    "p_paper": 0.755321024932874,
+    "p_permutation_papers": 0.8417194268577141,
+    "median_difference": -1.2549388843978235,
+    "median_difference_ci95_boot_papers": [
+     -19.562689293191966,
+     26.340748155010072
+    ]
+   },
+   "liquids_only": {
+    "n_carbonate": 135,
+    "n_other": 107,
+    "papers": 116,
+    "papers_carbonate": 76,
+    "papers_other": 53,
+    "median_carbonate": 5.198110029538411,
+    "median_other": 5.433947567703553,
+    "iqr_carbonate": [
+     0.7069486952649586,
+     15.852260018959925
+    ],
+    "iqr_other": [
+     0.09522914279168374,
+     15.21594297320366
+    ],
+    "p_series": 0.7392749028882727,
+    "p_paper": 0.7647913157383117
+   },
+   "liquids_li_metal": {
+    "n_carbonate": 128,
+    "n_other": 102,
+    "papers": 113,
+    "papers_carbonate": 74,
+    "papers_other": 52,
+    "median_carbonate": 5.065085639192277,
+    "median_other": 4.972708716982535,
+    "iqr_carbonate": [
+     0.7152714174639188,
+     15.80080114178451
+    ],
+    "iqr_other": [
+     -0.03651653918059558,
+     14.437271649781987
+    ],
+    "p_series": 0.9992042263469008,
+    "p_paper": 0.8448176459662907
+   },
+   "carbonate_vs_dilute_ether": {
+    "n_carbonate": 135,
+    "n_other": 49,
+    "papers": 98,
+    "papers_carbonate": 76,
+    "papers_other": 27,
+    "median_carbonate": 5.198110029538411,
+    "median_other": 6.724068253415785,
+    "iqr_carbonate": [
+     0.7069486952649586,
+     15.852260018959925
+    ],
+    "iqr_other": [
+     -0.5570627158893434,
+     24.00443441736428
+    ],
+    "p_series": 0.8240569538932376,
+    "p_paper": 0.5815284144218853
+   },
+   "carbonate_vs_LHCE_HCE_fluorinated": {
+    "n_carbonate": 135,
+    "n_other": 41,
+    "papers": 92,
+    "papers_carbonate": 76,
+    "papers_other": 22,
+    "median_carbonate": 5.198110029538411,
+    "median_other": 5.433947567703553,
+    "iqr_carbonate": [
+     0.7069486952649586,
+     15.852260018959925
+    ],
+    "iqr_other": [
+     2.2363212073634755,
+     12.998952835726
+    ],
+    "p_series": 0.5425456929350956,
+    "p_paper": 0.6365341803185891
+   },
+   "carbonate_vs_polymer_solid": {
+    "active_material": {
+     "n_carbonate": 135,
+     "n_other": 18,
+     "papers": 84,
+     "papers_carbonate": 76,
+     "papers_other": 10,
+     "median_carbonate": 5.198110029538411,
+     "median_other": 9.703095429348231,
+     "iqr_carbonate": [
+      0.7069486952649586,
+      15.852260018959925
+     ],
+     "iqr_other": [
+      5.042080443258887,
+      25.726599434435048
+     ],
+     "p_series": 0.037949791341554205,
+     "p_paper": 0.048425853293116064,
+     "p_permutation_papers": 0.3195601466177941,
+     "median_difference": 4.50498539980982,
+     "median_difference_ci95_boot_papers": [
+      -1.364785100867186,
+      19.439153533631178
+     ]
+    },
+    "capacity": {
+     "n_carbonate": 135,
+     "n_other": 18,
+     "papers": 84,
+     "papers_carbonate": 76,
+     "papers_other": 10,
+     "median_carbonate": 7.107127992996453,
+     "median_other": 12.300984719190586,
+     "iqr_carbonate": [
+      1.7611781141071678,
+      16.468184214026593
+     ],
+     "iqr_other": [
+      5.906492679326468,
+      26.43775088842591
+     ],
+     "p_series": 0.05107891475854407,
+     "p_paper": 0.07426007793961004,
+     "p_permutation_papers": 0.2609130289903366,
+     "median_difference": 5.193856726194133,
+     "median_difference_ci95_boot_papers": [
+      -2.6514163568261306,
+      19.331571766859234
+     ]
+    }
+   },
+   "span_at_least_100": {
+    "n_carbonate": 68,
+    "n_other": 60,
+    "papers": 66,
+    "papers_carbonate": 40,
+    "papers_other": 32,
+    "median_carbonate": 4.724230342303509,
+    "median_other": 4.365019986165027,
+    "iqr_carbonate": [
+     1.7365558777688483,
+     14.685259274960343
+    ],
+    "iqr_other": [
+     1.5521954017897963,
+     10.968103863940359
+    ],
+    "p_series": 0.679584497230018,
+    "p_paper": 0.995479026618159
+   },
+   "loss_at_50_cycles": {
+    "n_carbonate": 110,
+    "n_other": 94,
+    "papers": 105,
+    "papers_carbonate": 66,
+    "papers_other": 51,
+    "median_carbonate": 1.5320930380247344,
+    "median_other": 2.016563281997846,
+    "iqr_carbonate": [
+     -0.03884023685019056,
+     6.208332991021598
+    ],
+    "iqr_other": [
+     -0.378375586024865,
+     9.089999133466982
+    ],
+    "p_series": 0.7399530100482911,
+    "p_paper": 0.642317480028266
+   },
+   "loss_at_100_cycles": {
+    "n_carbonate": 68,
+    "n_other": 60,
+    "papers": 66,
+    "papers_carbonate": 40,
+    "papers_other": 32,
+    "median_carbonate": 3.657205801993663,
+    "median_other": 4.088564088409874,
+    "iqr_carbonate": [
+     0.8309411933935307,
+     13.029674866667964
+    ],
+    "iqr_other": [
+     0.19628109662306048,
+     10.966244866397822
+    ],
+    "p_series": 0.683086273691186,
+    "p_paper": 0.9503012074622557
+   },
+   "loss_at_200_cycles": {
+    "n_carbonate": 33,
+    "n_other": 28,
+    "papers": 39,
+    "papers_carbonate": 24,
+    "papers_other": 19,
+    "median_carbonate": 4.984399429272224,
+    "median_other": 3.6662315046655514,
+    "iqr_carbonate": [
+     0.6143182170414097,
+     9.969186303125454
+    ],
+    "iqr_other": [
+     0.8584598881127836,
+     16.960176270206972
+    ],
+    "p_series": 0.8450910859859422,
+    "p_paper": 0.7228824643460674
+   },
+   "by_class": {
+    "HCE": {
+     "series": 6,
+     "papers": 6,
+     "active_material_loss": 5.5104587319435545,
+     "capacity_loss": 7.914573396242496,
+     "voltage_loss_mV": 70.79086535212879,
+     "median_span": 90.0
+    },
+    "LHCE": {
+     "series": 32,
+     "papers": 14,
+     "active_material_loss": 6.25329438260597,
+     "capacity_loss": 7.996685477203517,
+     "voltage_loss_mV": 44.85679679293744,
+     "median_span": 50.0
+    },
+    "carbonate": {
+     "series": 135,
+     "papers": 76,
+     "active_material_loss": 5.198110029538411,
+     "capacity_loss": 7.107127992996453,
+     "voltage_loss_mV": 43.17363657165719,
+     "median_span": 100.0
+    },
+    "ether (dilute)": {
+     "series": 49,
+     "papers": 27,
+     "active_material_loss": 6.724068253415785,
+     "capacity_loss": 10.624134924212806,
+     "voltage_loss_mV": 41.964654983722454,
+     "median_span": 90.0
+    },
+    "fluorinated": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 1.1274563046036457,
+     "capacity_loss": 0.9941026149522598,
+     "voltage_loss_mV": 59.368276682545314,
+     "median_span": 63.0
+    },
+    "not reported": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 30.714218755199656,
+     "capacity_loss": 32.84131342761369,
+     "voltage_loss_mV": 125.92204230781088,
+     "median_span": 60.0
+    },
+    "other liquid": {
+     "series": 17,
+     "papers": 10,
+     "active_material_loss": 5.197469218396254,
+     "capacity_loss": 5.757578279759615,
+     "voltage_loss_mV": 14.548326240212415,
+     "median_span": 150.0
+    },
+    "polymer / solid": {
+     "series": 18,
+     "papers": 10,
+     "active_material_loss": 9.703095429348231,
+     "capacity_loss": 12.300984719190586,
+     "voltage_loss_mV": 43.35287292454561,
+     "median_span": 190.0
+    }
+   },
+   "mixed_models": [
+    {
+     "formula": "yn ~ carb",
+     "n": 263,
+     "papers": 124,
+     "beta_carbonate": -0.1052349120018458,
+     "ci95": [
+      -0.37418302198387865,
+      0.16371319798018702
+     ],
+     "p": 0.4431402399058558
+    },
+    {
+     "formula": "yn ~ carb + lnspan",
+     "n": 263,
+     "papers": 124,
+     "beta_carbonate": -0.09052048683717688,
+     "ci95": [
+      -0.35454231877222825,
+      0.17350134509787446
+     ],
+     "p": 0.5015976261332403
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref",
+     "n": 263,
+     "papers": 124,
+     "beta_carbonate": -0.07847063932753344,
+     "ci95": [
+      -0.3403589586358358,
+      0.1834176799807689
+     ],
+     "p": 0.5570211716265518
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + doped",
+     "n": 263,
+     "papers": 124,
+     "beta_carbonate": -0.10257157994640143,
+     "ci95": [
+      -0.3604983757783396,
+      0.15535521588553675
+     ],
+     "p": 0.4357248135239087
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnload",
+     "n": 182,
+     "papers": 93,
+     "beta_carbonate": 0.08364963313980231,
+     "ci95": [
+      -0.2299141084850849,
+      0.39721337476468954
+     ],
+     "p": 0.6010709490221042
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnrate",
+     "n": 118,
+     "papers": 57,
+     "beta_carbonate": 0.08221092497543657,
+     "ci95": [
+      -0.2977998734946458,
+      0.462221723445519
+     ],
+     "p": 0.6715545411979711
+    }
+   ]
+  },
+  "reference_from_cycle_20": {
+   "series_found": 275,
+   "series_usable": 234,
+   "series_with_trend": 227,
+   "cells": 211,
+   "papers": 109,
+   "later_cycles": 454,
+   "median_registration_misfit_mV": 6.772145106933018,
+   "end_capacity_residual_q_minus_s_x": [
+    -0.0030509062218836425,
+    0.007704168265901978,
+    0.020827384623155254
+   ],
+   "active_material_loss_per_100": {
+    "n_carbonate": 113,
+    "n_other": 114,
+    "papers": 109,
+    "papers_carbonate": 65,
+    "papers_other": 56,
+    "median_carbonate": 6.986232341095682,
+    "median_other": 7.946991535876544,
+    "iqr_carbonate": [
+     1.3156530771446844,
+     17.661387764891717
+    ],
+    "iqr_other": [
+     2.9097341757565482,
+     23.122588422013262
+    ],
+    "p_series": 0.19060410980031017,
+    "p_paper": 0.14480782621810187,
+    "p_permutation_papers": 0.7054315228257247,
+    "median_difference": 0.960759194780862,
+    "median_difference_ci95_boot_papers": [
+     -4.163262218477691,
+     7.383371052551466
+    ]
+   },
+   "capacity_loss_per_100": {
+    "n_carbonate": 113,
+    "n_other": 114,
+    "papers": 109,
+    "papers_carbonate": 65,
+    "papers_other": 56,
+    "median_carbonate": 6.717170436570233,
+    "median_other": 9.386418172347494,
+    "iqr_carbonate": [
+     1.7433642904840219,
+     17.07050849996256
+    ],
+    "iqr_other": [
+     3.188952603334807,
+     22.31622502768237
+    ],
+    "p_series": 0.06600707282355292,
+    "p_paper": 0.08770384006463651,
+    "p_permutation_papers": 0.3768743752082639,
+    "median_difference": 2.669247735777261,
+    "median_difference_ci95_boot_papers": [
+     -2.878503629765074,
+     8.897869657860426
+    ]
+   },
+   "voltage_loss_per_100_mV": {
+    "n_carbonate": 113,
+    "n_other": 114,
+    "papers": 109,
+    "papers_carbonate": 65,
+    "papers_other": 56,
+    "median_carbonate": 39.93939260820129,
+    "median_other": 38.507692367611725,
+    "iqr_carbonate": [
+     11.48311439844713,
+     62.62758984724197
+    ],
+    "iqr_other": [
+     12.729955762903401,
+     99.6862008113601
+    ],
+    "p_series": 0.29368720547765237,
+    "p_paper": 0.44323200517221706,
+    "p_permutation_papers": 0.9063645451516161,
+    "median_difference": -1.4317002405895636,
+    "median_difference_ci95_boot_papers": [
+     -17.023138188689703,
+     25.27039108453702
+    ]
+   },
+   "liquids_only": {
+    "n_carbonate": 113,
+    "n_other": 95,
+    "papers": 102,
+    "papers_carbonate": 65,
+    "papers_other": 48,
+    "median_carbonate": 6.986232341095682,
+    "median_other": 7.6216720192484395,
+    "iqr_carbonate": [
+     1.3156530771446844,
+     17.661387764891717
+    ],
+    "iqr_other": [
+     2.531998211951108,
+     19.425852696328928
+    ],
+    "p_series": 0.4634845733593479,
+    "p_paper": 0.3664116303530299
+   },
+   "liquids_li_metal": {
+    "n_carbonate": 108,
+    "n_other": 90,
+    "papers": 99,
+    "papers_carbonate": 63,
+    "papers_other": 47,
+    "median_carbonate": 6.990966921386123,
+    "median_other": 6.682708119327932,
+    "iqr_carbonate": [
+     1.2772717361014352,
+     20.518057323379786
+    ],
+    "iqr_other": [
+     2.1102801394578625,
+     18.337575393328166
+    ],
+    "p_series": 0.6584103660308667,
+    "p_paper": 0.4112093665846063
+   },
+   "carbonate_vs_dilute_ether": {
+    "n_carbonate": 113,
+    "n_other": 44,
+    "papers": 83,
+    "papers_carbonate": 65,
+    "papers_other": 23,
+    "median_carbonate": 6.986232341095682,
+    "median_other": 8.782691685226409,
+    "iqr_carbonate": [
+     1.3156530771446844,
+     17.661387764891717
+    ],
+    "iqr_other": [
+     0.010272467298077521,
+     26.274269484658934
+    ],
+    "p_series": 0.6404632990515263,
+    "p_paper": 0.28321153885320804
+   },
+   "carbonate_vs_LHCE_HCE_fluorinated": {
+    "n_carbonate": 113,
+    "n_other": 34,
+    "papers": 82,
+    "papers_carbonate": 65,
+    "papers_other": 20,
+    "median_carbonate": 6.986232341095682,
+    "median_other": 7.814338210198329,
+    "iqr_carbonate": [
+     1.3156530771446844,
+     17.661387764891717
+    ],
+    "iqr_other": [
+     3.11475749512546,
+     14.437271649781987
+    ],
+    "p_series": 0.22963345478996966,
+    "p_paper": 0.22744458485963648
+   },
+   "carbonate_vs_polymer_solid": {
+    "active_material": {
+     "n_carbonate": 113,
+     "n_other": 16,
+     "papers": 72,
+     "papers_carbonate": 65,
+     "papers_other": 8,
+     "median_carbonate": 6.986232341095682,
+     "median_other": 14.19373672707254,
+     "iqr_carbonate": [
+      1.3156530771446844,
+      17.661387764891717
+     ],
+     "iqr_other": [
+      5.749050252986364,
+      23.99910419545253
+     ],
+     "p_series": 0.03994953966991138,
+     "p_paper": 0.03975520241753388,
+     "p_permutation_papers": 0.26257914028657114,
+     "median_difference": 7.207504385976859,
+     "median_difference_ci95_boot_papers": [
+      -2.5657488372428925,
+      19.749841844705667
+     ]
+    },
+    "capacity": {
+     "n_carbonate": 113,
+     "n_other": 16,
+     "papers": 72,
+     "papers_carbonate": 65,
+     "papers_other": 8,
+     "median_carbonate": 6.717170436570233,
+     "median_other": 14.90711059803117,
+     "iqr_carbonate": [
+      1.7433642904840219,
+      17.07050849996256
+     ],
+     "iqr_other": [
+      5.75965742998163,
+      24.120747307751166
+     ],
+     "p_series": 0.03926341100505478,
+     "p_paper": 0.04353000588352093,
+     "p_permutation_papers": 0.22859046984338555,
+     "median_difference": 8.189940161460939,
+     "median_difference_ci95_boot_papers": [
+      -2.6185851286711976,
+      19.916592428209665
+     ]
+    }
+   },
+   "span_at_least_100": {
+    "n_carbonate": 66,
+    "n_other": 63,
+    "papers": 67,
+    "papers_carbonate": 40,
+    "papers_other": 33,
+    "median_carbonate": 5.97904900671023,
+    "median_other": 5.197469218396254,
+    "iqr_carbonate": [
+     1.3937535372667438,
+     17.02583579775305
+    ],
+    "iqr_other": [
+     1.9971131169264094,
+     11.68390807563286
+    ],
+    "p_series": 0.6940047875661381,
+    "p_paper": 0.8030629924289512
+   },
+   "loss_at_50_cycles": {
+    "n_carbonate": 102,
+    "n_other": 93,
+    "papers": 101,
+    "papers_carbonate": 61,
+    "papers_other": 51,
+    "median_carbonate": 2.2893697433881255,
+    "median_other": 2.7169737838517394,
+    "iqr_carbonate": [
+     0.46554492899129607,
+     7.644200251930303
+    ],
+    "iqr_other": [
+     0.5297167473897302,
+     10.620874958325421
+    ],
+    "p_series": 0.8578544678440772,
+    "p_paper": 0.611242528000483
+   },
+   "loss_at_100_cycles": {
+    "n_carbonate": 66,
+    "n_other": 63,
+    "papers": 67,
+    "papers_carbonate": 40,
+    "papers_other": 33,
+    "median_carbonate": 5.047883567253681,
+    "median_other": 4.939944502641424,
+    "iqr_carbonate": [
+     0.9312200384616248,
+     18.38834332723628
+    ],
+    "iqr_other": [
+     0.5964311627389696,
+     13.129474547479708
+    ],
+    "p_series": 0.4753378553160372,
+    "p_paper": 0.6858025264420033
+   },
+   "loss_at_200_cycles": {
+    "n_carbonate": 28,
+    "n_other": 30,
+    "papers": 36,
+    "papers_carbonate": 21,
+    "papers_other": 19,
+    "median_carbonate": 4.591104384480005,
+    "median_other": 5.698994014256476,
+    "iqr_carbonate": [
+     0.7973433788653256,
+     14.314897971310653
+    ],
+    "iqr_other": [
+     1.6038093990987572,
+     17.395446306386635
+    ],
+    "p_series": 0.6240225514966484,
+    "p_paper": 0.9783927640008413
+   },
+   "by_class": {
+    "HCE": {
+     "series": 5,
+     "papers": 5,
+     "active_material_loss": 9.189096084865819,
+     "capacity_loss": 9.551692197521675,
+     "voltage_loss_mV": 106.93843967169958,
+     "median_span": 70.0
+    },
+    "LHCE": {
+     "series": 26,
+     "papers": 13,
+     "active_material_loss": 7.814338210198329,
+     "capacity_loss": 8.780770178310435,
+     "voltage_loss_mV": 42.27902318125723,
+     "median_span": 95.0
+    },
+    "carbonate": {
+     "series": 113,
+     "papers": 65,
+     "active_material_loss": 6.986232341095682,
+     "capacity_loss": 6.717170436570233,
+     "voltage_loss_mV": 39.93939260820129,
+     "median_span": 100.0
+    },
+    "ether (dilute)": {
+     "series": 44,
+     "papers": 23,
+     "active_material_loss": 8.782691685226409,
+     "capacity_loss": 11.94980222294661,
+     "voltage_loss_mV": 40.28798943652829,
+     "median_span": 100.0
+    },
+    "fluorinated": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 1.1274563046036457,
+     "capacity_loss": 0.9941026149522598,
+     "voltage_loss_mV": 66.9181521747501,
+     "median_span": 63.0
+    },
+    "not reported": {
+     "series": 3,
+     "papers": 2,
+     "active_material_loss": 30.714218755199656,
+     "capacity_loss": 32.84131342761369,
+     "voltage_loss_mV": 125.92204230781088,
+     "median_span": 60.0
+    },
+    "other liquid": {
+     "series": 17,
+     "papers": 10,
+     "active_material_loss": 5.4625711331157945,
+     "capacity_loss": 6.131971000420041,
+     "voltage_loss_mV": 23.371668193297925,
+     "median_span": 150.0
+    },
+    "polymer / solid": {
+     "series": 16,
+     "papers": 8,
+     "active_material_loss": 14.19373672707254,
+     "capacity_loss": 14.90711059803117,
+     "voltage_loss_mV": 35.739712482198,
+     "median_span": 150.0
+    }
+   },
+   "mixed_models": [
+    {
+     "formula": "yn ~ carb",
+     "n": 227,
+     "papers": 109,
+     "beta_carbonate": -0.22634310084460013,
+     "ci95": [
+      -0.5131073537092177,
+      0.060421152020017466
+     ],
+     "p": 0.1218632232610803
+    },
+    {
+     "formula": "yn ~ carb + lnspan",
+     "n": 227,
+     "papers": 109,
+     "beta_carbonate": -0.22949751271847324,
+     "ci95": [
+      -0.5031526476286419,
+      0.044157622191695445
+     ],
+     "p": 0.10023825075132442
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref",
+     "n": 227,
+     "papers": 109,
+     "beta_carbonate": -0.23331321183767523,
+     "ci95": [
+      -0.509944689621725,
+      0.04331826594637456
+     ],
+     "p": 0.09832081459237803
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + doped",
+     "n": 227,
+     "papers": 109,
+     "beta_carbonate": -0.23847835387274613,
+     "ci95": [
+      -0.5131740681754772,
+      0.03621736042998491
+     ],
+     "p": 0.0888394212588815
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnload",
+     "n": 155,
+     "papers": 82,
+     "beta_carbonate": -0.06694857379972344,
+     "ci95": [
+      -0.39848497525183435,
+      0.26458782765238753
+     ],
+     "p": 0.6922644026853019
+    },
+    {
+     "formula": "yn ~ carb + lnspan + lnref + lnrate",
+     "n": 103,
+     "papers": 51,
+     "beta_carbonate": 0.01875171439663184,
+     "ci95": [
+      -0.38788102023166215,
+      0.4253844490249259
+     ],
+     "p": 0.9279828685350849
+    }
+   ]
+  }
+ },
+ "within_paper": {
+  "papers": 13,
+  "median_difference": -9.088535316408231,
+  "carbonate_loses_more_in": 10,
+  "carbonate_loses_less_in": 3,
+  "p_sign": 0.09228515625,
+  "p_wilcoxon": 0.146484375,
+  "rows": [
+   {
+    "paper": "2017_Yang_c7cc09942h",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "other liquid"
+    ],
+    "active_material_loss_other_minus_carbonate": -9.088535316408231,
+    "capacity_loss_other_minus_carbonate": -10.994641921516521,
+    "voltage_loss_other_minus_carbonate_mV": -6.349070042470565
+   },
+   {
+    "paper": "2018_Yang_05014",
+    "n_carbonate": 1,
+    "n_other": 2,
+    "other_classes": [
+     "fluorinated"
+    ],
+    "active_material_loss_other_minus_carbonate": -13.42321435828821,
+    "capacity_loss_other_minus_carbonate": -10.279164864578627,
+    "voltage_loss_other_minus_carbonate_mV": 7.348096620976182
+   },
+   {
+    "paper": "2018_Zhou_c8cc02552e",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "HCE"
+    ],
+    "active_material_loss_other_minus_carbonate": -8.61769798922031,
+    "capacity_loss_other_minus_carbonate": -12.664249434044995,
+    "voltage_loss_other_minus_carbonate_mV": -57.70174999334959
+   },
+   {
+    "paper": "2019_Chen_9b09215",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "LHCE"
+    ],
+    "active_material_loss_other_minus_carbonate": -15.716298709851099,
+    "capacity_loss_other_minus_carbonate": -15.290511329082658,
+    "voltage_loss_other_minus_carbonate_mV": -9.891154223113048
+   },
+   {
+    "paper": "2019_Wang_201902929",
+    "n_carbonate": 1,
+    "n_other": 5,
+    "other_classes": [
+     "ether (dilute)"
+    ],
+    "active_material_loss_other_minus_carbonate": 34.718575931866596,
+    "capacity_loss_other_minus_carbonate": 36.72334480379225,
+    "voltage_loss_other_minus_carbonate_mV": 38.997711737830386
+   },
+   {
+    "paper": "2019_Xing_06022",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "HCE"
+    ],
+    "active_material_loss_other_minus_carbonate": -135.8336957994066,
+    "capacity_loss_other_minus_carbonate": -133.30572021704933,
+    "voltage_loss_other_minus_carbonate_mV": 427.4097351702108
+   },
+   {
+    "paper": "2020_Chen_02013",
+    "n_carbonate": 5,
+    "n_other": 1,
+    "other_classes": [
+     "fluorinated"
+    ],
+    "active_material_loss_other_minus_carbonate": 0.7992151517840771,
+    "capacity_loss_other_minus_carbonate": 3.2103210469862287,
+    "voltage_loss_other_minus_carbonate_mV": 16.276699750121466
+   },
+   {
+    "paper": "2023_Li_d3ta01803b",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "ether (dilute)"
+    ],
+    "active_material_loss_other_minus_carbonate": -22.89909066776192,
+    "capacity_loss_other_minus_carbonate": -30.05463222468808,
+    "voltage_loss_other_minus_carbonate_mV": -66.17272951627231
+   },
+   {
+    "paper": "2023_Park_3c08876",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "ether (dilute)"
+    ],
+    "active_material_loss_other_minus_carbonate": 30.18742492202452,
+    "capacity_loss_other_minus_carbonate": 26.62578580664362,
+    "voltage_loss_other_minus_carbonate_mV": -140.26321147618097
+   },
+   {
+    "paper": "2023_Zhang_102885",
+    "n_carbonate": 1,
+    "n_other": 1,
+    "other_classes": [
+     "other liquid"
+    ],
+    "active_material_loss_other_minus_carbonate": -19.9367679062543,
+    "capacity_loss_other_minus_carbonate": -19.921592137402616,
+    "voltage_loss_other_minus_carbonate_mV": -32.8693221187948
+   },
+   {
+    "paper": "2023_Zhang_3c16173",
+    "n_carbonate": 1,
+    "n_other": 2,
+    "other_classes": [
+     "other liquid"
+    ],
+    "active_material_loss_other_minus_carbonate": -8.15908961761631,
+    "capacity_loss_other_minus_carbonate": -7.819820377829501,
+    "voltage_loss_other_minus_carbonate_mV": -24.905915333593118
+   },
+   {
+    "paper": "2023_Zhang_d3ee04556k",
+    "n_carbonate": 2,
+    "n_other": 4,
+    "other_classes": [
+     "ether (dilute)",
+     "other liquid"
+    ],
+    "active_material_loss_other_minus_carbonate": -23.863606676202565,
+    "capacity_loss_other_minus_carbonate": -35.29916497741902,
+    "voltage_loss_other_minus_carbonate_mV": -172.4121009658458
+   },
+   {
+    "paper": "2024_Liao_202403733",
+    "n_carbonate": 1,
+    "n_other": 2,
+    "other_classes": [
+     "HCE",
+     "ether (dilute)"
+    ],
+    "active_material_loss_other_minus_carbonate": -7.892219353776845,
+    "capacity_loss_other_minus_carbonate": -8.539921020200836,
+    "voltage_loss_other_minus_carbonate_mV": 137.6581166874151
+   }
+  ]
+ },
+ "reported_retention": {
+  "values": 188,
+  "cells": 158,
+  "papers": 63,
+  "median_cycles": 200.0,
+  "median_retention_pct": 80.9,
+  "capacity_loss_per_100_compound": {
+   "n_carbonate": 74,
+   "n_other": 84,
+   "papers": 63,
+   "papers_carbonate": 35,
+   "papers_other": 35,
+   "median_carbonate": 8.71766935723889,
+   "median_other": 13.63906566798303,
+   "iqr_carbonate": [
+    2.1505953471525414,
+    20.18394569061831
+   ],
+   "iqr_other": [
+    3.78490375609109,
+    37.30740880934954
+   ],
+   "p_series": 0.06253710811911567,
+   "p_paper": 0.08963520175406758,
+   "p_permutation_papers": 0.1372875708097301,
+   "median_difference": 4.921396310744139,
+   "median_difference_ci95_boot_papers": [
+    -1.8427078231147398,
+    13.341667877341266
+   ]
+  },
+  "liquids_only": {
+   "n_carbonate": 74,
+   "n_other": 64,
+   "papers": 56,
+   "papers_carbonate": 35,
+   "papers_other": 25,
+   "median_carbonate": 8.71766935723889,
+   "median_other": 11.678555530489021,
+   "iqr_carbonate": [
+    2.1505953471525414,
+    20.18394569061831
+   ],
+   "iqr_other": [
+    3.4708650818092623,
+    40.23760638861341
+   ],
+   "p_series": 0.1317708319202285,
+   "p_paper": 0.22741467344494337
+  },
+  "carbonate_vs_dilute_ether": {
+   "n_carbonate": 74,
+   "n_other": 27,
+   "papers": 47,
+   "papers_carbonate": 35,
+   "papers_other": 15,
+   "median_carbonate": 8.71766935723889,
+   "median_other": 9.321238172217882,
+   "iqr_carbonate": [
+    2.1505953471525414,
+    20.18394569061831
+   ],
+   "iqr_other": [
+    3.5151166003150727,
+    50.14929432836801
+   ],
+   "p_series": 0.238829267349138,
+   "p_paper": 0.22348312932740255
+  },
+  "by_class": {
+   "HCE": {
+    "cells": 1,
+    "papers": 1,
+    "loss_per_100": 17.328679513998633,
+    "median_cycles": 400.0
+   },
+   "LHCE": {
+    "cells": 24,
+    "papers": 5,
+    "loss_per_100": 11.557994508942413,
+    "median_cycles": 200.0
+   },
+   "carbonate": {
+    "cells": 74,
+    "papers": 35,
+    "loss_per_100": 8.71766935723889,
+    "median_cycles": 200.0
+   },
+   "ether (dilute)": {
+    "cells": 27,
+    "papers": 15,
+    "loss_per_100": 9.321238172217882,
+    "median_cycles": 200.0
+   },
+   "fluorinated": {
+    "cells": 8,
+    "papers": 2,
+    "loss_per_100": 65.72662525919783,
+    "median_cycles": 34.0
+   },
+   "not reported": {
+    "cells": 2,
+    "papers": 1,
+    "loss_per_100": 9.542652333909317,
+    "median_cycles": 100.0
+   },
+   "other liquid": {
+    "cells": 4,
+    "papers": 4,
+    "loss_per_100": 4.596987626287295,
+    "median_cycles": 480.0
+   },
+   "polymer / solid": {
+    "cells": 18,
+    "papers": 9,
+    "loss_per_100": 14.484185272557333,
+    "median_cycles": 200.0
+   }
+  },
+  "mixed_model_with_test_length": {
+   "carb": {
+    "beta": -0.06796265471274286,
+    "p": 0.6378789837051031
+   },
+   "lnN": {
+    "beta": -0.6296343686086494,
+    "p": 3.94563849482358e-22
+   },
+   "doped": {
+    "beta": -0.21496719216409094,
+    "p": 0.19291926514006863
+   },
+   "polymer_solid": {
+    "beta": 0.23318561425655315,
+    "p": 0.31895337935070567
+   }
+  }
+ },
+ "all_temperatures_reference_from_cycle_10": {
+  "series": 284,
+  "papers": 132,
+  "active_material_loss_per_100": {
+   "n_carbonate": 137,
+   "n_other": 147,
+   "papers": 132,
+   "papers_carbonate": 77,
+   "papers_other": 72,
+   "median_carbonate": 5.75041393893259,
+   "median_other": 7.192584310613192,
+   "iqr_carbonate": [
+    0.7235941396628789,
+    16.880452480966852
+   ],
+   "iqr_other": [
+    0.8504477785174216,
+    21.646256501347715
+   ],
+   "p_series": 0.300533225569644,
+   "p_paper": 0.18429682706497352
+  },
+  "liquids_only": {
+   "n_carbonate": 137,
+   "n_other": 117,
+   "papers": 118,
+   "papers_carbonate": 77,
+   "papers_other": 55,
+   "median_carbonate": 5.75041393893259,
+   "median_other": 5.433947567703553,
+   "iqr_carbonate": [
+    0.7235941396628789,
+    16.880452480966852
+   ],
+   "iqr_other": [
+    0.1567913150459534,
+    14.704559798695938
+   ],
+   "p_series": 0.807767122574895,
+   "p_paper": 0.8789359055392205
+  },
+  "carbonate_vs_polymer_solid": {
+   "n_carbonate": 137,
+   "n_other": 27,
+   "papers": 91,
+   "papers_carbonate": 77,
+   "papers_other": 16,
+   "median_carbonate": 5.75041393893259,
+   "median_other": 11.722495158959422,
+   "iqr_carbonate": [
+    0.7235941396628789,
+    16.880452480966852
+   ],
+   "iqr_other": [
+    4.365019986165027,
+    31.368939206515588
+   ],
+   "p_series": 0.01899422396907348,
+   "p_paper": 0.0037791179995599854
+  }
+ }
+}

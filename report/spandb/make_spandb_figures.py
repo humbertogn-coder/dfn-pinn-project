@@ -100,8 +100,10 @@ FV_MAX_MV = 5.0        # network vs FV solver at the fitted parameters above thi
 
 def described(r):
     """Misfit <= GOOD_MV, every scored in-between prediction <= GOOD_MV, network vs FV <= FV_MAX_MV at the fitted
-    parameters and w_S <= W_MAX (docs/SPANDB_FITS.md, "Network v4")."""
+    parameters, w_S <= W_MAX (docs/SPANDB_FITS.md, "Network v4") and a rate test at room temperature."""
     if r["fit"]["rms_mV"] > GOOD_MV or r["fit"]["params"]["w_S"] > W_MAX:
+        return False
+    if r.get("room_temperature") is False:          # the model assumes room temperature (rule of 2026-11-27)
         return False
     if not np.isnan(fv_err(r)) and fv_err(r) > FV_MAX_MV:
         return False

@@ -563,8 +563,41 @@ def c3_synthesis():
                            ["SPAN300", "SPAN320", "SPAN500"], "(c) sulfur the model 'sees'")
 
 
+def d1_span_chem_deck():
+    """Slide figure (2 x 2): SPAN500 cycles 1-3 and SPAN300/320/500, data + PINN-calibrated model, step potentials."""
+    import lispan_span500 as sp5
+    U0n = np.array(sp5.base_params(1.0).U0)
+    groups = [(["s500_c1", "s500_c2", "s500_c3"], ["cycle 1", "cycle 2", "cycle 3"], "SPAN500, cycles 1-3"),
+              (["si300_c2", "si320_c2", "si500_c2"], ["SPAN300", "SPAN320", "SPAN500"], "cycle 2, three SPANs")]
+    fig, ax = plt.subplots(2, 2, figsize=(9.6, 4.9), gridspec_kw={"width_ratios": [1.25, 1]})
+    cols = (C1, C2, C3)
+    out = {}
+    for r, (sets, labels, title) in enumerate(groups):
+        w = 0.26
+        for i, label in enumerate(sets):
+            fit, pinn = _chem(label), _pinn_chem(label)
+            qd, vd = _curve(label)
+            ax[r, 0].plot(qd, vd, color=cols[i], lw=4, alpha=0.35)
+            Q, V = _model_curve(fit, pinn)
+            wS = fit["estimates"]["w_S"]
+            ax[r, 0].plot(Q, V, "--", color=cols[i], lw=1.4, label=f"{labels[i]}: S {100 * wS:.0f} wt%")
+            U0 = U0n + np.array([pinn["estimates"][f"U0_{m}"] for m in (1, 2, 3)])
+            ax[r, 1].bar(np.arange(3) + (i - 1) * w, U0, width=w * 0.92, color=cols[i], label=labels[i])
+            out[label] = {"U0": U0.tolist(), "w_S": wS}
+        ax[r, 1].scatter(np.arange(3), U0n, marker="_", s=420, color=INK, zorder=5, label="Simanjuntak")
+        ax[r, 0].set(ylabel="cell voltage [V]", ylim=(0.95, 2.4), title=f"({'ac'[r]}) {title}: measured (thick), model (dashed)")
+        ax[r, 0].legend(fontsize=7.5, loc="lower left")
+        ax[r, 1].set_xticks(range(3)); ax[r, 1].set_xticklabels(["step 1", "step 2", "step 3"])
+        ax[r, 1].set(ylabel="U$_0$ [V]", ylim=(1.0, 2.75), title=f"({'bd'[r]}) potential of each reduction step")
+        ax[r, 1].legend(fontsize=7, loc="upper right", ncol=2)
+    ax[1, 0].set_xlabel("capacity [mAh per g SPAN]")
+    fig.tight_layout(h_pad=0.8, w_pad=1.2)
+    save(fig, "d1_span_chem_deck.png")
+    return out
+
+
 def main(which):
-    funcs = {k: v for k, v in globals().items() if k[:2] in ("a1", "a2", "a3", "a4", "a5", "r1", "r2", "r3", "r4", "r6", "c1", "c2", "c3")
+    funcs = {k: v for k, v in globals().items() if k[:2] in ("a1", "a2", "a3", "a4", "a5", "r1", "r2", "r3", "r4", "r6", "c1", "c2", "c3", "d1")
              and callable(v)}
     summary = {}
     for name, f in funcs.items():

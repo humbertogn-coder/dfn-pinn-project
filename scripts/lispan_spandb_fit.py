@@ -98,10 +98,50 @@ def basis_key(b):
     return None
 
 
-def cell_curves(db, cell_id):
-    """Chosen discharge curves of a cell: list of dicts (current A/g on the capacity basis, q, V, label, ...) and notes."""
+ROOM_T = (15.0, 35.0)    # degC: a test with a stated temperature outside this range is not a room-temperature test
+
+
+def test_temperature(db, test_id):
+    """Temperature of a test [degC] when SPAN-DB states one: the test notes ("-10 C. ...", "60 °C"), else the cell's
+    temperature field when it is a single number.  None = not stated (room temperature assumed)."""
+    import re
+    t = db["tests"].get(test_id, {})
+    notes = (t.get("notes") or "").replace("\u2212", "-").replace("\u2013", "-")
+    found = [float(m.group(1)) for m in re.finditer(r"(-?\d+(?:\.\d+)?)\s*°\s*C", notes)]
+    m = re.match(r"\s*(-\d+|\d{2,3})\s*C\b[.;,]", notes)
+    if m:
+        found.insert(0, float(m.group(1)))
+    found = [v for v in found if -60.0 <= v <= 120.0]          # a synthesis temperature in the notes is not a test temperature
+    if found:
+        return found[0]
+    c = (db["cells"].get(t.get("cell_id"), {}).get("temperature_C") or "").strip().replace("\u2212", "-")
+    return float(c) if re.fullmatch(r"-?\d+(?:\.\d+)?", c) else None
+
+
+def is_room_temperature(T):
+    return T is None or ROOM_T[0] <= T <= ROOM_T[1]
+
+
+def anode_reference(anode):
+    """Reference of the cell voltage, from the anode text of SPAN-DB: "Li-In" for a lithium-indium alloy anode, else
+    "Li".  A Li-In alloy sits about 0.6 V above Li/Li+, so the whole voltage curve of such a cell is about 0.6 V lower
+    than against lithium metal: its potentials cannot be compared with the other cells, and the fit (voltages vs
+    Li/Li+, common shift limited to +-200 mV) cannot describe it."""
+    import re
+    a = (anode or "").replace("\u2013", "-")
+    if re.search(r"not\s+li\s*-\s*in\b", a, re.I):
+        return "Li"
+    return "Li-In" if re.search(r"\bli\s*-\s*in\b|lithium\s*-?\s*indium|\bindium\b", a, re.I) else "Li"
+
+
+def cell_curves(db, cell_id, prefer_room_temperature=True):
+    """Chosen discharge curves of a cell: list of dicts (current A/g on the capacity basis, q, V, label, ...) and notes.
+    prefer_room_temperature (default since 2026-11-27): among the rate tests of the cell, one at room temperature is
+    taken before one that is not.  False = the earlier rule (most currents first), which for He 2022 took the -10 degC
+    test although a 22 degC test exists."""
     rows, s_frac, act = curve_rows(db, cell_id)
-    return choose_rate_curves(rows, s_frac, act)
+    temps = {r["test_id"]: test_temperature(db, r["test_id"]) for r in rows}
+    return choose_rate_curves(rows, s_frac, act, temps=temps, prefer_room_temperature=prefer_room_temperature)
 
 
 def curve_rows(db, cell_id):
@@ -164,14 +204,18 @@ def curve_rows(db, cell_id):
     return rows, s_frac, act
 
 
-def choose_rate_curves(rows, s_frac, act):
+def choose_rate_curves(rows, s_frac, act, temps=None, prefer_room_temperature=True):
     """One curve per current from the rate test (rules in the module docstring)."""
     rate_rows = [r for r in rows if r["test_type"] == "rate"]
     by_test = {}
     for r in rate_rows:
         by_test.setdefault(r["test_id"], []).append(r)
+    temps = temps or {}
     pick, mixed = None, False
-    for tid, rs in sorted(by_test.items(), key=lambda kv: -len({round(r["i_sp"], 6) for r in kv[1]})):
+    order = sorted(by_test.items(), key=lambda kv: -len({round(r["i_sp"], 6) for r in kv[1]}))
+    if prefer_room_temperature:      # stable sort: room-temperature tests first, each group still by number of currents
+        order = sorted(order, key=lambda kv: not is_room_temperature(temps.get(kv[0])))
+    for tid, rs in order:
         if len({round(r["i_sp"], 6) for r in rs}) >= 2:
             pick = rs
             break
@@ -199,7 +243,10 @@ def choose_rate_curves(rows, s_frac, act):
         out.append(rs2[0])
     order_dropped = rate_order_check(out)
     out = [r for r in out if r["label"] not in order_dropped]
-    info = {"s_frac": s_frac, "active_frac": act, "mixed_tests": mixed, "x_bases": sorted({r["x_basis"] for r in out}),
+    T_test = sorted({temps.get(r["test_id"]) for r in out if temps.get(r["test_id"]) is not None})
+    info = {"test_temperature_C": T_test[0] if len(T_test) == 1 else (T_test or None),
+            "room_temperature": all(is_room_temperature(t) for t in T_test),
+            "s_frac": s_frac, "active_frac": act, "mixed_tests": mixed, "x_bases": sorted({r["x_basis"] for r in out}),
             "first_cycle_dropped": first_dropped, "partial_dropped": partial, "rate_order_dropped": order_dropped,
             "basis_notes": sorted({n for r in out for n in r["notes"]})}
     if len(info["x_bases"]) > 1:
@@ -424,7 +471,7 @@ def run_cell(job):
     model = _W["model"]
     t0 = time.time()
     try:
-        rows, info = cell_curves(db, cell_id)
+        rows, info = cell_curves(db, cell_id, prefer_room_temperature=args.get("prefer_room_temperature", True))
         cell = db["cells"][cell_id]
         paper = db["papers"].get(cell_id.rsplit("_C", 1)[0], {})
         base = {"cell": cell_id, "paper": paper.get("paper_id", cell_id.rsplit("_C", 1)[0]), "doi": paper.get("doi"),
@@ -492,6 +539,34 @@ def run_cell(job):
         return {"cell": cell_id, "status": "error", "reason": repr(exc), "trace": traceback.format_exc()[-1500:]}
 
 
+SELECTION_KEYS = ("mixed_tests", "x_bases", "first_cycle_dropped", "partial_dropped", "rate_order_dropped", "basis_notes")
+
+
+def reuse_result(db, cell_id, folder, prefer_room_temperature=True):
+    """Result of an earlier run for this cell when the curves chosen by the current rules are the ones it used
+    (same tests, labels and currents); the information fields of the current rules are added.  None = fit again."""
+    f = Path(folder) / f"{cell_id}.json"
+    if not f.exists():
+        return None
+    old = json.loads(f.read_text())
+    if old.get("status") not in ("fitted", "skipped"):
+        return None
+    rows, info = cell_curves(db, cell_id, prefer_room_temperature=prefer_room_temperature)
+    if any(old.get(k) != info[k] for k in SELECTION_KEYS) or old.get("n_currents") != len(rows):
+        return None
+    if old["status"] == "fitted":
+        ids = {r["curve_id"] for r in rows}
+        same = (set(old.get("calibration_curves") or []) <= ids and [r["label"] for r in rows] == old.get("labels")
+                and np.allclose([r["i_sp"] for r in rows], old.get("currents_A_g") or [], rtol=1e-9))
+        if not same:
+            return None
+    else:      # skipped: no fit was made; the tests of the chosen curves must not have changed with the temperature rule
+        rows_old, _ = cell_curves(db, cell_id, prefer_room_temperature=False)
+        if {r["curve_id"] for r in rows} != {r["curve_id"] for r in rows_old}:
+            return None
+    return {**old, "test_temperature_C": info["test_temperature_C"], "room_temperature": info["room_temperature"]}
+
+
 def write_summary(out, results, network, n_cells, wall_s):
     """summary.csv / summary.json from the per-cell results (also rebuilt from the per-cell JSONs by --summary-only)."""
     with open(out / "summary.csv", "w", newline="", encoding="utf-8") as fh:
@@ -499,7 +574,7 @@ def write_summary(out, results, network, n_cells, wall_s):
         w.writerow(["cell", "paper", "electrolyte_family", "info_level", "status", "calibration", "rms_mV", "w_S", "sd_w_S_pct",
                     "dU0_2_mV", "dU0_3rel2_mV", "b_12", "b_3", "k0_1", "d_mV", "Z_CC_ohm_cm2", "U0_1", "U0_2", "U0_3",
                     "n_pred", "pred_rms_median_mV", "flags", "s_frac", "x_basis", "L_cat_um", "f", "f_source",
-                    "m_eq_mg_cm2", "geo_notes"])
+                    "m_eq_mg_cm2", "geo_notes", "test_temperature_C", "room_temperature"])
         for r in sorted(results, key=lambda r: r["cell"]):
             if r["status"] != "fitted":
                 w.writerow([r["cell"], r.get("paper"), r.get("electrolyte_family"), r.get("info_level"), r["status"], r.get("reason")])
@@ -515,7 +590,8 @@ def write_summary(out, results, network, n_cells, wall_s):
                         r.get("s_frac"), ",".join(r.get("x_bases", [])),
                         *((f"{r['geometry']['L_cat_um']:.1f}", f"{r['geometry']['f']:.3f}", r["geometry"]["f_source"],
                            f"{r['geometry']['m_eq_mg_cm2']:.3f}", ";".join(r["geometry"]["notes"]))
-                          if r.get("geometry") else ("", "", "", "", ""))])
+                          if r.get("geometry") else ("", "", "", "", "")),
+                        r.get("test_temperature_C", ""), r.get("room_temperature", "")])
     (out / "summary.json").write_text(json.dumps({"network": network, "n_cells": n_cells, "wall_s": wall_s,
                                                   "results": [{k: v for k, v in r.items() if k not in ("curves",)} for r in results]},
                                                  indent=1, default=float))
@@ -530,6 +606,12 @@ def main():
     ap.add_argument("--n-points", type=int, default=80)
     ap.add_argument("--starts", type=int, default=8)
     ap.add_argument("--fv-check", action="store_true")
+    ap.add_argument("--prefer-room-temperature", action=argparse.BooleanOptionalAction, default=True,
+                    help="take a room-temperature rate test before one at another stated temperature "
+                         "(--no-prefer-room-temperature: the selection of the runs before 2026-11-27)")
+    ap.add_argument("--update-from", default=None,
+                    help="folder of an earlier run with the same network and options: a cell whose chosen curves did not "
+                         "change is copied (with the new information fields) instead of refitted")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--summary-only", action="store_true", help="rebuild summary.csv/json from the per-cell JSONs in --out")
@@ -552,11 +634,25 @@ def main():
         cells = sorted(c for c, s in cnt.items() if len(s) >= 2)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    args = {"spandb": a.spandb, "frac": a.frac, "n_points": a.n_points, "starts": a.starts, "fv_check": a.fv_check}
+    args = {"spandb": a.spandb, "frac": a.frac, "n_points": a.n_points, "starts": a.starts, "fv_check": a.fv_check,
+            "prefer_room_temperature": a.prefer_room_temperature}
     print(f"{len(cells)} cells, network {a.network}", flush=True)
     results, t0 = [], time.time()
+    if a.update_from:
+        todo = []
+        for c in cells:
+            r = reuse_result(db, c, Path(a.update_from), a.prefer_room_temperature)
+            if r is None:
+                todo.append(c)
+                continue
+            results.append(r)
+            (out / f"{c}.json").write_text(json.dumps(r, indent=1, default=float))
+        print(f"{len(results)} cells copied from {a.update_from} (same curves), {len(todo)} to fit: {' '.join(todo)}", flush=True)
+        cells_fit = todo
+    else:
+        cells_fit = cells
     with Pool(a.workers, initializer=_init, initargs=(a.network,)) as pool:
-        for r in pool.imap_unordered(run_cell, [(c, args) for c in cells]):
+        for r in pool.imap_unordered(run_cell, [(c, args) for c in cells_fit]):
             results.append(r)
             (out / f"{r['cell']}.json").write_text(json.dumps(r, indent=1, default=float))
             if r["status"] == "fitted":

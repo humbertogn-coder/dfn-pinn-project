@@ -26,6 +26,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 import sys
@@ -43,6 +44,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 from make_spandb_figures import GOOD_MV, described, el_class, fv_err, load, paper_name, short, z_cell_table  # noqa: E402
 from lispan_spandb_geometry import separator_class  # noqa: E402
+from lispan_spandb_fit import anode_reference  # noqa: E402
 
 INK, INK2, GRID = "#1B2A3A", "#52514E", "#E4E2DC"
 BLUE, ORANGE, AQUA, VIOLET, GREY = "#2A78D6", "#EB6834", "#1BAF7A", "#6250D6", "#9A988F"
@@ -82,14 +84,43 @@ def salt_of(cell):
     return "other / NR"
 
 
-def dopant_of(m, cell_text):
-    t = ((m.get("dopants") or "") + " " + (m.get("label_in_paper") or "") + " " + cell_text).lower()
-    if "se" in t.replace("sep", "").split() or "se-" in t or "selen" in t or "ses2" in t or "se0" in t or "sespan" in t:
+_NONE_RE = re.compile(r"^(none|no|nr|na|n/a|not)\b", re.I)
+_MODIFIER_RE = re.compile(r"cnt|nanotube|graphene|\bgns\b|rgo|carbon (shell|host)|coating|cross-?link|accelerator|filler|"
+                          r"conductive additive", re.I)
+_SE_RE = re.compile(r"(?<![A-Za-z])Se(?![a-z])|selen")
+_TE_RE = re.compile(r"(?<![A-Za-z])Te(?![a-z])|tellur")
+
+
+def dopant_of(m, cell_text=""):
+    """Modifier of the SPAN material, read from the `dopants` field of the materials table: "Se", "Te", "other" (any
+    other reported dopant, catalyst, carbon filler, coating, co-monomer or synthesis additive) or "none".
+
+    Rule of 2026-11-28 (docs/SPANDB_EXPLORATION.md 3.14).  The earlier rule searched the dopants field, the label and
+    the electrolyte text in lower case and took "none" only for an exact "none" / "NR" / "NA".  It labelled 7 cells as
+    Se / Te from words such as "carbonate-based" or "Se-free", and it labelled undoped controls written as
+    "none (Te 0 wt%, x = 0)" or "none reported" as "other", i.e. as doped.  Now: an entry that starts with none / NR /
+    NA is "none" unless its text names a component kept in the material (CNT, graphene, coating, cross-linker,
+    accelerator); Se and Te are matched as element symbols in the dopants field; the label is used only when the
+    dopants field is empty or NR and its first word carries the symbol (for example "SePAN").  `cell_text` is ignored
+    and kept for the callers."""
+    d = (m.get("dopants") or "").strip()
+    if not d or d.lower() == "nr":
+        lab = (m.get("label_in_paper") or "").strip()
+        head = lab.split()[0] if lab else ""
+        return "Se" if _SE_RE.search(head) else ("Te" if _TE_RE.search(head) else "none")
+    if re.match(r"^0(\.0+)?\s*(wt|at|mol)?\s*%", d):            # "0 wt% MWCNTs": the blank of a loading series
+        return "none"
+    if _NONE_RE.match(d):
+        if re.match(r"^no\b", d, re.I):                           # "no MWCNTs", "no Fe, no MBS"
+            return "none"
+        return "other" if _MODIFIER_RE.search(d) else "none"
+    if re.search(r"[A-Z][a-z]?(Se|Te)\d", d):                    # a metal selenide or telluride (CoSe2): a catalyst
+        return "other"
+    if _SE_RE.search(d):
         return "Se"
-    if "te" in t.split() or "tellur" in t or "te-" in t:
+    if _TE_RE.search(d):
         return "Te"
-    d = (m.get("dopants") or "").strip().lower()
-    return "none" if d in ("", "nr", "na", "none", "no") else "other"
+    return "other"
 
 
 def build_table(spandb, res):
@@ -128,9 +159,13 @@ def build_table(spandb, res):
             "cell": r["cell"], "paper": r["paper"], "paper_name": paper_name(r["paper"]), "short": short(r["cell"]),
             "electrode": c.get("electrode_id"), "material": e.get("material_id"),
             "year": num(pp.get("year")), "relevance": pp.get("relevance"),
+            "test_temperature_C": (";".join(str(x) for x in r["test_temperature_C"]) if isinstance(r.get("test_temperature_C"), list)
+                                   else r.get("test_temperature_C")),
+            "room_temperature": r.get("room_temperature") is not False,
             "class": el_class(r), "family_raw": r.get("electrolyte_family"), "electrolyte": r.get("electrolyte"),
             "salt": salt_of(c), "separator": separator_class(c.get("separator")),
             "additives": (c.get("electrolyte_additives") or "").strip(), "anode": (c.get("anode") or "").strip(),
+            "anode_reference": anode_reference(c.get("anode")),
             "temperature_C": num(c.get("temperature_C")), "es_ratio": num(c.get("es_ratio_uL_mg")),
             "s_content_wt": num(m.get("s_content_wt")), "synthesis_T_C": num(m.get("synthesis_T_C")),
             "dopant": dopant_of(m, (r.get("electrolyte") or "") + " " + " ".join(r.get("basis_notes") or [])),
@@ -478,9 +513,16 @@ def main():
     ap.add_argument("--results", default="spandb_v4ws_final")
     ap.add_argument("--tag", default="v4_final")
     ap.add_argument("--earlier", default="spandb_v4ws_120", help="earlier run for the out-of-sample check")
+    ap.add_argument("--all-temperatures", action="store_true",
+                    help="keep the cells whose rate test was not at room temperature in the statistics (the analyses before 2026-11-27)")
+    ap.add_argument("--all-anodes", action="store_true",
+                    help="keep the cells with a Li-In alloy anode (voltage about 0.6 V below the Li scale) in the statistics")
     a = ap.parse_args()
     res = load(a.results)
-    rows = build_table(a.spandb, res)
+    rows_all = build_table(a.spandb, res)
+    not_rt = [r for r in rows_all if not r["room_temperature"]]
+    not_li = [r for r in rows_all if r["anode_reference"] != "Li"]
+    rows = [r for r in rows_all if (a.all_temperatures or r["room_temperature"]) and (a.all_anodes or r["anode_reference"] == "Li")]
     out = HERE / "figures" / a.tag
     out.mkdir(parents=True, exist_ok=True)
     A = analysis_A(rows)
@@ -496,9 +538,14 @@ def main():
     with open(HERE / f"analysis_{a.tag}.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)
         w.writeheader()
-        for r in rows:
+        for r in rows_all:                              # every fitted cell; room_temperature and anode_reference mark the excluded ones
             w.writerow({k: (";".join(v) if isinstance(v, list) else v) for k, v in r.items()})
-    summary = {"results": a.results, "n_fitted": len(rows), "n_described": sum(r["described"] for r in rows),
+    summary = {"results": a.results, "n_fitted_all_temperatures": len(rows_all),
+               "not_room_temperature": {r["cell"]: r["test_temperature_C"] for r in not_rt},
+               "room_temperature_only": not a.all_temperatures,
+               "other_reference_anode": {r["cell"]: r["anode_reference"] for r in not_li},
+               "lithium_reference_only": not a.all_anodes,
+               "n_fitted": len(rows), "n_described": sum(r["described"] for r in rows),
                "A_description": A, "B_params_by_class": B, "C_trends": C,
                "D_within_paper": {k: v for k, v in Dres.items() if k != "pairs"},
                "D_pairs": Dres["pairs"], "E_out_of_sample": E}

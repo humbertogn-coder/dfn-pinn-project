@@ -5,6 +5,17 @@ cycles (voltage vs capacity) instead of only the rate-capability curves.  Status
 rate fit and a cycling series (77 cells), with the pilot on the "described" cells (docs/SPANDB_FITS.md) as a
 subset; results are preliminary.
 
+> **Correction, 2026-11-27.** The comparison "carbonate cells keep their active sulfur (1.0 vs 5.4 % per 100
+> cycles, p = 0.007)" reported below is **not robust** and is withdrawn: it holds in the 42 series analysed here
+> but not in the full database (263 room-temperature series, 124 papers, model-free analysis), and within papers
+> carbonate is usually the worse electrolyte. See `docs/SPANDB_ROBUSTNESS.md`. The method, the known-truth test and
+> the statement that capacity fade is mostly loss of active sulfur stand (`docs/SPANDB_EXPLORATION.md`, 3.1).
+>
+> **Temperature, 2026-11-27.** This analysis uses the rate fits of `spandb_v5_final` and was not rerun with the
+> room-temperature rule (`docs/SPANDB_FITS.md`, last section). Five of the 86 series are tests at -20, 60 or 70 degC
+> (Weret 2012 C1-C2, Jiang 2020 C4 and C6, Zhang 2021 C1); one of them is among the 42 series with a trend (Jiang
+> 2020 C6, LHCE, -20 degC).
+
 ## Which curves the rate fits use (answer to the advisor's question)
 
 No averaging.  Every curve is one digitized discharge as published.  Per cell (scripts/lispan_spandb_fit.py):

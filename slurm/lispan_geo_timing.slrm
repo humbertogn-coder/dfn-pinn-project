@@ -1,0 +1,39 @@
+#!/bin/bash
+#SBATCH --job-name=lispan_geo_timing
+#SBATCH --time=01:00:00
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:rtx:1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=12G
+#SBATCH --output=slurm_logs/lispan_geo_timing.%j.out
+#SBATCH --error=slurm_logs/lispan_geo_timing.%j.err
+# ---------------------------------------------------------------------------
+# Network v5: seconds per training step on a GPU (or several CPU cores) before choosing where to train.
+# 1000 Adam steps of configs/lispan_geo_v5.json with an evaluation of the 96 references at the end; the run folder
+# results/lispan_geo_runs/timing_<tag>_<job id> keeps train.log (time per step from the log lines).
+#
+# Submit from the repository root (one job per hardware):
+#     mkdir -p slurm_logs
+#     sbatch slurm/lispan_geo_timing.slrm                                              # Quadro RTX 6000 (48 SU/h)
+#     sbatch --gres=gpu:a100:1 --export=ALL,TAG=a100 slurm/lispan_geo_timing.slrm      # A100 (72 SU/h)
+# Cost: well under 1 h each -> RTX < 50 SU, A100 < 75 SU.  Reference: one CPU core ~1.0-1.5 s per step (sandbox and
+# Grace v4); 8 cores gave only 1.8x on the Li-SPAN PINN (Grace baseline 2026-10-17), so more cores are not worth it.
+# ---------------------------------------------------------------------------
+module purge
+module load GCC/12.3.0 OpenMPI/4.1.5 PyTorch/2.1.2-CUDA-12.1.1
+export PYTHONDONTWRITEBYTECODE=1
+cd "$SLURM_SUBMIT_DIR"
+TAG=${TAG:-rtx}
+DEVICE=${DEVICE:-cuda}
+THREADS=${SLURM_CPUS_PER_TASK:-4}
+export OMP_NUM_THREADS=$THREADS MKL_NUM_THREADS=$THREADS OPENBLAS_NUM_THREADS=$THREADS
+echo "tag=$TAG device=$DEVICE threads=$THREADS host=$(hostname) start=$(date)"
+nvidia-smi --query-gpu=name,memory.total --format=csv 2>/dev/null || true
+python -c "import torch; print('torch', torch.__version__, '| cuda available', torch.cuda.is_available())"
+python -u scripts/lispan_geo_train.py --config configs/lispan_geo_v5.json \
+    --run-dir "results/lispan_geo_runs/timing_${TAG}_${SLURM_JOB_ID}" \
+    --set device="\"$DEVICE\"" threads="$THREADS" adam_steps=1000 log_every=100 eval_every=1000 latest_every=1000 \
+          checkpoint_every=100000
+echo "finished with status $? at $(date)"
+grep -E "^step +(100|1000) " "results/lispan_geo_runs/timing_${TAG}_${SLURM_JOB_ID}/train.log"
