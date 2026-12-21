@@ -2,6 +2,8 @@
 
 Date of the audit: 2026-12-18. Specification: `JES_LiSPAN_Revision_Master_Plan.md` (owner's upload of 2026-12-17). Style guide: the group's publication-style tool (`balbuena-group-writing-style`).
 
+Sections 1–8 record the first revision (2026-12-18). Section 9 records the second revision (2026-12-20), made from the authors' edited Word files; where the two differ, Section 9 prevails.
+
 This document records what was checked, what was run, what changed and what remains open. It separates three kinds of statements throughout: **done** (executed in this revision, with the command and the output file), **stored** (a result of an earlier analysis that was read but not recomputed) and **not done** (proposed in the plan and not executed).
 
 ## 1. Inputs and their limits
@@ -154,3 +156,66 @@ Not rerun: training of the surrogate, the rate fits of the database (`results/li
 | Analyses and frozen results | `analysis/a1 … a6`, `results/` |
 
 In the working document the equations were set as formula blocks after the import of the Word file; inline code formatting inside table cells was dropped by the import (the text is kept).
+
+## 9. Second revision (2026-12-20)
+
+**Inputs.** The authors' edited Word files of the first revision (`LiSPAN_JES_Edited.docx`, `LiSPAN_JES_SI_Edited.docx`) and a list of suggested corrections to the repository (`JES_LiSPAN_Repo_Fixes.md`). Each suggestion was checked against the code and the result files before it was applied. The edited text was carried into `src/manuscript_src.md` and `src/si_src.md`; where an edited sentence disagreed with a result or with a source, it was corrected and the correction is listed in 9.2.
+
+### 9.1 Code and results
+
+| ID | Finding | Change | Effect |
+| --- | --- | --- | --- |
+| R01 | `a4_fv_tests.py` computed the transport load Θ with the Li₂S volume fraction (1e-5) as porosity and an extra factor 1e-3, and recorded current densities 1000 times too small. `a4_stress_rows.csv` was written by no script | Θ from `geometry.transport_load`; current in A m⁻² with an assertion; `write_stress_rows()` and `--rows-only` | Metadata only: Θ of the three grid cases 0.00014, 0.0041 and 0.024 A m⁻¹; current densities 3, 30 and 84 A m⁻²; expected ohmic drop of the stress rows, now equal to δ for the resistance cases (30.15 and 60.3 mV). Simulated voltages, s, δ, misfits and grid errors are identical (field-by-field comparison with the stored file) |
+| R02 | Registration series were keyed by labels that could in principle collide (same test and current with two mass bases) | stable `series_id` = cell, test, current, mass basis; readable label `test@current`, with `#basis` only when needed; uniqueness checks; four new unit tests | No collision occurs in the data; every registration result is unchanged; new identifier columns in the result files |
+| R03 | Electrolyte class contrasts counted 3 series (2 publications) without a reported electrolyte in the comparison group | class contrasts and the class predictors of the 48-test screen use known classes only; the inclusive contrast is kept as a sensitivity | Carbonate against other known classes: 5.2 vs 6.7% per 100 cycles (135 vs 125 series; 76 vs 63 publications), difference −1.5 (−5.9 to +3.3) points, p = 0.38 on publication medians, mixed model 0.87, permutation 0.70 (was 6.9%, −1.7, p = 0.31, 0.44, 0.58). Polymer or solid: publication medians p = 0.031 as before, mixed model 0.11. In the screen, the three class predictors are now tested on 260 series (carbonate on the capacity scale: p 0.44 → 0.87); the q-values of the other predictors shift by at most 0.08 through the correction for 48 tests, and the seven tests with q < 0.1 are the same as before (modifier q = 0.018, reference cycle q = 0.035) |
+| R04 | Four of the 14 controls of the modified–control pairs carry no statement about modification (label “not reported”) | open symbols in Fig. 8b; Table S28 lists the control label, the current and mass basis of both cells and the cycles of each pair; result with explicit controls only | 10 pairs from 7 publications: 7 of 7 publication medians positive, median 8.9 points of s, sign test p = 0.016; 8 of 10 pairs positive. Three pairs have no recorded current in either cell; two compare different mass bases (S+Se or S+Te against S) |
+| R05 | Results of Figs. 4a, 4b and 5b could depend on flagged fits | `analysis/a7_flag_sensitivity.py`, Table S20 | Fig. 4a: ρ 0.79 (27 cells) → 0.77 (23) → 0.76 (16). Fig. 4b: 16 pairs (13 beyond 2 s.d.) → 7 (6) → 2. Fig. 5b, dilute ether against carbonate in U₀,₁: +47 mV (14 to 80, 49 cells) → +30 mV (3 to 58, p = 0.03, 29 cells) → +21 mV (−33 to 76, p = 0.44, 15 cells). The ether effect weakens without flagged fits; the text says so |
+| R06 | The capacity-balance share depends on how series are aggregated | four aggregations recorded by `a2_registration.py` | median over 125 series 0.968; over the 94 series with a recorded current 0.970; median of 74 publication medians 0.974; ratio of sums 0.920 |
+| R07 | Inputs of the reproduction were not fingerprinted | `check_inputs.py` and `inputs_sha256.json` (13 inputs, package versions) | 13 inputs found, none different |
+| R08 | Word tables split words inside narrow columns; a caption could end a page without its table | column widths from the page width and the longest word (`make_si_tables.py`); 8-pt table text, 0.05-inch cell margins, automatic layout and keep-with-next (`make_docx.py`); table properties in schema order | No split words in the LibreOffice rendering of the 33 SI tables; check in Word |
+| R09 | SI references were written as one paragraph | one paragraph per reference (`build.py`) | layout only |
+
+### 9.2 Text
+
+The authors' edits were kept, including the new abstract (182 words), the introduction, the conclusions, the removal of the header note and of the keyword line, the AI declaration and the data-availability statement. Corrections made while carrying them over:
+
+- The abstract and introduction state that covalent bonding “does not prevent” sulfur dissolution and lithium consumption; Simanjuntak et al. “reported transport limitations in thicker electrodes”; Parab et al. showed “significant losses at the lithium anode while the cathode morphology is largely retained”.
+- The objective sentence of the introduction, removed in the edit, was restored, and so was the caveat on the selection of the modified–control pairs.
+- The surrogate accuracy: the locked mean is 1.96 mV, which meets the first part of the target; seven of 60 cases exceed 5 mV, so the target as a whole is not met.
+- The applicability funnel: 33 of the 88 cells with a scored interpolation pass (37.5%).
+- The capacity balance: the 94-series and publication-weighted shares (97% each) were added next to the 125-series value.
+- The electrolyte classes: the numbers of R03, with the inclusive result (6.9%, p = 0.31) as a sensitivity.
+- The pairs: the explicit-control result of R04 and the open symbols of Fig. 8b.
+- The flag sensitivities of R05 after the statements on Figs. 4a, 4b and 5b.
+- Mesh convergence “up to a transport load of 0.024 A m⁻¹” (R01).
+- SI: paragraph on the four controls without a statement, paragraph on the Wang 2024 pair at 200 mA g⁻¹, the scripts `a7_flag_sensitivity.py` and `check_inputs.py`, and Table S32 with the changes of this revision.
+
+`references.json`: 19 entries were completed from the authors' bibliographic check; the earlier text of each is kept under `previous_text_2026-12-18`. Two DOIs were confirmed on the publisher's pages (N03, N12). The others could not be opened from this environment (Wiley, Elsevier, ACS) and remain **unverified**.
+
+### 9.3 Checks run
+
+| Step | Result |
+| --- | --- |
+| `report/explore/explore_spandb.py` | 41 s; changes only in the carbonate share contrast and the class tests of the screen; the modifier q-value stays 0.018 |
+| `a2_registration.py`, `a3_statistics.py`, `a4_fv_tests.py`, `a7_flag_sensitivity.py` | 73, 112 and 296 s for the first three; only the changes of 9.1 |
+| Figures | only Fig. 8 and Fig. S7 changed (pixel comparison); all other figure files are those of the first revision |
+| `make_si_tables.py`, `build.py`, `make_manifest.py` | 149 headline strings, all found, each in exactly one section of `manuscript.md`; 48 references in the manuscript, 14 in the SI |
+| `check_inputs.py` | 13 found, 0 missing, 0 different |
+| `pytest tests/test_explore_register.py` | 8 passed (4 new) |
+| `pytest tests` (this environment) | 357 passed; 18 modules not collected because `pybamm` and `h5py` are not installed here; none of them imports the changed code |
+| `git diff --check` | clean |
+| Style check (`check_style.py manuscript.md`) | median sentence 18 words; 5% of sentences above 35 words; Flesch–Kincaid grade 11.9; nominalizations 64.1 per 1,000 words (target ≤ 61); “we” 7.1 per 1,000 (target 2.6–5.8; 4.9 in the first revision). The higher use of “we” comes from the authors' edits and was left as written |
+| Word | both files rebuilt; 33 SI tables with repeated header rows; no unresolved `{{` placeholder; pages rendered and inspected in LibreOffice |
+| Working document | both tabs of the document of Section 8 (same link) re-imported from the plain Word versions (`make_docx.py --plain`); equations set again as formula blocks; inline code formatting inside table cells is dropped by the import (23 cells, text kept) |
+
+### 9.4 Open items added by this revision
+
+1. **Visual check by a second researcher** (Methods, SI S1, AI declaration): record how many curves were compared, how they were chosen and what was corrected, or keep the statement qualitative as it is now.
+2. **Four controls without a statement** (Konarov 2017, Wu 2023, Zuo 2023, Hao 2025): confirm in the articles that they are the unmodified base materials.
+3. **Wang 2024, 200 mA g⁻¹**: the digitized cycle-200 discharge of the selenium-modified cell ends at 184 mAh g⁻¹, the article states 322 mAh g⁻¹; check the digitization against the source figure.
+4. **References**: verify the 19 completed entries against the publisher records; initials of P. Balbuena (O27 has “P. Balbuena”, N09 “P. B. Balbuena”); first author of N23 (“Dechentz”, possibly “Dechent”).
+5. **AI declaration**: tool versions and dates.
+6. **Keywords**: removed from the manuscript as in the edit; to be entered in the submission system.
+7. **Data availability** cites frozen result files in the repository: requires the push of this revision and an archived release with a DOI.
+
+The items of Section 7 remain open unless listed as resolved above.

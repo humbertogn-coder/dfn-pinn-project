@@ -80,17 +80,17 @@
    "carbonate": {
     "n": [
      135,
-     128
+     125
     ],
     "publications": [
      76,
-     64
+     63
     ],
     "median": [
      5.1981100295383555,
-     6.898354725462094
+     6.724068253415809
     ],
-    "p_publication_medians": 0.3124061037911079
+    "p_publication_medians": 0.37539782568769975
    }
   }
  },
@@ -126,6 +126,30 @@
   "s_above_1": 1,
   "sum_ratio_scale": 0.9203442376891312,
   "sum_ratio_cut": 0.09557495155139628,
+  "aggregations_of_the_share": {
+   "all_series": {
+    "aggregation": "median over series",
+    "series": 125,
+    "publications": 74,
+    "median": 0.968064811219443
+   },
+   "series_with_recorded_current": {
+    "aggregation": "median over series",
+    "series": 94,
+    "publications": 54,
+    "median": 0.9695575334864633
+   },
+   "publication_weighted": {
+    "aggregation": "median of the publication medians",
+    "publications": 74,
+    "median": 0.9740709352226489
+   },
+   "ratio_of_sums": {
+    "aggregation": "sum of F_scale / sum of F_obs",
+    "series": 125,
+    "value": 0.9203442376891312
+   }
+  },
   "all_later_cycles": {
    "n": 575,
    "no_crossing": 166,
@@ -253,17 +277,17 @@
     "carbonate": {
      "n": [
       130,
-      126
+      123
      ],
      "publications": [
       73,
-      64
+      63
      ],
      "median": [
       5.341237593889356,
-      7.132612754060775
+      7.072641197508379
      ],
-     "p_publication_medians": 0.2703414620568714
+     "p_publication_medians": 0.3261336399585585
     }
    }
   },
@@ -317,17 +341,17 @@
     "carbonate": {
      "n": [
       129,
-      118
+      115
      ],
      "publications": [
       73,
-      62
+      61
      ],
      "median": [
       5.750413938932576,
-      7.239476293905945
+      7.192584310613171
      ],
-     "p_publication_medians": 0.25555944944263576
+     "p_publication_medians": 0.31048772725979124
     }
    }
   },
@@ -381,17 +405,17 @@
     "carbonate": {
      "n": [
       134,
-      128
+      125
      ],
      "publications": [
       75,
-      65
+      64
      ],
      "median": [
       5.337103617675131,
-      6.597025188521597
+      6.2777754691103675
      ],
-     "p_publication_medians": 0.2981621561039348
+     "p_publication_medians": 0.35583472543371386
     }
    }
   },
@@ -445,17 +469,17 @@
     "carbonate": {
      "n": [
       133,
-      129
+      126
      ],
      "publications": [
       75,
-      65
+      64
      ],
      "median": [
       6.262630246673609,
-      7.926229483451812
+      7.739292374924492
      ],
-     "p_publication_medians": 0.332369335648492
+     "p_publication_medians": 0.39684623778251504
     }
    }
   },
@@ -509,17 +533,17 @@
     "carbonate": {
      "n": [
       131,
-      125
+      122
      ],
      "publications": [
       74,
-      62
+      61
      ],
      "median": [
       3.9772269864675485,
-      6.283364710291231
+      6.242696235556103
      ],
-     "p_publication_medians": 0.2775728073745889
+     "p_publication_medians": 0.34070707116920307
     }
    }
   },
@@ -573,17 +597,17 @@
     "carbonate": {
      "n": [
       125,
-      122
+      119
      ],
      "publications": [
       72,
-      63
+      62
      ],
      "median": [
       6.401430372022923,
-      8.156210006700814
+      8.134784205521377
      ],
-     "p_publication_medians": 0.18799802441228552
+     "p_publication_medians": 0.23086427090967565
     }
    }
   },
@@ -637,17 +661,17 @@
     "carbonate": {
      "n": [
       135,
-      132
+      129
      ],
      "publications": [
       74,
-      67
+      66
      ],
      "median": [
       5.750413938932576,
-      5.262543820620108
+      5.1974692183962485
      ],
-     "p_publication_medians": 0.389351490781511
+     "p_publication_medians": 0.4587209703248938
     }
    }
   },
@@ -701,7 +725,7 @@
     "carbonate": {
      "n": [
       113,
-      114
+      111
      ],
      "publications": [
       65,
@@ -709,9 +733,9 @@
      ],
      "median": [
       6.9862323410956595,
-      7.946991535876531
+      7.939928356807904
      ],
-     "p_publication_medians": 0.14480782621810187
+     "p_publication_medians": 0.15814610996551626
     }
    }
   },
@@ -829,7 +853,7 @@
     "carbonate": {
      "n": [
       96,
-      90
+      89
      ],
      "publications": [
       60,
@@ -837,9 +861,9 @@
      ],
      "median": [
       7.0865616591344285,
-      8.542182267878966
+      8.49252633126656
      ],
-     "p_publication_medians": 0.34481563875978416
+     "p_publication_medians": 0.38464553638498666
     }
    }
   },

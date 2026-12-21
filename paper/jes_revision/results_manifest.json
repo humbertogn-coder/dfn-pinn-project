@@ -6,8 +6,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/screened",
    "text": [
-    "542 publication records"
-   ]
+    "542 records on SPAN cathodes"
+   ],
+   "found_in": {
+    "542 records on SPAN cathodes": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "corpus.publications",
@@ -15,8 +20,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/publications_with_cells",
    "text": [
-    "297 publications"
-   ]
+    "5,424 tests from 297 publications (Fig. 1a)"
+   ],
+   "found_in": {
+    "5,424 tests from 297 publications (Fig. 1a)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "corpus.cells",
@@ -24,8 +34,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/cells",
    "text": [
-    "2,933 cells"
-   ]
+    "831 materials, 2,933 cells and 5,424 tests"
+   ],
+   "found_in": {
+    "831 materials, 2,933 cells and 5,424 tests": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "corpus.curves",
@@ -33,8 +48,41 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/curves",
    "text": [
-    "8,001"
-   ]
+    "provided 8,001 curves from 935 cells (4,203 discharge and 3,798 charge)"
+   ],
+   "found_in": {
+    "provided 8,001 curves from 935 cells (4,203 discharge and 3,798 charge)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
+  },
+  {
+   "id": "corpus.pub_curves",
+   "value": 281,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/publications_with_curves",
+   "text": [
+    "281 publications provided 8,001 curves from 935 cells"
+   ],
+   "found_in": {
+    "281 publications provided 8,001 curves from 935 cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
+  },
+  {
+   "id": "corpus.cells_curves",
+   "value": 935,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "corpus/reporting_cells_with_curves/cells",
+   "text": [
+    "281 publications provided 8,001 curves from 935 cells"
+   ],
+   "found_in": {
+    "281 publications provided 8,001 curves from 935 cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "corpus.flagged",
@@ -42,8 +90,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/curves_by_qc/flagged",
    "text": [
-    "2,269 (28%)"
-   ]
+    "flagged 2,269 curves (28%)"
+   ],
+   "found_in": {
+    "flagged 2,269 curves (28%)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "corpus.with_points",
@@ -51,17 +104,27 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/temperature/curves_with_points",
    "text": [
-    "7,317 curves"
-   ]
+    "Of 7,317 voltage–specific capacity curves"
+   ],
+   "found_in": {
+    "Of 7,317 voltage–specific capacity curves": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
-   "id": "corpus.stated_T",
-   "value": 2651,
+   "id": "corpus.stated_T_share",
+   "value": 0.36230695640289734,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
-   "key": "corpus/temperature/stated_temperature",
+   "key": "corpus/temperature/stated_temperature / curves_with_points",
    "text": [
-    "2,651"
-   ]
+    "a test temperature is stated for 36% of the curves"
+   ],
+   "found_in": {
+    "a test temperature is stated for 36% of the curves": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "corpus.nominal",
@@ -69,26 +132,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/temperature/nominal_ambient_or_not_stated",
    "text": [
-    "6,769 curves"
-   ]
-  },
-  {
-   "id": "surrogate.validation_mean",
-   "value": 4.519731330613575,
-   "source": "paper/jes_revision/figures/figures.json",
-   "key": "fig2/validation_mean",
-   "text": [
-    "4.5 mV on the 72 validation cases"
-   ]
-  },
-  {
-   "id": "surrogate.validation_max",
-   "value": 21.821504367656814,
-   "source": "paper/jes_revision/figures/figures.json",
-   "key": "fig2/validation_max",
-   "text": [
-    "maximum of 21.8 mV"
-   ]
+    "We retained these 6,769 curves"
+   ],
+   "found_in": {
+    "We retained these 6,769 curves": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Literature dataset and data quality"
+    ]
+   }
   },
   {
    "id": "surrogate.selection_mean",
@@ -97,7 +147,40 @@
    "key": "fig2/selection_mean",
    "text": [
     "0.65 mV on the 24 checkpoint-selection cases"
-   ]
+   ],
+   "found_in": {
+    "0.65 mV on the 24 checkpoint-selection cases": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
+  },
+  {
+   "id": "surrogate.validation_mean",
+   "value": 4.519731330613575,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/validation_mean",
+   "text": [
+    "4.5 mV on the 72 validation cases"
+   ],
+   "found_in": {
+    "4.5 mV on the 72 validation cases": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
+  },
+  {
+   "id": "surrogate.validation_max",
+   "value": 21.821504367656814,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig2/validation_max",
+   "text": [
+    "(maximum 21.8 mV)"
+   ],
+   "found_in": {
+    "(maximum 21.8 mV)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "surrogate.locked_mean",
@@ -105,8 +188,13 @@
    "source": "paper/jes_revision/results/a5_locked_test_set.json",
    "key": "runs/geo_v5_warm_s0/mean_mV",
    "text": [
-    "the mean error is 2.0 mV"
-   ]
+    "the mean was 1.96 mV"
+   ],
+   "found_in": {
+    "the mean was 1.96 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "surrogate.locked_median",
@@ -115,7 +203,12 @@
    "key": "runs/geo_v5_warm_s0/median_mV",
    "text": [
     "the median 0.5 mV"
-   ]
+   ],
+   "found_in": {
+    "the median 0.5 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "surrogate.locked_max",
@@ -124,7 +217,54 @@
    "key": "runs/geo_v5_warm_s0/max_mV",
    "text": [
     "the maximum 17.7 mV"
-   ]
+   ],
+   "found_in": {
+    "the maximum 17.7 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
+  },
+  {
+   "id": "surrogate.locked_below2",
+   "value": 49,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/per_case: count < 2 mV",
+   "text": [
+    "Errors fell below 2 mV in 49 cases"
+   ],
+   "found_in": {
+    "Errors fell below 2 mV in 49 cases": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
+  },
+  {
+   "id": "surrogate.locked_above5",
+   "value": 7,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/per_case: count > 5 mV",
+   "text": [
+    "Seven exceeded 5 mV, all at a transport load above 0.007 A m⁻¹"
+   ],
+   "found_in": {
+    "Seven exceeded 5 mV, all at a transport load above 0.007 A m⁻¹": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
+  },
+  {
+   "id": "surrogate.mesh_theta",
+   "value": 0.02406052734511513,
+   "source": "paper/jes_revision/results/a4_fv_tests.json",
+   "key": "convergence/2/theta_A_m",
+   "text": [
+    "at the highest transport load tested, 0.024 A m⁻¹"
+   ],
+   "found_in": {
+    "at the highest transport load tested, 0.024 A m⁻¹": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "cells.theta_median",
@@ -132,8 +272,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/transport_load/median",
    "text": [
-    "0.0023 A m⁻¹"
-   ]
+    "median transport load of 0.0023 A m⁻¹"
+   ],
+   "found_in": {
+    "median transport load of 0.0023 A m⁻¹": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "cells.theta_share",
@@ -141,8 +286,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/transport_load/share_le_0.006",
    "text": [
-    "84% of the cells"
-   ]
+    "a threshold below which 84% of cells fell"
+   ],
+   "found_in": {
+    "a threshold below which 84% of cells fell": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.true.U1",
@@ -150,8 +300,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_true/U1",
    "text": [
-    "1.5, 2.0 and 4.6 mV"
-   ]
+    "potentials are 1.5, 2.0 and 4.6 mV"
+   ],
+   "found_in": {
+    "potentials are 1.5, 2.0 and 4.6 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.true.U3",
@@ -159,8 +314,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_true/U3",
    "text": [
-    "1.5, 2.0 and 4.6 mV"
-   ]
+    "potentials are 1.5, 2.0 and 4.6 mV"
+   ],
+   "found_in": {
+    "potentials are 1.5, 2.0 and 4.6 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.true.k1",
@@ -168,8 +328,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_true/k1",
    "text": [
-    "3.7%"
-   ]
+    "the error of the rate constant is 3.7%"
+   ],
+   "found_in": {
+    "the error of the rate constant is 3.7%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.true.Z",
@@ -177,8 +342,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_true/Z",
    "text": [
-    "2.2 Ω cm²"
-   ]
+    "that of the resistance is 2.2 Ω cm²"
+   ],
+   "found_in": {
+    "that of the resistance is 2.2 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.fixed.U1",
@@ -186,8 +356,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v4/U1",
    "text": [
-    "12.7, 16.0 and 51.7 mV"
-   ]
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²"
+   ],
+   "found_in": {
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.fixed.U3",
@@ -195,8 +370,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v4/U3",
    "text": [
-    "12.7, 16.0 and 51.7 mV"
-   ]
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²"
+   ],
+   "found_in": {
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.fixed.k1",
@@ -204,8 +384,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v4/k1",
    "text": [
-    "74%"
-   ]
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²"
+   ],
+   "found_in": {
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.fixed.Z",
@@ -213,8 +398,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v4/Z",
    "text": [
-    "13.5 Ω cm²"
-   ]
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²"
+   ],
+   "found_in": {
+    "gives 12.7, 16.0 and 51.7 mV, 74% and 13.5 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.loading.U1",
@@ -222,8 +412,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_load/U1",
    "text": [
-    "3.3, 1.9 and 5.2 mV"
-   ]
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²"
+   ],
+   "found_in": {
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.loading.k1",
@@ -231,8 +426,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_load/k1",
    "text": [
-    "6.7%"
-   ]
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²"
+   ],
+   "found_in": {
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "known.loading.Z",
@@ -240,8 +440,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig2/known_truth_rms/v5_load/Z",
    "text": [
-    "5.8 Ω cm²"
-   ]
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²"
+   ],
+   "found_in": {
+    "the errors are 3.3, 1.9 and 5.2 mV, 6.7% and 5.8 Ω cm²": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Geometry and the reliability of inverse parameter estimation"
+    ]
+   }
   },
   {
    "id": "rate.cells",
@@ -250,7 +455,12 @@
    "key": "rate_fits/cells_with_two_or_more_currents",
    "text": [
     "171 cells"
-   ]
+   ],
+   "found_in": {
+    "171 cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.fitted",
@@ -259,7 +469,12 @@
    "key": "rate_fits/fitted_all",
    "text": [
     "For 141 of them"
-   ]
+   ],
+   "found_in": {
+    "For 141 of them": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.eligible",
@@ -268,7 +483,12 @@
    "key": "rate_fits/eligible/n",
    "text": [
     "128 eligible cells from 69 publications"
-   ]
+   ],
+   "found_in": {
+    "128 eligible cells from 69 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.two_currents",
@@ -277,7 +497,12 @@
    "key": "rate_fits/structure/exactly_two_usable_currents",
    "text": [
     "23 cells have exactly two usable currents"
-   ]
+   ],
+   "found_in": {
+    "23 cells have exactly two usable currents": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.with_interp",
@@ -286,7 +511,12 @@
    "key": "rate_fits/structure/with_scored_in_between_prediction",
    "text": [
     "88 cells have at least one scored interpolated prediction"
-   ]
+   ],
+   "found_in": {
+    "88 cells have at least one scored interpolated prediction": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.calibration",
@@ -294,8 +524,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/calibration_within",
    "text": [
-    "within 25 mV for 94 cells"
-   ]
+    "94 met the 25 mV calibration threshold"
+   ],
+   "found_in": {
+    "94 met the 25 mV calibration threshold": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.solver",
@@ -303,8 +538,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/and_solver_check",
    "text": [
-    "met by 81 of them"
-   ]
+    "81 also passed the solver check"
+   ],
+   "found_in": {
+    "81 also passed the solver check": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.scale",
@@ -312,8 +552,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/and_scale_factor",
    "text": [
-    "the bound on the scale factor by 78"
-   ]
+    "78 satisfied the bound on u"
+   ],
+   "found_in": {
+    "78 satisfied the bound on u": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.tested",
@@ -321,8 +566,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/interpolation_tested",
    "text": [
-    "57 have an interpolated prediction"
-   ]
+    "57 had intermediate currents available for testing"
+   ],
+   "found_in": {
+    "57 had intermediate currents available for testing": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.passed",
@@ -330,8 +580,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/interpolation_passed",
    "text": [
-    "33 pass it"
-   ]
+    "57 had intermediate currents available for testing and 33 passed"
+   ],
+   "found_in": {
+    "57 had intermediate currents available for testing and 33 passed": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.calibration_only",
@@ -339,8 +594,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/calibration_only",
    "text": [
-    "21 have none"
-   ]
+    "the remaining 21 had only calibration data"
+   ],
+   "found_in": {
+    "the remaining 21 had only calibration data": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.all",
@@ -349,7 +609,26 @@
    "key": "rate_fits/funnel_25mV/all_criteria",
    "text": [
     "54 cells from 36 publications"
-   ]
+   ],
+   "found_in": {
+    "54 cells from 36 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
+  },
+  {
+   "id": "rate.share_88",
+   "value": 0.375,
+   "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
+   "key": "rate_fits/funnel_25mV/interpolation_passed / structure/with_scored_in_between_prediction",
+   "text": [
+    "33 of them met all criteria (37.5%)"
+   ],
+   "found_in": {
+    "33 of them met all criteria (37.5%)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.interp_n",
@@ -357,8 +636,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/in_between_predictions/n",
    "text": [
-    "155 interpolated predictions"
-   ]
+    "25 mV for 155 interpolations"
+   ],
+   "found_in": {
+    "25 mV for 155 interpolations": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.interp_median",
@@ -366,8 +650,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/in_between_predictions/median_mV",
    "text": [
-    "155 interpolated predictions is 25 mV"
-   ]
+    "median errors were 25 mV for 155 interpolations"
+   ],
+   "found_in": {
+    "median errors were 25 mV for 155 interpolations": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.extrap_median",
@@ -375,8 +664,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/extrapolated_predictions/median_mV",
    "text": [
-    "56 extrapolated predictions is 37 mV"
-   ]
+    "37 mV for 56 extrapolations"
+   ],
+   "found_in": {
+    "37 mV for 56 extrapolations": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.thresholds",
@@ -384,8 +678,13 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/threshold_sensitivity/50/all_criteria",
    "text": [
-    "12, 54, 67 and 76"
-   ]
+    "12, 54, 67 and 76 cells met the criteria"
+   ],
+   "found_in": {
+    "12, 54, 67 and 76 cells met the criteria": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.example_fit",
@@ -393,8 +692,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig3/fit_mV",
    "text": [
-    "misfit of 13 mV"
-   ]
+    "errors of 13 mV in calibration"
+   ],
+   "found_in": {
+    "errors of 13 mV in calibration": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.example_interp",
@@ -402,8 +706,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig3/interpolation",
    "text": [
-    "an error of 20 mV"
-   ]
+    "20 mV in interpolation"
+   ],
+   "found_in": {
+    "20 mV in interpolation": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.example_extrap",
@@ -411,8 +720,13 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig3/extrapolation",
    "text": [
-    "fails by 87 mV"
-   ]
+    "87 mV at twice the highest fitted current"
+   ],
+   "found_in": {
+    "87 mV at twice the highest fitted current": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.loading_or",
@@ -421,7 +735,12 @@
    "key": "rate_fits/loading/gee_all_complete_cases/odds_ratio_per_e_fold",
    "text": [
     "odds ratio of 0.32 per e-fold of loading (0.16–0.64, p = 0.001; 56 publications)"
-   ]
+   ],
+   "found_in": {
+    "odds ratio of 0.32 per e-fold of loading (0.16–0.64, p = 0.001; 56 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.loading_or_cal",
@@ -430,7 +749,12 @@
    "key": "rate_fits/loading/gee_outcome_calibration_within_25/odds_ratio_per_e_fold",
    "text": [
     "odds ratio 0.27, 0.10–0.74"
-   ]
+   ],
+   "found_in": {
+    "odds ratio 0.27, 0.10–0.74": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.registration_cells",
@@ -439,7 +763,12 @@
    "key": "rate_tests_model_free/cells",
    "text": [
     "115 cells from 62 publications"
-   ]
+   ],
+   "found_in": {
+    "115 cells from 62 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "rate.registration_s",
@@ -448,7 +777,12 @@
    "key": "rate_tests_model_free/cells_with_stretch_below_0p9_at_5x",
    "text": [
     "In 44% of the cells"
-   ]
+   ],
+   "found_in": {
+    "In 44% of the cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Applicability of the model to published rate tests"
+    ]
+   }
   },
   {
    "id": "z.all",
@@ -457,7 +791,12 @@
    "key": "fitted_Z_vs_charge_branch_slope/all_fitted/spearman",
    "text": [
     "0.58 for all eligible cells with charge curves (55 cells, 33 publications)"
-   ]
+   ],
+   "found_in": {
+    "0.58 for all eligible cells with charge curves (55 cells, 33 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "z.cal",
@@ -466,7 +805,12 @@
    "key": "fitted_Z_vs_charge_branch_slope/calibration_compatible/spearman",
    "text": [
     "0.71 for the calibration-compatible cells (45 cells)"
-   ]
+   ],
+   "found_in": {
+    "0.71 for the calibration-compatible cells (45 cells)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "z.des",
@@ -475,7 +819,40 @@
    "key": "fitted_Z_vs_charge_branch_slope/all_criteria/spearman",
    "text": [
     "0.79 for the cells that meet all criteria (27 cells, 19 publications; interval from resampling publications 0.59–0.92)"
-   ]
+   ],
+   "found_in": {
+    "0.79 for the cells that meet all criteria (27 cells, 19 publications; interval from resampling publications 0.59–0.92)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "z.des_noflag",
+   "value": 0.7707509881422924,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig4a_resistance_vs_charge_branch/all_criteria/without_poorly_identified_or_box_edge/spearman",
+   "text": [
+    "remains 0.77 (0.48–0.94; 23 cells)"
+   ],
+   "found_in": {
+    "remains 0.77 (0.48–0.94; 23 cells)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "z.des_unflagged",
+   "value": 0.7647058823529411,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig4a_resistance_vs_charge_branch/all_criteria/without_any_flag_except_misfit/spearman",
+   "text": [
+    "0.76 (0.39–0.94) for the 16 cells without any flag"
+   ],
+   "found_in": {
+    "0.76 (0.39–0.94) for the 16 cells without any flag": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "z.ratio",
@@ -484,7 +861,12 @@
    "key": "fitted_Z_vs_charge_branch_slope/all_criteria/Z_over_slope_q/1",
    "text": [
     "median ratio of 0.59"
-   ]
+   ],
+   "found_in": {
+    "median ratio of 0.59": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "z.k",
@@ -493,7 +875,12 @@
    "key": "caveats_of_fitted_parameters/Z_vs_k0_1/spearman",
    "text": [
     "rank correlation 0.58"
-   ]
+   ],
+   "found_in": {
+    "rank correlation 0.58": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "z.eis",
@@ -502,7 +889,12 @@
    "key": "caveats_of_fitted_parameters/reported_EIS_vs_fitted_Z/spearman",
    "text": [
     "rank correlation 0.26, p = 0.33"
-   ]
+   ],
+   "found_in": {
+    "rank correlation 0.26, p = 0.33": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "pairs.n",
@@ -511,7 +903,12 @@
    "key": "z_pairs/pairs",
    "text": [
     "Sixteen such pairs"
-   ]
+   ],
+   "found_in": {
+    "Sixteen such pairs": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "pairs.significant",
@@ -520,7 +917,12 @@
    "key": "z_pairs/abs_z_above_2",
    "text": [
     "In 13 pairs"
-   ]
+   ],
+   "found_in": {
+    "In 13 pairs": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "pairs.charge",
@@ -529,7 +931,40 @@
    "key": "z_pairs/same_sign_as_charge_slope",
    "text": [
     "in nine (rank correlation 0.70, p = 0.025)"
-   ]
+   ],
+   "found_in": {
+    "in nine (rank correlation 0.70, p = 0.025)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "pairs.noflag",
+   "value": 7,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig4b_electrolyte_pairs/without_poorly_identified_or_box_edge/pairs",
+   "text": [
+    "In the seven pairs in which neither cell is flagged"
+   ],
+   "found_in": {
+    "In the seven pairs in which neither cell is flagged": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "pairs.noflag_sig",
+   "value": 6,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig4b_electrolyte_pairs/without_poorly_identified_or_box_edge/abs_z_above_2",
+   "text": [
+    "six differences exceed two standard deviations and the charge branch has the same sign in five of six"
+   ],
+   "found_in": {
+    "six differences exceed two standard deviations and the charge branch has the same sign in five of six": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "u1.ether",
@@ -538,7 +973,40 @@
    "key": "class_effects/U0_1_mV:ether (dilute)/0",
    "text": [
     "47 mV higher in dilute ether electrolytes than in carbonate electrolytes (14–80 mV, p = 0.005"
-   ]
+   ],
+   "found_in": {
+    "47 mV higher in dilute ether electrolytes than in carbonate electrolytes (14–80 mV, p = 0.005": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "u1.ether_noflag",
+   "value": 30.2706858497252,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig5b_class_effects/U0_1_mV/without_poorly_identified_or_box_edge/effects_vs_carbonate/ether (dilute)/0",
+   "text": [
+    "(30 mV, 3–58 mV, p = 0.03; 29 cells)"
+   ],
+   "found_in": {
+    "(30 mV, 3–58 mV, p = 0.03; 29 cells)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "u1.ether_unflagged",
+   "value": 21.318884908365956,
+   "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
+   "key": "fig5b_class_effects/U0_1_mV/without_any_flag_except_misfit/effects_vs_carbonate/ether (dilute)/0",
+   "text": [
+    "among the 15 cells without any flag (21 mV, −33 to 76 mV"
+   ],
+   "found_in": {
+    "among the 15 cells without any flag (21 mV, −33 to 76 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "sulfur.random",
@@ -546,8 +1014,27 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "sulfur_content/random_intercept/slope_mV_per_wt",
    "text": [
-    "3.9 mV per wt % in a random-intercept model (2.2–5.6; 246 cells, 113 publications"
-   ]
+    "3.9 mV per wt % sulfur in a random-intercept model (2.2–5.6"
+   ],
+   "found_in": {
+    "3.9 mV per wt % sulfur in a random-intercept model (2.2–5.6": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
+  },
+  {
+   "id": "sulfur.random_n",
+   "value": 246,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "sulfur_content/cells",
+   "text": [
+    "Across 246 cells from 113 publications"
+   ],
+   "found_in": {
+    "Across 246 cells from 113 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "sulfur.between",
@@ -555,8 +1042,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "sulfur_content/between_publication/slope_mV_per_wt",
    "text": [
-    "4.2 mV per wt % (2.2–6.1)"
-   ]
+    "a slope between publications of 4.2 mV per wt % (2.2–6.1)"
+   ],
+   "found_in": {
+    "a slope between publications of 4.2 mV per wt % (2.2–6.1)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "sulfur.within",
@@ -564,8 +1056,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "sulfur_content/within_publication/slope_mV_per_wt",
    "text": [
-    "3.0 mV per wt % with an interval that includes zero (−0.6 to 6.6, p = 0.10; 72 cells in 26 publications)"
-   ]
+    "3.0 mV per wt %, whose interval includes zero (−0.6 to 6.6, p = 0.10; 72 cells in 26 publications)"
+   ],
+   "found_in": {
+    "3.0 mV per wt %, whose interval includes zero (−0.6 to 6.6, p = 0.10; 72 cells in 26 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "sulfur.positive",
@@ -573,8 +1070,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "sulfur_content/per_publication_slopes/positive",
    "text": [
-    "only 12 of the 24 publications"
-   ]
+    "Only 12 of the 24 publications"
+   ],
+   "found_in": {
+    "Only 12 of the 24 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Effective voltage and polarization descriptors"
+    ]
+   }
   },
   {
    "id": "cyc.pinn_series",
@@ -583,7 +1085,12 @@
    "key": "summary/n_series",
    "text": [
     "Of 86 such series (77 cells, 47 publications)"
-   ]
+   ],
+   "found_in": {
+    "Of 86 such series (77 cells, 47 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "cyc.pinn_usable",
@@ -592,7 +1099,26 @@
    "key": "summary/usable_series",
    "text": [
     "47 series from 45 cells"
-   ]
+   ],
+   "found_in": {
+    "47 series from 45 cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
+  },
+  {
+   "id": "reg.known_current",
+   "value": 324,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "funnel/of_these_with_known_current",
+   "text": [
+    "(324 of 551 candidate series)"
+   ],
+   "found_in": {
+    "(324 of 551 candidate series)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Methods / Reference-curve registration and capacity balance"
+    ]
+   }
   },
   {
    "id": "reg.two_cycles",
@@ -601,7 +1127,12 @@
    "key": "funnel/with_two_or_more_cycles",
    "text": [
     "Of 551 series with two or more cycles"
-   ]
+   ],
+   "found_in": {
+    "Of 551 series with two or more cycles": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.ref10",
@@ -610,7 +1141,12 @@
    "key": "funnel/with_reference_at_cycle_10_or_later_and_a_later_cycle",
    "text": [
     "332 have a reference at cycle 10 or later"
-   ]
+   ],
+   "found_in": {
+    "332 have a reference at cycle 10 or later": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.accepted",
@@ -619,7 +1155,12 @@
    "key": "funnel/usable",
    "text": [
     "273 have at least one accepted later cycle (253 cells, 128 publications, 575 later cycles"
-   ]
+   ],
+   "found_in": {
+    "273 have at least one accepted later cycle (253 cells, 128 publications, 575 later cycles": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.rejections",
@@ -628,7 +1169,12 @@
    "key": "funnel/rejection_reasons_later_cycles/no_overlap_70pct",
    "text": [
     "the overlap rule (95), the misfit threshold (69) or reached a bound of s (11)"
-   ]
+   ],
+   "found_in": {
+    "the overlap rule (95), the misfit threshold (69) or reached a bound of s (11)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.signal",
@@ -637,7 +1183,12 @@
    "key": "identifiability/signal_5pct_mV_q/1",
    "text": [
     "a median of 15 mV r.m.s."
-   ]
+   ],
+   "found_in": {
+    "a median of 15 mV r.m.s.": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.signal_low",
@@ -645,8 +1196,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "identifiability/signal_below_5mV",
    "text": [
-    "nine of 555 cycles"
-   ]
+    "only nine of 555 evaluable cycles"
+   ],
+   "found_in": {
+    "only nine of 555 evaluable cycles": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.cv",
@@ -654,8 +1210,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "identifiability/cv_rms_mV_q/both/1",
    "text": [
-    "median error of 13 mV, against 21 mV for a translation alone and 56 mV for a scaling alone"
-   ]
+    "13 mV with both parameters, 21 mV with the translation alone and 56 mV with the scaling alone"
+   ],
+   "found_in": {
+    "13 mV with both parameters, 21 mV with the translation alone and 56 mV with the scaling alone": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.parity_s",
@@ -664,7 +1225,12 @@
    "key": "fig6/s/pearson",
    "text": [
     "0.95 for the capacity scale and 0.98 for the voltage translation"
-   ]
+   ],
+   "found_in": {
+    "0.95 for the capacity scale and 0.98 for the voltage translation": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "reg.parity_mean",
@@ -673,7 +1239,12 @@
    "key": "fig6/s/mean_difference",
    "text": [
     "−0.004 and +3 mV"
-   ]
+   ],
+   "found_in": {
+    "−0.004 and +3 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.series",
@@ -681,8 +1252,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/series",
    "text": [
-    "In the 125 series from 74 publications"
-   ]
+    "Across 125 series from 74 publications"
+   ],
+   "found_in": {
+    "Across 125 series from 74 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.F_obs",
@@ -690,8 +1266,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/F_obs_q/1",
    "text": [
-    "the median observed loss is 0.23"
-   ]
+    "the median loss was 0.23"
+   ],
+   "found_in": {
+    "the median loss was 0.23": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.F_scale",
@@ -699,8 +1280,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/F_scale_q/1",
    "text": [
-    "the median contraction term is 0.22"
-   ]
+    "median contributions of 0.22 from contraction"
+   ],
+   "found_in": {
+    "median contributions of 0.22 from contraction": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.F_cut",
@@ -708,8 +1294,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/F_cut_q/1",
    "text": [
-    "the median cut-off term is 0.02"
-   ]
+    "0.02 from the cut-off term"
+   ],
+   "found_in": {
+    "0.02 from the cut-off term": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.r",
@@ -717,8 +1308,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/r_bal_q/1",
    "text": [
-    "the median remainder is −0.01"
-   ]
+    "−0.01 from the remainder"
+   ],
+   "found_in": {
+    "−0.01 from the remainder": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.share",
@@ -726,8 +1322,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "base/fade10/share_scale_q/1",
    "text": [
-    "is 97% (interquartile range 85–104%"
-   ]
+    "was 97% (interquartile range 85–104%"
+   ],
+   "found_in": {
+    "was 97% (interquartile range 85–104%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.share_ci",
@@ -735,8 +1336,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "base/fade10/share_ci_pub_boot/0",
    "text": [
-    "93–99% when publications are resampled"
-   ]
+    "publication bootstrap interval 93–99%"
+   ],
+   "found_in": {
+    "publication bootstrap interval 93–99%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.cut_share",
@@ -745,7 +1351,12 @@
    "key": "base/fade10/share_cut_q/1",
    "text": [
     "8% (4–14%)"
-   ]
+   ],
+   "found_in": {
+    "8% (4–14%)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.above1",
@@ -753,8 +1364,13 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/share_above_1",
    "text": [
-    "exceeds 100% in 43 series"
-   ]
+    "In 43 series the ratio exceeded 100%"
+   ],
+   "found_in": {
+    "In 43 series the ratio exceeded 100%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "bal.sum",
@@ -762,8 +1378,55 @@
    "source": "paper/jes_revision/results/a2_registration.json",
    "key": "balance/sum_ratio_scale",
    "text": [
-    "0.92 for the contraction and 0.10 for the cut-off"
-   ]
+    "0.92 for contraction and 0.10 for the cut-off"
+   ],
+   "found_in": {
+    "0.92 for contraction and 0.10 for the cut-off": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
+  },
+  {
+   "id": "bal.with_current",
+   "value": 0.9695575334864633,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/aggregations_of_the_share/series_with_recorded_current/median",
+   "text": [
+    "94 series with a recorded current gave a median contraction share of 97%"
+   ],
+   "found_in": {
+    "94 series with a recorded current gave a median contraction share of 97%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
+  },
+  {
+   "id": "bal.with_current_n",
+   "value": 94,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/aggregations_of_the_share/series_with_recorded_current/series",
+   "text": [
+    "94 series with a recorded current"
+   ],
+   "found_in": {
+    "94 series with a recorded current": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
+  },
+  {
+   "id": "bal.pub_weighted",
+   "value": 0.9740709352226489,
+   "source": "paper/jes_revision/results/a2_registration.json",
+   "key": "balance/aggregations_of_the_share/publication_weighted/median",
+   "text": [
+    "median across the 74 publications) also gave 97%"
+   ],
+   "found_in": {
+    "median across the 74 publications) also gave 97%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "branch.cycles",
@@ -772,7 +1435,12 @@
    "key": "charge_curves/cycling/after_cycle_10/later_cycles",
    "text": [
     "483 later cycles, 228 series, 113 publications"
-   ]
+   ],
+   "found_in": {
+    "483 later cycles, 228 series, 113 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "branch.opposite",
@@ -781,7 +1449,12 @@
    "key": "charge_curves/cycling/after_cycle_10/charge_moves_opposite_ie_polarization",
    "text": [
     "in 337 cases (90%)"
-   ]
+   ],
+   "found_in": {
+    "in 337 cases (90%)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "branch.dis",
@@ -790,7 +1463,12 @@
    "key": "charge_curves/cycling/after_cycle_10/median_discharge_voltage_loss_mV",
    "text": [
     "falls by 44 mV"
-   ]
+   ],
+   "found_in": {
+    "falls by 44 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "branch.chg",
@@ -799,7 +1477,12 @@
    "key": "charge_curves/cycling/after_cycle_10/median_charge_voltage_rise_mV",
    "text": [
     "rises by 64 mV"
-   ]
+   ],
+   "found_in": {
+    "rises by 64 mV": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Capacity-scale changes and additional voltage loss during cycling"
+    ]
+   }
   },
   {
    "id": "fade.series",
@@ -807,8 +1490,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/series",
    "text": [
-    "263 series that span at least 20 cycles (124 publications)"
-   ]
+    "263 series spanning at least 20 cycles (124 publications)"
+   ],
+   "found_in": {
+    "263 series spanning at least 20 cycles (124 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.median",
@@ -816,8 +1504,13 @@
    "source": "report/explore/explore_spandb.json",
    "key": "capacity_fade/rates_per_100_cycles/active_material_loss_q25_med_q75/1",
    "text": [
-    "Its median is 6.3% per 100 cycles"
-   ]
+    "The median loss was 6.3% per 100 cycles"
+   ],
+   "found_in": {
+    "The median loss was 6.3% per 100 cycles": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.negative",
@@ -825,8 +1518,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/axis_range_fig8/negative",
    "text": [
-    "negative in 54 series"
-   ]
+    "In 54 series the capacity scale increased"
+   ],
+   "found_in": {
+    "In 54 series the capacity scale increased": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.labels",
@@ -835,7 +1533,12 @@
    "key": "fade/series_by_label/not_reported",
    "text": [
     "no statement is given (167 series)"
-   ]
+   ],
+   "found_in": {
+    "no statement is given (167 series)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified",
@@ -844,7 +1547,12 @@
    "key": "fade/modified_vs_rest/median/0",
    "text": [
     "Modified SPAN loses 2.5% of the capacity scale per 100 cycles, against 7.9%"
-   ]
+   ],
+   "found_in": {
+    "Modified SPAN loses 2.5% of the capacity scale per 100 cycles, against 7.9%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified_p",
@@ -853,7 +1561,12 @@
    "key": "fade/modified_vs_rest/mixed_normal_scores/p",
    "text": [
     "gives p = 0.0015"
-   ]
+   ],
+   "found_in": {
+    "gives p = 0.0015": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified_adj",
@@ -862,7 +1575,26 @@
    "key": "fade/modified_vs_rest/mixed_adjusted_span_ref_polymer/p",
    "text": [
     "p = 0.0014 after adjusting"
-   ]
+   ],
+   "found_in": {
+    "p = 0.0014 after adjusting": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.modified_q",
+   "value": 0.017694849639506245,
+   "source": "report/explore/explore_spandb.json",
+   "key": "fade_predictors/screen: outcome s_loss_100, predictor doped, q_BH",
+   "text": [
+    "(q = 0.018; Table S"
+   ],
+   "found_in": {
+    "(q = 0.018; Table S": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified_pub",
@@ -871,7 +1603,12 @@
    "key": "fade/modified_vs_rest/p_mann_whitney_publication_medians",
    "text": [
     "p = 0.0055 for the medians of each publication"
-   ]
+   ],
+   "found_in": {
+    "p = 0.0055 for the medians of each publication": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified_perm",
@@ -880,7 +1617,12 @@
    "key": "fade/modified_vs_rest/p_permutation_between_publications/p",
    "text": [
     "p = 0.016 for the permutation"
-   ]
+   ],
+   "found_in": {
+    "p = 0.016 for the permutation": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.modified_diff",
@@ -889,7 +1631,12 @@
    "key": "fade/modified_vs_rest/difference_of_medians",
    "text": [
     "−5.4 percentage points per 100 cycles (−7.8 to −2.1)"
-   ]
+   ],
+   "found_in": {
+    "−5.4 percentage points per 100 cycles (−7.8 to −2.1)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.h50",
@@ -898,7 +1645,12 @@
    "key": "fade/common_horizon/50/modified/median/1",
    "text": [
     "0.7% for modified SPAN and 3.1% for the other series (63 and 141 series"
-   ]
+   ],
+   "found_in": {
+    "0.7% for modified SPAN and 3.1% for the other series (63 and 141 series": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.h100",
@@ -907,7 +1659,12 @@
    "key": "fade/common_horizon/100/modified/median/0",
    "text": [
     "2.7% against 4.7%"
-   ]
+   ],
+   "found_in": {
+    "2.7% against 4.7%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.h200",
@@ -916,7 +1673,12 @@
    "key": "fade/common_horizon/200/modified/median/1",
    "text": [
     "1.8% against 5.6%"
-   ]
+   ],
+   "found_in": {
+    "1.8% against 5.6%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.long",
@@ -925,7 +1687,12 @@
    "key": "fade/by_span/3/median_modified",
    "text": [
     "(2.5% and 2.1%)"
-   ]
+   ],
+   "found_in": {
+    "(2.5% and 2.1%)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.pairs",
@@ -933,8 +1700,41 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "pairs_modified/pairs",
    "text": [
-    "in all 11 (14 pairs; sign test over publications p = 0.001"
-   ]
+    "we identified 14 pairs that compare a reported modifier"
+   ],
+   "found_in": {
+    "we identified 14 pairs that compare a reported modifier": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.pairs_positive",
+   "value": 12,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/pairs_modified_higher_scale",
+   "text": [
+    "12 of 14 pairs favored the modified material"
+   ],
+   "found_in": {
+    "12 of 14 pairs favored the modified material": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.pairs_pub",
+   "value": 11,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/publication_medians_positive_scale",
+   "text": [
+    "positive in all 11 publications"
+   ],
+   "found_in": {
+    "positive in all 11 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.pairs_median",
@@ -942,8 +1742,55 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "pairs_modified/median_over_publications_scale_points",
    "text": [
-    "7.6 percentage points"
-   ]
+    "(median 7.6 percentage points; sign test over publications p = 0.001"
+   ],
+   "found_in": {
+    "(median 7.6 percentage points; sign test over publications p = 0.001": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.pairs_no_statement",
+   "value": 4,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/controls_by_label/not_reported",
+   "text": [
+    "In four pairs the control has no explicit statement"
+   ],
+   "found_in": {
+    "In four pairs the control has no explicit statement": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.pairs_explicit",
+   "value": 8.850739095649809,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/explicit_controls_only/median_over_publications_scale_points",
+   "text": [
+    "leaves 10 pairs in 7 publications, with positive medians in all 7 (median 8.9 percentage points; p = 0.016)"
+   ],
+   "found_in": {
+    "leaves 10 pairs in 7 publications, with positive medians in all 7 (median 8.9 percentage points; p = 0.016)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.pairs_explicit_p",
+   "value": 0.015625,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "pairs_modified/explicit_controls_only/sign_test_p_publications",
+   "text": [
+    "(median 8.9 percentage points; p = 0.016)"
+   ],
+   "found_in": {
+    "(median 8.9 percentage points; p = 0.016)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.sete",
@@ -951,8 +1798,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/Se_Te_vs_rest_unmodified/median/0",
    "text": [
-    "median of 2.9% (37 series, 19 publications)"
-   ]
+    "2.9% per 100 cycles for selenium or tellurium (37 series, 19 publications)"
+   ],
+   "found_in": {
+    "2.9% per 100 cycles for selenium or tellurium (37 series, 19 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.other",
@@ -960,8 +1812,13 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/other_modifier_vs_rest_unmodified/median/0",
    "text": [
-    "has 2.4% (37 series, 21 publications)"
-   ]
+    "2.4% for other modifiers"
+   ],
+   "found_in": {
+    "2.4% for other modifiers": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.carbonate",
@@ -969,17 +1826,83 @@
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/carbonate_vs_other/median/0",
    "text": [
-    "Carbonate cells lose 5.2% and all other cells 6.9%"
-   ]
+    "Carbonate cells lost 5.2% and cells with other reported electrolytes 6.7%"
+   ],
+   "found_in": {
+    "Carbonate cells lost 5.2% and cells with other reported electrolytes 6.7%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.carbonate_other",
+   "value": 6.724068253415809,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other/median/1",
+   "text": [
+    "Carbonate cells lost 5.2% and cells with other reported electrolytes 6.7%"
+   ],
+   "found_in": {
+    "Carbonate cells lost 5.2% and cells with other reported electrolytes 6.7%": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.carbonate_n",
+   "value": 125,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other/n/1",
+   "text": [
+    "(135 and 125 series; 76 and 63 publications)"
+   ],
+   "found_in": {
+    "(135 and 125 series; 76 and 63 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.carbonate_diff",
-   "value": -1.7002446959237387,
+   "value": -1.5259582238774536,
    "source": "paper/jes_revision/results/a3_statistics.json",
    "key": "fade/carbonate_vs_other/difference_of_medians",
    "text": [
-    "−1.7 percentage points (−6.0 to +3.3; p = 0.31"
-   ]
+    "−1.5 percentage points (−5.9 to +3.3; p = 0.38"
+   ],
+   "found_in": {
+    "−1.5 percentage points (−5.9 to +3.3; p = 0.38": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.carbonate_p",
+   "value": 0.37539782568769975,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other/p_mann_whitney_publication_medians",
+   "text": [
+    "p = 0.38 for publication medians"
+   ],
+   "found_in": {
+    "p = 0.38 for publication medians": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.carbonate_unknown",
+   "value": 6.898354725462094,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/carbonate_vs_other_including_unknown_class/median/1",
+   "text": [
+    "gives 6.9% (p = 0.31)"
+   ],
+   "found_in": {
+    "gives 6.9% (p = 0.31)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.liquids",
@@ -988,7 +1911,12 @@
    "key": "fade/carbonate_vs_other_liquids/p_mann_whitney_publication_medians",
    "text": [
     "5.2% and 5.4% (p = 0.76)"
-   ]
+   ],
+   "found_in": {
+    "5.2% and 5.4% (p = 0.76)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.polymer",
@@ -997,7 +1925,26 @@
    "key": "fade/polymer_solid_vs_rest/median/0",
    "text": [
     "(9.7%; 18 series, 10 publications)"
-   ]
+   ],
+   "found_in": {
+    "(9.7%; 18 series, 10 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
+  },
+  {
+   "id": "fade.polymer_p",
+   "value": 0.3331667083229193,
+   "source": "paper/jes_revision/results/a3_statistics.json",
+   "key": "fade/polymer_solid_vs_rest/p_permutation_between_publications/p",
+   "text": [
+    "p = 0.33 for the permutation"
+   ],
+   "found_in": {
+    "p = 0.33 for the permutation": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "fade.subset",
@@ -1006,7 +1953,12 @@
    "key": "network_series/active_sulfur_loss_per_100/median_carbonate",
    "text": [
     "carbonate cells lost 1.0% and the others 5.4% per 100 cycles (p = 0.007 by series)"
-   ]
+   ],
+   "found_in": {
+    "carbonate cells lost 1.0% and the others 5.4% per 100 cycles (p = 0.007 by series)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Material and electrolyte associations"
+    ]
+   }
   },
   {
    "id": "early.remainder",
@@ -1015,7 +1967,12 @@
    "key": "capacity_fade/first_cycles/capacity_balance_residual_q25_med_q75/1",
    "text": [
     "median remainder −0.10"
-   ]
+   ],
+   "found_in": {
+    "median remainder −0.10": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "first.cells",
@@ -1024,7 +1981,12 @@
    "key": "first_cycle/cells_with_ratio",
    "text": [
     "For 315 cells from 152 publications"
-   ]
+   ],
+   "found_in": {
+    "For 315 cells from 152 publications": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "first.ratio",
@@ -1033,7 +1995,12 @@
    "key": "first_cycle/ratio_q/1",
    "text": [
     "1.32 times the capacity of the later cycle (interquartile range 1.24–1.47)"
-   ]
+   ],
+   "found_in": {
+    "1.32 times the capacity of the later cycle (interquartile range 1.24–1.47)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "first.q1",
@@ -1042,7 +2009,12 @@
    "key": "first_cycle/reported_per_g_sulfur_only/q1_per_gS_q/1",
    "text": [
     "median of 1,795 mAh g_S⁻¹"
-   ]
+   ],
+   "found_in": {
+    "median of 1,795 mAh g_S⁻¹": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "first.share",
@@ -1051,7 +2023,12 @@
    "key": "first_cycle/reported_per_g_sulfur_only/share_above_1675",
    "text": [
     "in 65% of the cells"
-   ]
+   ],
+   "found_in": {
+    "in 65% of the cells": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "first.lino3",
@@ -1060,7 +2037,12 @@
    "key": "first_cycle/dilute_ether_by_LiNO3/True/ratio_median",
    "text": [
     "1.81 with LiNO₃ (38 cells, 18 publications) and 1.27 without (15 cells, 10 publications)"
-   ]
+   ],
+   "found_in": {
+    "1.81 with LiNO₃ (38 cells, 18 publications) and 1.27 without (15 cells, 10 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "hyst.cells",
@@ -1069,7 +2051,12 @@
    "key": "unique_cells",
    "text": [
     "(96 cells, 53 publications)"
-   ]
+   ],
+   "found_in": {
+    "(96 cells, 53 publications)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "hyst.gap",
@@ -1078,7 +2065,12 @@
    "key": "gap_slowest_current_V_q/1",
    "text": [
     "0.37 V at the slowest current (interquartile range 0.28–0.46 V)"
-   ]
+   ],
+   "found_in": {
+    "0.37 V at the slowest current (interquartile range 0.28–0.46 V)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   },
   {
    "id": "hyst.intercept",
@@ -1087,7 +2079,12 @@
    "key": "gap_zero_current_V_q/1",
    "text": [
     "gives 0.32 V (0.28–0.38 V; 57 cells)"
-   ]
+   ],
+   "found_in": {
+    "gives 0.32 V (0.28–0.38 V; 57 cells)": [
+     "Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration / Results and Discussion / Limits of the interpretation: early cycles, hysteresis and cell-level degradation"
+    ]
+   }
   }
  ],
  "checked_against": "manuscript.md",

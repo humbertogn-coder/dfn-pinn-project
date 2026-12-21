@@ -64,7 +64,8 @@ def build(src, dst, prefix="", tnum=None):
                 order.append(k)
     num = {k: i + 1 for i, k in enumerate(order)}
     text = CITE.sub(lambda m: "[" + prefix + ranges([num[k] for k in m.group(1).replace("@", "").split(";") if k]) + "]", text)
-    reflist = "\n".join(f"{prefix}{num[k]}. {REFS[k]['text']}" for k in order)
+    # "1." lines form a numbered list; "S1." lines are not a list marker, so each needs its own paragraph
+    reflist = ("\n\n" if prefix else "\n").join(f"{prefix}{num[k]}. {REFS[k]['text']}" for k in order)
     text = text.replace("{{REFERENCES}}", reflist).replace("{{DATE}}", datetime.date.today().isoformat())
     (HERE / dst).write_text(text)
     return order, num

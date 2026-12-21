@@ -1,5 +1,5 @@
 | Quantity | Value |
-| ------------------------------------------ | ------------------------------------------ |
+| --------------------------------- | --------------------------------- |
 | Cells with a first cycle and a cycle between 2 and 5 of the same test (publications) | 315 (152) |
 | First discharge capacity / capacity of the later cycle, median (quartiles) | 1.32 (1.24–1.47) |
 | Capacity basis of the first-cycle curves: SPAN / sulfur / not reported / S+Se / S+Te / other | 120 / 110 / 74 / 8 / 3 / 4 |

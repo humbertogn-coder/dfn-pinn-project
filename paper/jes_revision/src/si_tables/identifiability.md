@@ -1,5 +1,5 @@
 | Quantity | Value |
-| ------------------------------------------ | --------------------- |
+| --------------------------------- | ------------------------ |
 | Later cycles with a fixed support of at least 30 points | 555 of 575 |
 | |s on the fixed support − s of the standard procedure|, 95th percentile | 0.025 |
 | R.m.s. voltage change for a 5% change of s with δ re-optimized, median (quartiles) | 15.5 mV (11.9–19.9) |

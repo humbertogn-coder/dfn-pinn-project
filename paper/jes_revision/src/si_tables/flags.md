@@ -1,5 +1,5 @@
 | Flag | Cells (of 128) |
-| ------------------------------------------ | ------- |
+| --------------------------------- | -------- |
 | Misfit above 5 mV, the level of the surrogate error | 128 |
 | A parameter at a bound | 73 |
 | A poorly identified parameter | 58 |

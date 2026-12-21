@@ -1,5 +1,5 @@
 | Step | Count |
-| ------------------------------------------ | -------------- |
+| --------------------------------- | ----------------- |
 | Groups of discharge curves of one cell, test and current (nominal ambient or temperature not reported) | 718 |
 | With two or more cycles (of these, with a known current) | 551 (324) |
 | With a reference at cycle 10 or later and a later cycle | 332 |

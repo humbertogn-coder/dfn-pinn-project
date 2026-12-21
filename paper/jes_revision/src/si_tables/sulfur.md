@@ -1,5 +1,5 @@
 | Model | Slope of V_mid (mV per wt % of sulfur) | Sample |
-| ------------------------------------------ | -------------------------------- | ------------------------------------------ |
+| --------------------------------- | --------------------------------- | --------------------------------- |
 | Random intercept per publication | +3.9 (+2.2 to +5.6); p < 0.001 | 246 cells, 113 publications |
 | Between publications (publication mean of the sulfur content) | +4.2 (+2.2 to +6.1); p < 0.001 | 113 publications |
 | Within publications (deviation from the publication mean) | +3.0 (−0.6 to +6.6); p = 0.10 | 72 cells in 26 publications with two or more sulfur contents |

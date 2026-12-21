@@ -3,8 +3,10 @@
 - material label with an explicit "not reported" class (audit item C10);
 - modified against unmodified SPAN: one primary publication-aware test, secondary tests, overlap of publications,
   common cycle horizon, strata of test length (C09, C17);
-- matched pairs inside publications, with their aggregation (C11);
-- electrolyte classes with interval of the difference;
+- matched pairs inside publications, with their aggregation (C11); every member of a pair carries the three-class
+  label of its material, so the contrast can be restricted to controls that are stated to be unmodified;
+- electrolyte classes with interval of the difference; series without a reported electrolyte are left out of the class
+  contrasts (they are kept in a sensitivity entry "..._including_unknown_class");
 - sulfur content and midpoint potential with group-mean centring (within- and between-publication slopes);
 - first cycle restricted to curves reported per mass of sulfur (C16);
 - signed table of the electrolyte pairs of the rate fits (C08).
@@ -128,7 +130,7 @@ def fade(T, meta, K):
         d["modified"] = d.label3.isin(["Se", "Te", "other"]); d["carb"] = d["class"] == "carbonate"
         if d.modified.sum() >= 5:
             out["common_horizon"][str(h)] = {"modified": compare(d, "modified", col, n_boot=2000, n_perm=4000),
-                                             "carbonate": compare(d, "carb", col, n_boot=2000, n_perm=4000)}
+                                             "carbonate": compare(d[d["class"] != "not reported"], "carb", col, n_boot=2000, n_perm=4000)}
     # strata of test length
     out["by_span"] = []
     for lo, hi in ((20, 60), (60, 150), (150, 400), (400, 5000)):
@@ -136,13 +138,17 @@ def fade(T, meta, K):
         out["by_span"].append({"span": [lo, hi], "n": int(len(d)), "median_all": float(d.s_loss_100.median()),
                                "n_modified": int(d.modified.sum()), "median_modified": float(d[d.modified].s_loss_100.median()) if d.modified.sum() else None,
                                "median_unmodified": float(d[~d.modified].s_loss_100.median())})
-    # electrolyte classes
-    out["carbonate_vs_other"] = compare(g, "carb", "s_loss_100")
-    liq = g[g["class"] != "polymer / solid"]
-    liq = liq[liq["class"] != "not reported"]
+    # electrolyte classes: contrasts between known classes (the series without a reported electrolyte are left out)
+    gk = g[g["class"] != "not reported"]
+    out["series_without_reported_electrolyte"] = {"series": int((g["class"] == "not reported").sum()),
+                                                  "publications": int(g[g["class"] == "not reported"].paper.nunique())}
+    out["carbonate_vs_other"] = compare(gk, "carb", "s_loss_100")
+    out["carbonate_vs_other_including_unknown_class"] = compare(g, "carb", "s_loss_100")
+    liq = gk[gk["class"] != "polymer / solid"]
     out["carbonate_vs_other_liquids"] = compare(liq, "carb", "s_loss_100", n_boot=2000, n_perm=4000)
-    ps = g.assign(f=g["class"] == "polymer / solid")
-    out["polymer_solid_vs_rest"] = compare(ps, "f", "s_loss_100", n_boot=2000, n_perm=4000)
+    out["polymer_solid_vs_rest"] = compare(gk.assign(f=gk["class"] == "polymer / solid"), "f", "s_loss_100", n_boot=2000, n_perm=4000)
+    out["polymer_solid_vs_rest_including_unknown_class"] = compare(g.assign(f=g["class"] == "polymer / solid"), "f", "s_loss_100",
+                                                                   n_boot=2000, n_perm=4000)
     out["class_table"] = {c: {"n": int(len(d)), "publications": int(d.paper.nunique()), "s_loss_100": q3(d.s_loss_100),
                               "q_loss_100": float(d.q_loss_100.median()), "dV_100": float(d.dV_100.median()), "span": float(d.span.median())}
                           for c, d in g.groupby("class")}
@@ -153,27 +159,60 @@ def fade(T, meta, K):
     return out
 
 
-def pairs_modified():
+def pairs_modified(T):
+    """Pairs of a modified SPAN and a control cycled in the same electrolyte of one publication (pairs of kind 'material'
+    of report/explore/explore_spandb.py: same current within |ln(ia/ib)| <= 0.11 or both currents missing, same
+    reference cycle, separator, anode, temperature and format; the mass basis of each member is recorded, and a doped
+    material may be reported per gram of S+Se or S+Te while its control is reported per gram of S).  Each member carries the label3 of its
+    material; a control is either stated to be unmodified or has no statement.  Differences are modified minus control
+    at the last common cycle."""
+    mats = T["materials"].set_index("material_id").to_dict("index")
+    lab = {mid: label3(m) for mid, m in mats.items()}
     P = pd.read_csv(ROOT / "report" / "explore" / "tables" / "cycling_pairs_within_paper.csv")
-    m = P[P.kind == "material"]
-    dop = m[(m.dopant_better != "none") != (m.dopant_worse != "none")].copy()
-    sgn = np.where(dop.dopant_better != "none", 1.0, -1.0)
+    m = P[P.kind == "material"].copy()
+    for side in ("better", "worse"):
+        m["label_" + side] = m["material_" + side].map(lab).fillna("not_reported")
+    mod_b, mod_w = m.label_better.isin(["Se", "Te", "other"]), m.label_worse.isin(["Se", "Te", "other"])
+    # the same classification as the dopant of analyze_spandb used before
+    assert ((m.dopant_better != "none") == mod_b).all() and ((m.dopant_worse != "none") == mod_w).all()
+    dop = m[mod_b != mod_w].copy()
+    sgn = np.where(mod_b[dop.index], 1.0, -1.0)
+    pick = lambda a, b: np.where(sgn > 0, dop[a], dop[b])         # noqa: E731
     dop["d_capacity"] = dop.gap_capacity * sgn; dop["d_scale"] = dop.gap_material * sgn; dop["d_voltage_mV"] = dop.gap_voltage_mV * sgn
-    dop["modifier"] = np.where(dop.dopant_better != "none", dop.dopant_better, dop.dopant_worse)
-    dop["modified_cell"] = np.where(dop.dopant_better != "none", dop.better, dop.worse)
-    dop["unmodified_cell"] = np.where(dop.dopant_better != "none", dop.worse, dop.better)
-    pp = dop.groupby("paper")[["d_capacity", "d_scale", "d_voltage_mV"]].median()
-    out = {"pairs": int(len(dop)), "publications": int(len(pp)),
-           "pairs_modified_higher_scale": int((dop.d_scale > 0).sum()), "pairs_modified_higher_capacity": int((dop.d_capacity > 0).sum()),
-           "publication_medians_positive_scale": int((pp.d_scale > 0).sum()),
-           "median_over_publications_scale_points": float(100 * pp.d_scale.median()),
-           "median_over_publications_capacity_points": float(100 * pp.d_capacity.median()),
-           "median_over_pairs_scale_points": float(100 * dop.d_scale.median()),
-           "median_over_pairs_capacity_points": float(100 * dop.d_capacity.median()),
-           "sign_test_p_publications": float(stats.binomtest(int((pp.d_scale > 0).sum()), len(pp)).pvalue),
-           "voltage_sign_test_p": float(stats.binomtest(int((pp.d_voltage_mV > 0).sum()), len(pp)).pvalue),
-           "modifiers": dop.groupby("paper").modifier.first().value_counts().to_dict(),
-           "rows": dop[["paper", "modified_cell", "unmodified_cell", "modifier", "cycle", "d_capacity", "d_scale", "d_voltage_mV"]].to_dict("records")}
+    dop["modifier"] = pick("label_better", "label_worse")
+    dop["modified_cell"], dop["control_cell"] = pick("better", "worse"), pick("worse", "better")
+    dop["control_label"] = pick("label_worse", "label_better")
+    dop["modified_series"], dop["control_series"] = pick("series_better", "series_worse"), pick("series_worse", "series_better")
+    dop["modified_test"], dop["control_test"] = pick("test_better", "test_worse"), pick("test_worse", "test_better")
+    dop["i_mA_g_modified"], dop["i_mA_g_control"] = pick("i_mA_g_better", "i_mA_g_worse"), pick("i_mA_g_worse", "i_mA_g_better")
+    if dop.duplicated(["modified_series", "control_series"]).any():
+        raise ValueError("a pair of series occurs twice")
+
+    def summary(d):
+        pp = d.groupby("paper")[["d_capacity", "d_scale", "d_voltage_mV"]].median()
+        k = int((pp.d_scale > 0).sum())
+        return {"pairs": int(len(d)), "publications": int(len(pp)),
+                "pairs_modified_higher_scale": int((d.d_scale > 0).sum()), "pairs_modified_higher_capacity": int((d.d_capacity > 0).sum()),
+                "publication_medians_positive_scale": k,
+                "median_over_publications_scale_points": float(100 * pp.d_scale.median()),
+                "median_over_publications_capacity_points": float(100 * pp.d_capacity.median()),
+                "median_over_pairs_scale_points": float(100 * d.d_scale.median()),
+                "median_over_pairs_capacity_points": float(100 * d.d_capacity.median()),
+                "sign_test_p_publications": float(stats.binomtest(k, len(pp)).pvalue),
+                "voltage_sign_test_p": float(stats.binomtest(int((pp.d_voltage_mV > 0).sum()), len(pp)).pvalue)}
+
+    out = summary(dop)
+    out["orientation"] = "modified minus control, last common cycle"
+    out["controls_by_label"] = dop.control_label.value_counts().to_dict()
+    out["pairs_with_both_currents_missing"] = int(dop.i_mA_g_modified.isna().sum())
+    out["modifiers"] = dop.groupby("paper").modifier.first().value_counts().to_dict()
+    out["explicit_controls_only"] = summary(dop[dop.control_label == "unmodified_stated"])
+    out["explicit_controls_only"]["publications_left_out"] = sorted(set(dop.paper) - set(dop[dop.control_label == "unmodified_stated"].paper))
+    dop["basis_modified"], dop["basis_control"] = pick("basis_better", "basis_worse"), pick("basis_worse", "basis_better")
+    out["pairs_with_different_mass_basis"] = int((dop.basis_modified != dop.basis_control).sum())
+    out["rows"] = dop[["paper", "modified_cell", "control_cell", "control_label", "modifier", "modified_test", "control_test",
+                       "i_mA_g_modified", "i_mA_g_control", "basis_modified", "basis_control", "ref_cycle", "cycle", "d_capacity",
+                       "d_scale", "d_voltage_mV"]].to_dict("records")
     other = {}
     for kind in ("electrolyte", "additive", "material"):
         d = P[P.kind == kind]
@@ -287,7 +326,7 @@ def main():
     meta = C.cell_meta(SP, T)
     K_all = C.curves(SP, T)
     K = [k for k in K_all if k["room_T"]]
-    res = {"fade": fade(T, meta, K), "pairs_modified": pairs_modified(), "sulfur_content": sulfur_content(),
+    res = {"fade": fade(T, meta, K), "pairs_modified": pairs_modified(T), "sulfur_content": sulfur_content(),
            "first_cycle": first_cycle(T, K_all), "z_pairs": z_pairs(),
            "screen_48_tests": EXP["fade_predictors"]["screen"]}
     C.jdump(res, OUT / "a3_statistics.json")

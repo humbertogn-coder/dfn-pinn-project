@@ -9,7 +9,7 @@ retention()      capacity retention after N cycles as REPORTED in the papers (sc
 import json
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
 import pandas as pd
@@ -18,6 +18,26 @@ from common import ROOT, num
 
 OUTLIER_Q = 0.67          # same rule as scripts/lispan_spandb_cycles.py
 ONE_C_S = 1303.8          # mA per g of model sulfur at 1 C (w_S = 1)
+
+
+def series_labels(keys):
+    """Label of every (cell, test, current, basis) group of curves: 'test@current'.  The mass basis is appended
+    ('#basis') only when the same cell, test and current occur with more than one basis, so (cell, label) is always
+    unique while the labels of earlier outputs stay unchanged."""
+    n = Counter(k[:3] for k in keys)
+    return {k: f"{k[1]}@{k[2]}" + (f"#{k[3]}" if n[k[:3]] > 1 else "") for k in keys}
+
+
+def series_id(cell, test, i, basis):
+    """Stable identifier of a series: cell, test, current (rounded to 1e-6 mA/g) and mass basis."""
+    return f"{cell}|{test}|{i}|{basis}"
+
+
+def check_unique(long, cols=("series_id", "cycle")):
+    """Every (series, cycle) must occur once in a long table; joins on series_id rely on it."""
+    if len(long) and long.duplicated(list(cols)).any():
+        dup = long[long.duplicated(list(cols), keep=False)][list(cols)].head()
+        raise ValueError(f"duplicate {cols} in the long table:\n{dup}")
 
 
 def slope_per_100(cyc, y, min_span=20):
@@ -113,7 +133,9 @@ def free_series(K, meta, direction="discharge", min_span=20, types=("cycling",))
         if cur is None or (cur["qc"] != "ok" and k["qc"] == "ok"):
             grp[key][k["cycle"]] = k
     out, long = [], []
+    labels = series_labels(list(grp))
     for (cell, test, i, basis), d in grp.items():
+        label, sid = labels[(cell, test, i, basis)], series_id(cell, test, i, basis)
         cyc = sorted(c for c in d if c >= 2)
         if len(cyc) < 2 or cell not in meta.index:
             continue
@@ -129,6 +151,7 @@ def free_series(K, meta, direction="discharge", min_span=20, types=("cycling",))
         m = meta.loc[cell]
         g_s = d[ref]["g_s_per_g_basis"]
         rec = {"cell": cell, "paper": m["paper"], "class": m["class"], "test": test, "i_mA_g": i, "basis": basis,
+               "series": label, "series_id": sid,
                "i_per_gS": (i / g_s) if (i and g_s) else np.nan,
                "q_ref_per_gS": (qe[ref] / g_s) if g_s else np.nan,
                "ref_cycle": ref, "last_cycle": cyc[-1], "span": cyc[-1] - ref, "n_cycles": len(cyc),
@@ -147,9 +170,11 @@ def free_series(K, meta, direction="discharge", min_span=20, types=("cycling",))
             rec[k] = m[k]
         out.append(rec)
         for c, qi, dvi in zip(cyc, q, dv):
-            long.append({"cell": cell, "paper": m["paper"], "class": m["class"], "series": f"{test}@{i}", "cycle": c,
-                         "dn": c - ref, "q_rel": qi, "dV": dvi})
-    return pd.DataFrame(out), pd.DataFrame(long)
+            long.append({"cell": cell, "paper": m["paper"], "class": m["class"], "series": label, "series_id": sid,
+                         "test": test, "i_mA_g": i, "basis": basis, "cycle": c, "dn": c - ref, "q_rel": qi, "dV": dvi})
+    L = pd.DataFrame(long)
+    check_unique(L)
+    return pd.DataFrame(out), L
 
 
 # ------------------------------------------------------------------ reported retention
@@ -249,9 +274,11 @@ def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), re
         if cur is None or (cur["qc"] != "ok" and k["qc"] == "ok"):
             grp[key][k["cycle"]] = k
     out, long = [], []
+    labels = series_labels(list(grp))
     for (cell, test, i, basis), d in grp.items():
         if cell not in meta.index:
             continue
+        label, sid = labels[(cell, test, i, basis)], series_id(cell, test, i, basis)
         qe = {c: float(np.max(d[c]["q"])) for c in d}
         cyc = sorted(c for c in d if c >= ref_min_cycle)
         cyc = [c for c in cyc if not any(qe[c] < OUTLIER_Q * qe[c2] for c2 in cyc if c2 > c)]
@@ -271,6 +298,7 @@ def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), re
             rows.append({"cycle": c, "s": g["s"], "dV": g["dV_mV"], "rms": g["rms_mV"], "q_rel": qe[c] / qe[ref],
                          "x_delta": g["x_delta"]})
         rec = {"cell": cell, "paper": m["paper"], "class": m["class"], "test": test, "i_mA_g": i, "basis": basis,
+               "series": label, "series_id": sid,
                "i_per_gS": (i / g_s) if (i and g_s) else np.nan, "q_ref_per_gS": (qe[ref] / g_s) if g_s else np.nan,
                "ref_cycle": ref, "n_good": len(rows), "n_bad": n_bad, "usable": len(rows) >= 2,
                "ref_partial": bool(float(np.min(kr["q"])) > 0.15 * qe[ref])}
@@ -288,8 +316,11 @@ def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), re
                 rec[f"q_loss_at{h}"] = 100.0 * (1.0 - at_horizon(cy, q, ref, h))
                 rec[f"dV_at{h}"] = at_horizon(cy, dv, ref, h)
             for r in rows:
-                long.append({"cell": cell, "paper": m["paper"], "class": m["class"], "series": f"{test}@{i}", "cycle": r["cycle"],
+                long.append({"cell": cell, "paper": m["paper"], "class": m["class"], "series": label, "series_id": sid,
+                             "test": test, "i_mA_g": i, "basis": basis, "cycle": r["cycle"],
                              "dn": r["cycle"] - ref, "s": r["s"], "dV": r["dV"], "q_rel": r["q_rel"], "rms": r["rms"],
                              "x_delta": r["x_delta"], "ref_cycle": ref})
         out.append(rec)
-    return pd.DataFrame(out), pd.DataFrame(long)
+    L = pd.DataFrame(long)
+    check_unique(L)
+    return pd.DataFrame(out), L

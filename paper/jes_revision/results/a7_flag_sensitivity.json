@@ -1,0 +1,309 @@
+{
+ "cells_meeting_all_criteria": 54,
+ "flag_counts_in_these_cells": {
+  "Z_CC_zero": 14,
+  "beyond_window": 4,
+  "box_edge": 18,
+  "correlated": 14,
+  "misfit": 54,
+  "non_unique": 12,
+  "poorly_identified": 14,
+  "rate_edge": 1,
+  "transport_load": 2
+ },
+ "cells_by_selection": {
+  "all": 54,
+  "without_poorly_identified_or_box_edge": 32,
+  "without_any_flag_except_misfit": 20
+ },
+ "note": "'misfit' fires above 5 mV in every fit and is not a selection criterion",
+ "fig4a_resistance_vs_charge_branch": {
+  "all_fitted": {
+   "all": {
+    "cells": 55,
+    "publications": 33,
+    "spearman": 0.5777777777777778,
+    "p": 3.858978990929678e-06,
+    "spearman_ci95_publication_bootstrap": [
+     0.29651778041741167,
+     0.7896686859693732
+    ]
+   },
+   "without_poorly_identified_or_box_edge": {
+    "cells": 30,
+    "publications": 20,
+    "spearman": 0.5586206896551724,
+    "p": 0.001334726825542172,
+    "spearman_ci95_publication_bootstrap": [
+     0.16144555754182227,
+     0.8665531370157221
+    ]
+   },
+   "without_any_flag_except_misfit": {
+    "cells": 18,
+    "publications": 14,
+    "spearman": 0.6800825593395253,
+    "p": 0.0018996026438905017,
+    "spearman_ci95_publication_bootstrap": [
+     0.2765944313107434,
+     0.9277660519431835
+    ]
+   }
+  },
+  "calibration_compatible": {
+   "all": {
+    "cells": 45,
+    "publications": 27,
+    "spearman": 0.7084321475625822,
+    "p": 5.20013923826523e-08,
+    "spearman_ci95_publication_bootstrap": [
+     0.4623253295289258,
+     0.8636963124883916
+    ]
+   },
+   "without_poorly_identified_or_box_edge": {
+    "cells": 29,
+    "publications": 20,
+    "spearman": 0.6206896551724137,
+    "p": 0.0003275893249518161,
+    "spearman_ci95_publication_bootstrap": [
+     0.23951892850061754,
+     0.874087428655861
+    ]
+   },
+   "without_any_flag_except_misfit": {
+    "cells": 17,
+    "publications": 14,
+    "spearman": 0.7450980392156863,
+    "p": 0.0005987151981012145,
+    "spearman_ci95_publication_bootstrap": [
+     0.3680509614336083,
+     0.9277660519431835
+    ]
+   }
+  },
+  "all_criteria": {
+   "all": {
+    "cells": 27,
+    "publications": 19,
+    "spearman": 0.7893772893772893,
+    "p": 9.877829775285527e-07,
+    "spearman_ci95_publication_bootstrap": [
+     0.5940616309409875,
+     0.9207299765646184
+    ]
+   },
+   "without_poorly_identified_or_box_edge": {
+    "cells": 23,
+    "publications": 17,
+    "spearman": 0.7707509881422924,
+    "p": 1.6807458596027737e-05,
+    "spearman_ci95_publication_bootstrap": [
+     0.4758327916900644,
+     0.9392688371919239
+    ]
+   },
+   "without_any_flag_except_misfit": {
+    "cells": 16,
+    "publications": 14,
+    "spearman": 0.7647058823529411,
+    "p": 0.0005596762943567444,
+    "spearman_ci95_publication_bootstrap": [
+     0.3893404164036477,
+     0.9430372484990381
+    ]
+   }
+  }
+ },
+ "fig4b_electrolyte_pairs": {
+  "all": {
+   "pairs": 16,
+   "publications": 11,
+   "abs_z_above_2": 13,
+   "with_charge_slope": 10,
+   "same_sign_as_charge_slope": 9,
+   "pairs_kept": [
+    "2017_Li_c7ta00040e_C1 / 2017_Li_c7ta00040e_C3",
+    "2017_Li_c7ta00040e_C2 / 2017_Li_c7ta00040e_C4",
+    "2018_Chen_06093_C1 / 2018_Chen_06093_C2",
+    "2018_Chen_06093_C1 / 2018_Chen_06093_C4",
+    "2018_Chen_06093_C2 / 2018_Chen_06093_C4",
+    "2018_Li_02004_C1 / 2018_Li_02004_C8",
+    "2019_Chen_088186_C1 / 2019_Chen_088186_C2",
+    "2020_Chen_12066_C1 / 2020_Chen_12066_C2",
+    "2022_Liu_202207155_C1 / 2022_Liu_202207155_C2",
+    "2023_Guo_108622_C1 / 2023_Guo_108622_C4",
+    "2023_Wu_3c00815_C1 / 2023_Wu_3c00815_C2",
+    "2024_Chen_202422791_C1 / 2024_Chen_202422791_C2",
+    "2024_Liu_202416731_C2 / 2024_Liu_202416731_C3",
+    "2024_Qin_4c00859_C1 / 2024_Qin_4c00859_C2",
+    "2024_Qin_4c00859_C1 / 2024_Qin_4c00859_C3",
+    "2024_Qin_4c00859_C2 / 2024_Qin_4c00859_C3"
+   ]
+  },
+  "without_poorly_identified_or_box_edge": {
+   "pairs": 7,
+   "publications": 5,
+   "abs_z_above_2": 6,
+   "with_charge_slope": 6,
+   "same_sign_as_charge_slope": 5,
+   "pairs_kept": [
+    "2018_Chen_06093_C2 / 2018_Chen_06093_C4",
+    "2019_Chen_088186_C1 / 2019_Chen_088186_C2",
+    "2024_Chen_202422791_C1 / 2024_Chen_202422791_C2",
+    "2024_Liu_202416731_C2 / 2024_Liu_202416731_C3",
+    "2024_Qin_4c00859_C1 / 2024_Qin_4c00859_C2",
+    "2024_Qin_4c00859_C1 / 2024_Qin_4c00859_C3",
+    "2024_Qin_4c00859_C2 / 2024_Qin_4c00859_C3"
+   ]
+  },
+  "without_any_flag_except_misfit": {
+   "pairs": 2,
+   "publications": 2,
+   "abs_z_above_2": 2,
+   "with_charge_slope": 2,
+   "same_sign_as_charge_slope": 2,
+   "pairs_kept": [
+    "2018_Chen_06093_C2 / 2018_Chen_06093_C4",
+    "2024_Chen_202422791_C1 / 2024_Chen_202422791_C2"
+   ]
+  }
+ },
+ "fig5b_class_effects": {
+  "U0_1_mV": {
+   "all": {
+    "cells": 49,
+    "publications": 33,
+    "cells_by_class": {
+     "carbonate": 26,
+     "ether (dilute)": 14,
+     "LHCE": 6,
+     "other liquid": 3
+    },
+    "effects_vs_carbonate": {
+     "LHCE": [
+      24.85738215986074,
+      -25.938399518891607,
+      75.6531638386131,
+      0.3374950865039005
+     ],
+     "ether (dilute)": [
+      46.90259083178349,
+      14.24855858953076,
+      79.55662307403622,
+      0.0048748014046384154
+     ],
+     "other liquid": [
+      9.508661968062444,
+      -62.72123138860336,
+      81.73855532472824,
+      0.7963927763945031
+     ]
+    }
+   },
+   "without_poorly_identified_or_box_edge": {
+    "cells": 29,
+    "publications": 23,
+    "cells_by_class": {
+     "carbonate": 17,
+     "ether (dilute)": 7,
+     "LHCE": 5
+    },
+    "effects_vs_carbonate": {
+     "LHCE": [
+      24.469470895703225,
+      -8.90083768636837,
+      57.83977947777482,
+      0.15066564903989127
+     ],
+     "ether (dilute)": [
+      30.2706858497252,
+      2.5996495838933704,
+      57.94172211555703,
+      0.03202491793981224
+     ]
+    }
+   },
+   "without_any_flag_except_misfit": {
+    "cells": 15,
+    "publications": 14,
+    "cells_by_class": {
+     "carbonate": 11,
+     "ether (dilute)": 4
+    },
+    "effects_vs_carbonate": {
+     "ether (dilute)": [
+      21.318884908365956,
+      -33.025322564402074,
+      75.66309238113399,
+      0.441963760735802
+     ]
+    }
+   }
+  },
+  "Z_cell_ohm_cm2": {
+   "all": {
+    "cells": 34,
+    "publications": 23,
+    "cells_by_class": {
+     "carbonate": 18,
+     "ether (dilute)": 10,
+     "LHCE": 6
+    },
+    "effects_vs_carbonate": {
+     "LHCE": [
+      67.04575017707957,
+      -5.732797443809545,
+      139.82429779796868,
+      0.0709844723803233
+     ],
+     "ether (dilute)": [
+      46.49593007031068,
+      -14.849243923933194,
+      107.84110406455454,
+      0.13740239498139287
+     ]
+    }
+   },
+   "without_poorly_identified_or_box_edge": {
+    "cells": 24,
+    "publications": 19,
+    "cells_by_class": {
+     "carbonate": 14,
+     "ether (dilute)": 5,
+     "LHCE": 5
+    },
+    "effects_vs_carbonate": {
+     "LHCE": [
+      58.47266795386361,
+      -13.329548887422241,
+      130.27488479514946,
+      0.11046396612269256
+     ],
+     "ether (dilute)": [
+      32.0292992184343,
+      -27.997184941334403,
+      92.05578337820302,
+      0.2956489516156625
+     ]
+    }
+   },
+   "without_any_flag_except_misfit": {
+    "cells": 12,
+    "publications": 11,
+    "cells_by_class": {
+     "carbonate": 9,
+     "ether (dilute)": 3
+    },
+    "effects_vs_carbonate": {
+     "ether (dilute)": [
+      -26.08251875847478,
+      -90.06186557506683,
+      37.89682805811728,
+      0.42427863662079013
+     ]
+    }
+   }
+  }
+ }
+}

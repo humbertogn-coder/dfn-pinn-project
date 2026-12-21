@@ -1,5 +1,5 @@
 | Electrolyte class | Series (publications) | Capacity-scale loss, % per 100 cycles, median (quartiles) | Capacity loss, % per 100 cycles | Voltage translation, mV per 100 cycles | Median length (cycles) |
-| ---------------- | ---------- | ---------------------------- | --------------- | ------------------- | ----------- |
+| ------------------- | --------------- | --------------------- | ----------- | --------------- | ----------- |
 | Carbonate | 135 (76) | 5.2 (0.7 to 15.9) | 7.1 | 43 | 100 |
 | Dilute ether | 49 (27) | 6.7 (−0.6 to 24.0) | 10.6 | 42 | 90 |
 | LHCE | 32 (14) | 6.3 (2.7 to 13.3) | 8.0 | 45 | 50 |

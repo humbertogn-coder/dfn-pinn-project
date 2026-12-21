@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -53,9 +54,42 @@ def sgn(x, d=0):
     return f"{x:+.{d}f}".replace("-", "−")
 
 
-def table(name, header, body, note=""):
-    # the number of dashes sets the relative column width when the table is converted to Word
-    width = [min(42, max(6, len(str(h)) // 2, *(len(str(r[j])) for r in body))) for j, h in enumerate(header)]
+# page and font of the Word version: Letter page with 1-inch margins, 0.05-inch cell margins (make_docx.py) and 8-pt
+# table text, about 0.056 inch per character
+TEXT_WIDTH_IN, CELL_PAD_IN, CHAR_IN = 6.5, 0.10, 0.056
+
+
+def _words(text):
+    # pieces of text that a line break does not split: words, and the parts of a word after "/", "-" or "–"
+    return [t for t in re.split(r"\s+|(?<=[/\-–])", str(text)) if t]
+
+
+def column_widths(header, body, cap=30):
+    """Relative column widths, written as the number of dashes under the header (pandoc reads them when a table is
+    converted to Word). Each column is at least as wide as its longest word, header included (at most 12 characters),
+    so that no word is split across lines; the rest of the page width goes to the columns with longer text, up to
+    `cap` characters each."""
+    n = len(header)
+    avail = (TEXT_WIDTH_IN - n * CELL_PAD_IN) / CHAR_IN
+    low, natural = [], []
+    for j, h in enumerate(header):
+        cells = [str(r[j]) for r in body]
+        words = _words(h) + [w for c in cells for w in _words(c)]
+        low.append(max(3, min(12, max((len(w) for w in words), default=3))))
+        natural.append(max(low[-1], min(cap, max((len(c) for c in cells), default=0))))
+    if sum(natural) <= avail:
+        w = natural
+    elif sum(low) >= avail:
+        w = low
+    else:
+        k = (avail - sum(low)) / sum(b - a for a, b in zip(low, natural))
+        w = [a + (b - a) * k for a, b in zip(low, natural)]
+    pad = CELL_PAD_IN / CHAR_IN + 1          # cell margins plus one character for wide glyphs (−, Δ, Ω)
+    return [max(3, round(x + pad)) for x in w]
+
+
+def table(name, header, body, note="", cap=30):
+    width = column_widths(header, body, cap)
     lines = ["| " + " | ".join(header) + " |", "| " + " | ".join("-" * w for w in width) + " |"]
     lines += ["| " + " | ".join(str(c) for c in r) + " |" for r in body]
     (OUT / f"{name}.md").write_text("\n".join(lines) + ("\n\n" + note if note else "") + "\n")
@@ -258,6 +292,10 @@ def registration():
             ("Share of the scale term, F_scale / F_obs", f"{f10['share_scale_q'][1]:.3f} ({f10['share_scale_q'][0]:.3f} to {f10['share_scale_q'][2]:.3f}); interval of the median {f10['share_ci_pub_boot'][0]:.3f} to {f10['share_ci_pub_boot'][1]:.3f}"),
             ("Share of the cut-off term, F_cut / F_obs", f"{f10['share_cut_q'][1]:.3f} ({f10['share_cut_q'][0]:.3f} to {f10['share_cut_q'][2]:.3f})"),
             ("Ratio of sums, ΣF_scale / ΣF_obs and ΣF_cut / ΣF_obs", f"{b['sum_ratio_scale']:.2f} and {b['sum_ratio_cut']:.3f}"),
+            ("Share of the scale term, series with a recorded current (series; publications)",
+             f"{b['aggregations_of_the_share']['series_with_recorded_current']['median']:.3f} ({b['aggregations_of_the_share']['series_with_recorded_current']['series']}; {b['aggregations_of_the_share']['series_with_recorded_current']['publications']})"),
+            ("Share of the scale term, median of the publication medians (publications)",
+             f"{b['aggregations_of_the_share']['publication_weighted']['median']:.3f} ({b['aggregations_of_the_share']['publication_weighted']['publications']})"),
             ("Series with a share above 1 / below 0 / above 0.5", f"{b['share_above_1']} / {b['share_below_0']} / {b['share_above_0.5']}"),
             ("Series in which the shifted reference never reaches the end voltage (x = 1)", b["no_crossing_x_equal_1"]),
             ("Series with |r_bal| above 0.05", b["abs_r_bal_above_0.05"]), ("Series with δ < 0 / with s > 1", f"{b['delta_negative']} / {b['s_above_1']}"),
@@ -286,7 +324,7 @@ def registration():
                      f"{m['median'][0]:.1f} vs {m['median'][1]:.1f} ({m['n'][0]} vs {m['n'][1]}); {peq(m['p_publication_medians'])}", f"{c['median'][0]:.1f} vs {c['median'][1]:.1f}; {peq(c['p_publication_medians'])}"))
     k = A2["sensitivity"]["identifiability_screen_later_cycles"]
     table("sensitivity", ["Setting", "Accepted series (publications)", "Series with ≥ 10% fade", "Share of the scale term, median (quartiles)", "Modified vs other SPAN, % per 100 cycles (series); p", "Carbonate vs other classes, % per 100 cycles; p"], body,
-          f"p-values are Mann–Whitney tests on the medians of each publication. Keeping only later cycles whose interval of s for 5 mV noise is narrower than ±0.05 ({k['later_cycles_kept']} cycles, {k['series_kept']} series) gives a median share of {k['fade10']['share_scale_q'][1]:.3f}.")
+          f"p-values are Mann–Whitney tests on the medians of each publication. The class contrast leaves out the series without a reported electrolyte. Keeping only later cycles whose interval of s for 5 mV noise is narrower than ±0.05 ({k['later_cycles_kept']} cycles, {k['series_kept']} series) gives a median share of {k['fade10']['share_scale_q'][1]:.3f}.")
 
 
 def stress():
@@ -311,9 +349,9 @@ def stress():
     table("stress", ["Change imposed on the simulated cell or curve", "Imposed scale", "s", "δ (mV)", "Misfit (mV)", "F_obs", "F_cut", "r_bal"], body,
           "Each row gives the range over two cathodes (67 µm and 140 µm, f = 3), two sets of reaction parameters and two currents (0.5 and 1 C). *Aged case: inactive fraction 0.25 and series resistance 50 Ω cm². Rows with noise give the range of the means over 40 draws; the standard deviations of s are 0.002, 0.005 and 0.009 for 2, 5 and 10 mV.")
     c = A4["convergence"]
-    body = [(f"{x['geo']['L_cat_um']:.0f} µm, f = {x['geo']['f']:g}, {x['rate']:g} C", f"{x['20x10']['rms_vs_80x40_mV']:.2f}", f"{x['40x20']['rms_vs_80x40_mV']:.2f}", f"{x['20x10_rtol1e-8']['rms_vs_80x40_mV']:.2f}",
+    body = [(f"{x['geo']['L_cat_um']:.0f} µm, f = {x['geo']['f']:g}, {x['rate']:g} C", f"{x['theta_A_m']:.2g}", f"{x['20x10']['rms_vs_80x40_mV']:.2f}", f"{x['40x20']['rms_vs_80x40_mV']:.2f}", f"{x['20x10_rtol1e-8']['rms_vs_80x40_mV']:.2f}",
              f"{100 * abs(x['20x10']['Q_end'] / x['80x40']['Q_end'] - 1):.3f}%", f"{x['20x10']['wall_s']:.1f} s") for x in c]
-    table("mesh", ["Case", "20 × 10 volumes (mV)", "40 × 20 volumes (mV)", "20 × 10, tolerance 10⁻⁸ (mV)", "End capacity, 20 × 10 against 80 × 40", "Wall time, 20 × 10"], body,
+    table("mesh", ["Case", "Θ (A m⁻¹)", "20 × 10 volumes (mV)", "40 × 20 volumes (mV)", "20 × 10, tolerance 10⁻⁸ (mV)", "End capacity, 20 × 10 against 80 × 40", "Wall time, 20 × 10"], body,
           "R.m.s. voltage difference from the solution with 80 cathode and 40 separator volumes, outside the last 5% of the discharge.")
 
 
@@ -329,7 +367,10 @@ def fade():
             row("Modifier not reported vs stated unmodified", "not_reported_vs_stated_unmodified"), row("Se or Te vs all other unmodified", "Se_Te_vs_rest_unmodified"),
             row("Other modifier vs all other unmodified", "other_modifier_vs_rest_unmodified"), row("Se or Te vs other modifier", "Se_Te_vs_other_modifier"),
             row("Modified vs all other series (capacity loss)", "modified_vs_rest_capacity_loss"), row("Modified vs all other series (voltage translation, mV per 100 cycles)", "modified_vs_rest_voltage_translation"),
-            row("Carbonate vs all other classes", "carbonate_vs_other"), row("Carbonate vs other liquids", "carbonate_vs_other_liquids"), row("Polymer or solid vs all other classes", "polymer_solid_vs_rest")]
+            row("Carbonate vs all other known classes", "carbonate_vs_other"),
+            row("Carbonate vs all other series, including the 3 without a reported electrolyte", "carbonate_vs_other_including_unknown_class"),
+            row("Carbonate vs other liquids", "carbonate_vs_other_liquids"), row("Polymer or solid vs all other known classes", "polymer_solid_vs_rest"),
+            row("Polymer or solid vs all other series, including the 3 without a reported electrolyte", "polymer_solid_vs_rest_including_unknown_class")]
     for h in ("50", "100", "200"):
         d = fd["common_horizon"][h]
         for nm, k in (("Modified vs other", "modified"), ("Carbonate vs other", "carbonate")):
@@ -353,14 +394,25 @@ def fade():
     table("by_span", ["Length of the test after the reference (cycles)", "Series", "Median capacity-scale loss (% per 100 cycles)", "Series: other / modified", "Median: other / modified"], body)
     P = A3["pairs_modified"]["rows"]
     body = []
-    for p in sorted(P, key=lambda r: r["paper"]):
+    cl = {"unmodified_stated": "stated", "not_reported": "no statement"}
+
+    def cur(p):
+        i = p["i_mA_g_modified"]
+        if i is None or i != i:
+            return "not reported"
+        b = p["basis_modified"] if p["basis_modified"] == p["basis_control"] else f"{p['basis_modified']} / {p['basis_control']}"
+        return f"{i:g} ({b})".replace("unknown", "basis not reported")
+    for p in sorted(P, key=lambda r: (r["paper"], r["modified_cell"], r["control_cell"], num(r["i_mA_g_modified"]))):
         doi = PAPERS.get(p["paper"], {}).get("doi", "")
-        body.append((f"{p['paper'].split('_')[1]} {p['paper'].split('_')[0]}", doi, p["modified_cell"].split("_")[-1], p["unmodified_cell"].split("_")[-1], {"Se": "Se", "Te": "Te", "other": "other"}[p["modifier"]], f"{p['cycle']:.0f}",
+        body.append((f"{p['paper'].split('_')[1]} {p['paper'].split('_')[0]}", doi, f"{p['modified_cell'].split('_')[-1]} / {p['control_cell'].split('_')[-1]}", cl[p["control_label"]],
+                     {"Se": "Se", "Te": "Te", "other": "other"}[p["modifier"]], cur(p), f"{p['ref_cycle']:.0f} / {p['cycle']:.0f}",
                      sgn(100 * p["d_scale"], 1), sgn(100 * p["d_capacity"], 1), sgn(p["d_voltage_mV"], 0)))
-    pm = A3["pairs_modified"]
-    table("pairs_modified", ["Publication", "DOI", "Modified cell", "Unmodified cell", "Modifier", "Last common cycle", "Δs (points)", "Δ capacity (points)", "Δδ (mV)"], body,
-          f"Differences are modified minus unmodified. The modified cell has the larger capacity scale in {pm['pairs_modified_higher_scale']} of {pm['pairs']} pairs and in the median of {pm['publication_medians_positive_scale']} of {pm['publications']} publications (sign test over publications p = {pm['sign_test_p_publications']:.4f}). "
-          f"Median over publications: {pm['median_over_publications_scale_points']:.1f} points of s and {pm['median_over_publications_capacity_points']:.1f} points of capacity; median over pairs: {pm['median_over_pairs_scale_points']:.1f} and {pm['median_over_pairs_capacity_points']:.1f}. Sign test for the voltage translation p = {pm['voltage_sign_test_p']:.2f}.")
+    pm = A3["pairs_modified"]; ex = pm["explicit_controls_only"]
+    table("pairs_modified", ["Publication", "DOI", "Cells: modified / control", "Control unmodified", "Modifier", "Current, mA g⁻¹ (basis)", "Cycles: reference / last common", "Δs (points)", "Δ capacity (points)", "Δδ (mV)"], body,
+          f"Differences are modified minus control. The modified cell has the larger capacity scale in {pm['pairs_modified_higher_scale']} of {pm['pairs']} pairs and in the median of {pm['publication_medians_positive_scale']} of {pm['publications']} publications (sign test over publications p = {pm['sign_test_p_publications']:.4f}). "
+          f"Median over publications: {pm['median_over_publications_scale_points']:.1f} points of s and {pm['median_over_publications_capacity_points']:.1f} points of capacity; median over pairs: {pm['median_over_pairs_scale_points']:.1f} and {pm['median_over_pairs_capacity_points']:.1f}. Sign test for the voltage translation p = {pm['voltage_sign_test_p']:.2f}. "
+          f"With the {ex['pairs']} pairs whose control is stated to be unmodified ({ex['publications']} publications), the median is positive in {ex['publication_medians_positive_scale']} of {ex['publications']} publications (p = {ex['sign_test_p_publications']:.3f}), with a median of {ex['median_over_publications_scale_points']:.1f} points of s. "
+          f"The two Wang 2024 pairs of C4 and C1 are the same two materials tested at 200 and 2000 mA g⁻¹. Currents are compared within |ln(i_a/i_b)| ≤ 0.11; two doped materials are reported per gram of S+Se or S+Te and their controls per gram of S.")
     S = A3["screen_48_tests"]
     pl = {"lnspan": "Length of the test (log)", "doped": "Modifier in the SPAN", "S_content": "Sulfur content", "SeTe": "Selenium or tellurium", "synthesis_T": "Synthesis temperature",
           "polymer_solid": "Polymer or solid electrolyte", "lnLi": "Lithium thickness (log)", "year_": "Year of publication", "lncurrent": "Specific current (log)", "lnref": "Reference cycle (log)",
@@ -407,7 +459,35 @@ def fade():
     table("z_charge", ["Cells", "Cells (publications)", "Rank correlation (interval, resampling publications)", "Median Z / median slope (Ω cm²)", "Z / slope, median (quartiles)", "Cells with Z < 1 Ω cm²"], body)
 
 
+def flag_sensitivity():
+    F = jl(RES / "a7_flag_sensitivity.json")
+    sel = [("all", "All cells"), ("without_poorly_identified_or_box_edge", "Without 'poorly identified' or 'parameter at a bound'"),
+           ("without_any_flag_except_misfit", "Without any flag")]
+    body = []
+    a = F["fig4a_resistance_vs_charge_branch"]["all_criteria"]
+    for k, lab in sel:
+        x = a[k]
+        body.append(("Figure 4a: rank correlation of Z with the charge-branch slope (cells meeting all criteria)", lab, f"{x['cells']} ({x['publications']})",
+                     f"{x['spearman']:.2f} ({x['spearman_ci95_publication_bootstrap'][0]:.2f}–{x['spearman_ci95_publication_bootstrap'][1]:.2f})"))
+    b = F["fig4b_electrolyte_pairs"]
+    for k, lab in sel:
+        x = b[k]
+        body.append(("Figure 4b: electrolyte pairs (both cells)", lab, f"{x['pairs']} pairs ({x['publications']})",
+                     f"{x['abs_z_above_2']} with ΔZ beyond ±2 sd; charge branch of the same sign in {x['same_sign_as_charge_slope']} of {x['with_charge_slope']}"))
+    c = F["fig5b_class_effects"]["U0_1_mV"]
+    for k, lab in sel:
+        x = c[k]; e = x.get("effects_vs_carbonate", {}).get("ether (dilute)")
+        body.append(("Figure 5b: U₁, dilute ether minus carbonate (mV)", lab, f"{x['cells']} ({x['publications']})",
+                     (f"{sgn(e[0], 0)} ({sgn(e[1], 0)} to {sgn(e[2], 0)}); {peq(e[3])}" if e else "not estimable")))
+    table("flag_sensitivity", ["Result", "Cells", "Cells or pairs (publications)", "Estimate (95% interval)"], body,
+          f"Flags of the fitting tool among the {F['cells_meeting_all_criteria']} cells that meet all criteria: poorly identified {F['flag_counts_in_these_cells']['poorly_identified']}, "
+          f"parameter at a bound {F['flag_counts_in_these_cells']['box_edge']}, resistance at zero {F['flag_counts_in_these_cells']['Z_CC_zero']}, correlated {F['flag_counts_in_these_cells']['correlated']}, "
+          f"not unique {F['flag_counts_in_these_cells']['non_unique']}, beyond the window {F['flag_counts_in_these_cells']['beyond_window']}, transport load {F['flag_counts_in_these_cells']['transport_load']}, rate at the edge {F['flag_counts_in_these_cells']['rate_edge']}. "
+          f"{F['cells_by_selection']['without_poorly_identified_or_box_edge']} cells carry neither of the first two and {F['cells_by_selection']['without_any_flag_except_misfit']} carry no flag. The misfit flag fires above 5 mV in every fit and is not a criterion. "
+          "Figure 5a does not use fitted parameters.")
+
+
 if __name__ == "__main__":
     import sys
     sys.path.insert(0, str(HERE))
-    corpus(); runs(); known(); funnel(); classes(); pairs(); registration(); stress(); fade()
+    corpus(); runs(); known(); funnel(); classes(); pairs(); registration(); stress(); fade(); flag_sensitivity()

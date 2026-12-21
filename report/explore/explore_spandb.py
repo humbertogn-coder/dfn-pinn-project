@@ -75,6 +75,12 @@ def mixed(df, y, x, rank=False):
         return None
 
 
+def known_class_flag(df, cls):
+    """Indicator of one electrolyte class; NaN when the class is not reported, so that class contrasts compare known
+    classes only (the rows drop out in two() and mixed())."""
+    return pd.Series(np.where(df["class"] == "not reported", np.nan, (df["class"] == cls).astype(float)), index=df.index)
+
+
 def two(df, flag, y):
     """Group with flag True against the rest: medians, Mann-Whitney by rows and by per-paper medians."""
     d = df[[flag, y, "paper"]].dropna()
@@ -124,7 +130,7 @@ def e1_fade(K, meta):
         "series_mostly_material": float((a.part_material > 0.5).mean()), "series_mostly_voltage": float((a.part_voltage > 0.5).mean()),
         "by_class": {cl: {"n": int(len(d)), "papers": int(d.paper.nunique()), "share_active_material": float(d.part_material.median())}
                      for cl, d in a.groupby("class") if len(d) >= 5}}
-    a["carb"] = a["class"] == "carbonate"
+    a["carb"] = known_class_flag(a, "carbonate")
     out["split_of_capacity_loss"]["carbonate_vs_other_share"] = two(a, "carb", "part_material")
     # typical rates (the per-100-cycle rate falls with the length of the test: compare like with like)
     gt = g[g.s_loss_100.notna()]
@@ -503,7 +509,7 @@ def e4_first_cycle(K, meta, T):
             r["first_cycle_charge_over_discharge"] = float(np.max(d[1]["charge"]["q"]) / np.max(d[1]["discharge"]["q"]))
         rows.append(r)
     A = pd.DataFrame(rows).groupby("cell").first().reset_index()
-    A["carb"] = A["class"] == "carbonate"
+    A["carb"] = known_class_flag(A, "carbonate")
     out = {"cells": int(len(A)), "papers": int(A.paper.nunique()),
            "q1_over_q2_q25_med_q75": q3(A.q1_over_q2), "irreversible_share_of_first_discharge_median": float(1 - 1 / A.q1_over_q2.median()),
            "first_cycle_charge_over_discharge_q25_med_q75": q3(A.first_cycle_charge_over_discharge),
@@ -537,12 +543,15 @@ def e5_predictors(g, GL, T):
     g["synthesis_T"] = g.synthesis_T_C.astype(float); g["year_"] = g.year.astype(float)
     xs = ["lnspan", "lnref", "lncurrent", "lnloading", "lnareal", "S_content", "synthesis_T", "lnLi", "lnES", "temperature",
           "year_", "doped", "SeTe", "carbonate", "ether", "polymer_solid"]
+    gs = g.copy()                                   # class predictors of the screen: series without a reported class left out
+    for x, cls in (("carbonate", "carbonate"), ("ether", "ether (dilute)"), ("polymer_solid", "polymer / solid")):
+        gs[x] = known_class_flag(gs, cls)
     screen = []
     for y in ("s_loss_100", "q_loss_100", "dV_100"):
         for x in xs:
-            m = mixed(g, y, x, rank=True)
+            m = mixed(gs, y, x, rank=True)
             if m:
-                d = g[[y, x]].dropna()
+                d = gs[[y, x]].dropna()
                 screen.append({"outcome": y, "predictor": x, **m, "spearman": float(stats.spearmanr(d[y], d[x]).statistic)})
     q = bh([s["p"] for s in screen])
     for s, qi in zip(screen, q):
@@ -610,7 +619,7 @@ def e5_predictors(g, GL, T):
                 kind = "material"
             else:
                 continue
-            la, lb = L[(a["cell"], f"{a['test']}@{ia}")], L[(b["cell"], f"{b['test']}@{ib}")]
+            la, lb = L[(a["cell"], a["series"])], L[(b["cell"], b["series"])]
             h = min(la.cycle.max(), lb.cycle.max())
             if h - a["ref_cycle"] < 20:
                 continue
@@ -619,7 +628,11 @@ def e5_predictors(g, GL, T):
             (x, y_, cx, cy) = (va, vb, a, b) if va["q_rel"] >= vb["q_rel"] else (vb, va, b, a)
             pairs.append({"paper": paper, "kind": kind, "better": cx["cell"], "worse": cy["cell"], "cycle": h,
                           "gap_capacity": x["q_rel"] - y_["q_rel"], "gap_material": x["s"] - y_["s"], "gap_voltage_mV": y_["dV"] - x["dV"],
-                          "dopant_better": cx["dopant"], "dopant_worse": cy["dopant"]})
+                          "dopant_better": cx["dopant"], "dopant_worse": cy["dopant"],
+                          "series_better": cx["series_id"], "series_worse": cy["series_id"], "test_better": cx["test"], "test_worse": cy["test"],
+                          "i_mA_g_better": cx["i_mA_g"], "i_mA_g_worse": cy["i_mA_g"], "basis_better": cx["basis"], "basis_worse": cy["basis"],
+                          "ref_cycle": cx["ref_cycle"],
+                          "material_better": cx["material"], "material_worse": cy["material"]})
     P = pd.DataFrame(pairs)
     wp = {"pairs": int(len(P)), "papers": int(P.paper.nunique())}
     for kind, d in P.groupby("kind"):

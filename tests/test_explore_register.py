@@ -61,3 +61,54 @@ def test_helpers():
     assert np.isnan(slope_per_100([10, 20], [1.0, 0.9]))     # span below the minimum
     assert abs(at_horizon([10, 110], [1.0, 0.8], 10, 50) - 0.9) < 1e-9
     assert np.isnan(at_horizon([10, 40], [1.0, 0.9], 10, 50))
+
+
+# ------------------------------------------------------------------ series key of registered_series
+def _meta(cells):
+    import pandas as pd
+    cols = ("year", "salt", "separator", "dopant", "s_frac", "loading_S_mg_cm2", "li_thickness_um", "es_ratio",
+            "temperature_C", "format", "synthesis_T_C", "li_metal", "electrode", "material")
+    rows = [{"cell": c, "paper": "P1", "class": "carbonate", **{k: None for k in cols}} for c in cells]
+    return pd.DataFrame(rows).set_index("cell")
+
+
+def _curve(cell, test, i, basis, cycle, s=1.0, delta=0.0):
+    q, v = span_like()
+    qa, va = aged(q, v, s, delta)
+    return {"type": "cycling", "direction": "discharge", "cell": cell, "test": test, "i": i, "basis": basis,
+            "cycle": cycle, "qc": "ok", "q": qa, "V": va, "g_s_per_g_basis": 1.0}
+
+
+def test_series_key_keeps_two_mass_bases_apart():
+    from datasets import registered_series
+    K = [_curve("C1", "T1", 100.0, b, c, s) for b in ("S", "SPAN") for c, s in ((10, 1.0), (40, 0.95), (80, 0.9))]
+    G, GL = registered_series(K, _meta(["C1"]), ref_min_cycle=10)
+    assert len(G) == 2 and G.series_id.nunique() == 2
+    assert sorted(G.series) == ["T1@100.0#S", "T1@100.0#SPAN"]          # basis appended only when needed
+    assert not GL.duplicated(["series_id", "cycle"]).any()
+    assert set(GL.basis) == {"S", "SPAN"}
+
+
+def test_series_label_without_basis_and_without_current():
+    from datasets import registered_series, series_labels
+    assert series_labels([("C1", "T1", 100.0, "S")]) == {("C1", "T1", 100.0, "S"): "T1@100.0"}
+    K = [_curve("C2", "T2", None, "S", c, s) for c, s in ((10, 1.0), (60, 0.9))]
+    G, GL = registered_series(K, _meta(["C2"]), ref_min_cycle=10)
+    assert list(G.series) == ["T2@None"] and G.series_id.iloc[0] == "C2|T2|None|S"
+    assert G.i_mA_g.isna().all() and GL.i_mA_g.isna().all()
+
+
+def test_register_without_crossing_gives_x_equal_one():
+    q, v = span_like()
+    keep = v >= 1.6                                   # reference recorded only down to 1.6 V
+    qa, va = aged(q, v, 0.9, 0.0, v_cut=1.0)          # later curve continues to 1.0 V
+    g = register(q[keep], v[keep], qa, va)
+    assert g is not None and g["x_delta"] == 1.0      # no extrapolation beyond the reference curve
+
+
+def test_register_truncated_discharge_goes_to_the_cut_off_term():
+    q, v = span_like()
+    n = int(0.8 * len(q))
+    g = register(q, v, q[:n], v[:n])                  # same profile stopped at 80 % of the capacity
+    assert abs(g["s"] - 1.0) < 0.004 and abs(g["dV_mV"]) < 2.0
+    assert abs(g["x_delta"] - q[n - 1] / q[-1]) < 0.01  # the loss is in s(1 - x), not in 1 - s

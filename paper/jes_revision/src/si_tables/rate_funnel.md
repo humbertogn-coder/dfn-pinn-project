@@ -1,5 +1,5 @@
 | Step | Cells |
-| ------------------------------------------ | ------------ |
+| --------------------------------- | --------------- |
 | Cells with discharge curves at two or more currents | 171 |
 | Not fitted: fewer than two usable currents / no pair inside the rate range | 25 / 5 |
 | Fitted | 141 |

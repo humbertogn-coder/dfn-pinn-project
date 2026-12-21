@@ -263,7 +263,7 @@ def fig8():
     ax.set_ylabel("capacity-scale loss (% of s per 100 cycles)")
     mv = fd["modified_vs_rest"]
     ax.plot([-0.4, 1.4], [230, 230], color=INK, lw=0.6); ax.plot([1.6, 3.4], [230, 230], color=INK, lw=0.6)
-    ax.text(0.5, 245, f"not reported or unmodified\nmedian {mv['median'][1]:.1f}", ha="center", va="bottom", fontsize=6.2)
+    ax.text(0.5, 245, f"no reported modifier\nmedian {mv['median'][1]:.1f}", ha="center", va="bottom", fontsize=6.2)
     ax.text(2.5, 245, f"modified SPAN\nmedian {mv['median'][0]:.1f}", ha="center", va="bottom", fontsize=6.2)
     panel(ax, "a", x=-0.11, y=1.03)
 
@@ -276,17 +276,22 @@ def fig8():
     mk = {"Se": "^", "Te": "v", "other": "D"}
     for i, k in enumerate(order):
         for q in by[k]:
-            bx.plot(100 * q["d_scale"], i, mk[q["modifier"]], color=BLUE, ms=3.6, mew=0, alpha=0.85)
+            explicit = q["control_label"] == "unmodified_stated"      # filled: control stated to be unmodified; open: no statement
+            bx.plot(100 * q["d_scale"], i, mk[q["modifier"]], color=BLUE, ms=3.6, mew=0 if explicit else 0.8,
+                    mfc=BLUE if explicit else "white", mec=BLUE, alpha=0.9)
         if len(by[k]) > 1:
             bx.plot(np.median([100 * q["d_scale"] for q in by[k]]), i, "|", color=INK, ms=7, mew=1.0)
     bx.axvline(0, color=INK, lw=0.6)
     bx.set_yticks(range(len(order)), [f"{k.split('_')[1]} {k.split('_')[0]}" for k in order], fontsize=6.0)
     bx.tick_params(axis="y", length=0)
-    bx.set_xlabel("s(modified) − s(unmodified),\nlast common cycle (% points)")
+    bx.set_xlabel("s(modified) − s(control),\nlast common cycle (% points)")
     pm = A3["pairs_modified"]
     bx.set_title(f"{pm['pairs']} pairs in {pm['publications']} publications", fontsize=6.6, pad=4)
     bx.legend(handles=[Line2D([], [], marker="^", ls="none", color=BLUE, ms=3.6, label="Se"), Line2D([], [], marker="v", ls="none", color=BLUE, ms=3.6, label="Te"),
-                       Line2D([], [], marker="D", ls="none", color=BLUE, ms=3.4, label="other modifier")], loc="lower right", borderaxespad=0.1, handletextpad=0.1)
+                       Line2D([], [], marker="D", ls="none", color=BLUE, ms=3.4, label="other modifier"),
+                       Line2D([], [], marker="o", ls="none", mfc="white", mec=BLUE, mew=0.8, ms=3.4, label="control without\nstatement")],
+              loc="lower right", borderaxespad=0.1, handletextpad=0.1, fontsize=5.8)
+    bx.set_xlim(-12, 62)
     panel(bx, "b", x=-0.36, y=1.03)
 
     cx = fig.add_subplot(gs[2])
@@ -299,6 +304,7 @@ def fig8():
     LOG["fig8"] = {"series": len(S), "range": [float(y.min()), float(y.max())], "medians_by_label": {k: float(np.median(y[m])) for k, m in
                    zip(("not_reported", "unmodified_stated", "Se_Te", "other"), [lab == "not_reported", lab == "unmodified_stated", np.isin(lab, ["Se", "Te"]), lab == "other"])},
                    "pairs": len(P), "publications_pairs": len(order),
+                   "pairs_with_control_without_statement": int(sum(q["control_label"] != "unmodified_stated" for q in P)),
                    "class_medians": {"carbonate": float(np.median(y[cls == "carbonate"])), "other_liquid": float(np.median(y[liquid_other])),
                                      "polymer_solid": float(np.median(y[cls == "polymer / solid"]))},
                    "class_n": [int(m.sum()) for m in masks]}

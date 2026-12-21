@@ -1,5 +1,5 @@
 | Electrolyte class | Eligible cells (publications) | Calibration-compatible | All criteria | Share, all criteria (Wilson 95% interval) |
-| ---------------- | -------------- | ----------- | ------ | -------------------- |
+| ------------------- | --------------- | --------------- | ----------- | -------------- |
 | Carbonate | 62 (40) | 50 | 26 | 42% (30–54) |
 | Dilute ether | 30 (22) | 18 | 14 | 47% (30–64) |
 | LHCE | 9 (5) | 8 | 6 | 67% (35–88) |

@@ -4,8 +4,6 @@
 
 Carlos Guerrero, Joshua Tran and Perla B. Balbuena
 
-*Revision draft, {{DATE}}. Tables are written from the result files by `paper/jes_revision/make_si_tables.py`; the status of every check is recorded in `REVISION_AUDIT.md`.*
-
 Contents: S1 Literature dataset · S2 Continuum discharge model · S3 Parametric surrogate · S4 Parameter inference · S5 Tests with simulated cells · S6 Reference-curve registration · S7 Statistics · S8 Supplementary results · S9 Record of corrections · S10 Reproducibility · Supplementary figures · References
 
 **Notation.** q, capacity on the mass basis of the source; Q_ref and Q_n, end capacities of the reference and of a later cycle; s, capacity scale; δ, voltage translation; x, fraction of Q_ref at which the shifted reference reaches the end voltage; F_obs, F_scale, F_cut and r_bal, terms of the capacity balance; u, scale factor of the capacity axis relative to the six-electron scheme; U₁–U₃, effective step potentials; b₁₂ and b₃, multipliers of the open-circuit slopes; k₁, rate constant of step 1; Z, series resistance per electrode area; Θ, transport load; V_mid, average of the mean charge and mean discharge voltages; f, factor of the SPAN volume fraction.
@@ -25,13 +23,13 @@ Contents: S1 Literature dataset · S2 Continuum discharge model · S3 Parametric
 
 **Digitization and quality flags.** The order of preference is numerical data supplied by the authors, vector paths of the figure in the PDF, and the rendered image (600 dpi or more, with curves separated by color). Axes are calibrated with at least two labelled ticks per axis, and each digitized curve is drawn over the original figure. Automated checks compare the end capacity with the value stated in the text (within 5%), the order of the curves with the current, the capacity with the theoretical capacity of sulfur, and the voltage with the stated window. A failed check adds a flag to the curve and does not remove it.
 
-**What has not been done.** The flags are algorithmic. No independent manual re-digitization of a stratified sample of curves has been performed, so the database has no measured digitization error, and the overlays have not been reviewed by a second person [@N24]. The sensitivity of the main results to the flags is given in Table S{{T:sensitivity}}; it does not replace such an audit. A linked, machine-readable release of the tables with their provenance [@N23] is planned and does not exist yet (Section S10).
+**Visual quality control.** A second researcher visually compared digitized curves with the original plots. This qualitative inspection complemented the automated flags. We did not independently re-digitize a stratified sample to quantify the extraction error [@N24]. Table S{{T:sensitivity}} shows the sensitivity of the main results to the quality flags. A linked, machine-readable release of the tables and their provenance [@N23] is planned (Section S10).
 
 **Table S{{T:corpus}}.** Content of the database and selection of the curves.
 
 {{TABLE:corpus}}
 
-**Reconciliation of the number of publications.** The classification marks 106 + 175 + 17 = 298 records for extraction. One of them (Nano Res., doi 10.1007/s12274-022-5327-x) was confirmed during extraction to be a review without original data, so cells and curves exist for 297 publications. No DOI appears twice among the records.
+**Reconciliation of the number of publications.** The classification marks 106 + 175 + 17 = 298 records for extraction. One of them (Nano Res., doi 10.1007/s12274-022-5327-x) was confirmed during extraction to be a review without original data, so 297 publications contributed data and 281 of them contributed curves (935 of the 2,933 cells have curves). No DOI appears twice among the records.
 
 **Selection rules.**
 
@@ -107,7 +105,7 @@ The cell voltage is the potential of the solid phase at the current collector mi
 
 **Geometry.** A cell with another cathode is obtained by changing the thickness L and by scaling the SPAN volume fraction with a factor f. The volume fraction of carbon and binder, the chain concentrations and the specific surface scale with f, so the chemistry per chain does not change. The porosity is 0.87 for f = 1 and 0.37 for f = 5.
 
-**Finite-volume solver and its verification.** The equations are discretized with a cell-centred finite-volume method and integrated with a stiff implicit method. The default grid has 20 cathode and 10 separator volumes; it is used for the simulated cells with known parameters, for the solver check of every fit and for the stress tests of Section S5. The 96 reference discharges and the 60 locked test cases of Section S3 use 40 and 20 volumes. (An earlier draft stated 40 and 20 volumes for all uses.) Table S{{T:mesh}} compares both grids with a grid of 80 and 40 volumes in three transport regimes. The difference is at most 0.86 mV for the default grid and 0.29 mV for the reference grid, below the error of the surrogate in the same regime (Figure S2). A tighter tolerance of the time integration does not change the result.
+**Finite-volume solver and its verification.** The equations are discretized with a cell-centred finite-volume method and integrated with a stiff implicit method. The default grid has 20 cathode and 10 separator volumes; it is used for the simulated cells with known parameters, for the solver check of every fit and for the stress tests of Section S5. The 96 reference discharges and the 60 locked test cases of Section S3 use 40 and 20 volumes. (An earlier draft stated 40 and 20 volumes for all uses.) Table S{{T:mesh}} compares both grids with a grid of 80 and 40 volumes in three transport regimes, up to a transport load of 0.024 A m⁻¹. The difference is at most 0.86 mV for the default grid and 0.29 mV for the reference grid, below the error of the surrogate in the same regime (Figure S2). A tighter tolerance of the time integration does not change the result.
 
 **Table S{{T:mesh}}.** Grid convergence of the finite-volume solver (nominal reaction parameters).
 
@@ -155,7 +153,7 @@ For the irreversible steps 2 and 3 only the product of the rate constant and an 
 
 {{TABLE:runs}}
 
-The error is set by the geometry and the rate. For the run that is used, the median error over the eight sets of reaction parameters at 0.1, 0.5 and 2 C is 0.16, 0.15 and 0.23 mV for a 30 µm cathode with f = 2; 0.16, 0.23 and 2.8 mV for 100 µm with f = 1.5; 0.31, 2.1 and 11 mV for 60 µm with f = 4; and 0.49, 3.9 and 21 mV for 140 µm with f = 3. The accuracy target fixed before training (mean below 2 mV and every case below 5 mV) is not met: on the validation set both parts fail, and on the locked set seven of 60 cases exceed 5 mV, all above 0.007 A m⁻¹. At high transport load the error is a nearly constant offset along the discharge, equivalent to a missing series resistance of 2–2.5 Ω cm².
+The error is set by the geometry and the rate. For the run that is used, the median error over the eight sets of reaction parameters at 0.1, 0.5 and 2 C is 0.16, 0.15 and 0.23 mV for a 30 µm cathode with f = 2; 0.16, 0.23 and 2.8 mV for 100 µm with f = 1.5; 0.31, 2.1 and 11 mV for 60 µm with f = 4; and 0.49, 3.9 and 21 mV for 140 µm with f = 3. The accuracy target fixed before training (mean below 2 mV and every case below 5 mV) is not met: on the validation set both parts fail, and on the locked set the mean (1.96 mV) meets the first part but seven of 60 cases exceed 5 mV, all above 0.007 A m⁻¹. At high transport load the error is a nearly constant offset along the discharge, equivalent to a missing series resistance of 2–2.5 Ω cm².
 
 **Transport load.** Θ = I L / ε^1.5 with I in A m⁻² and L in m has units of A m⁻¹. For a uniform reaction and a Bruggeman-type effective conductivity κ ε^1.5, the ohmic drop in the electrolyte of the cathode scales as Θ/κ. Θ does not contain the separator, the concentration polarization, the tortuosity of a real electrode or transport inside the particles, and it is used only to order the cases by transport demand.
 
@@ -268,9 +266,10 @@ Cells of one publication share the laboratory, the materials and the purpose of 
 - *Rates per 100 cycles* are skewed and are converted to normal scores before a mixed model with a random intercept per publication. This is the primary test of every group contrast. Secondary tests are a two-sided Mann–Whitney test on the median of each publication and a permutation test in which the group labels are exchanged between publications (4,000 or 10,000 permutations; publications with series in both groups keep their labels and the labels of the other publications are permuted). A Mann–Whitney test by series is listed for completeness and is not used for inference.
 - *Intervals of medians and of differences of medians* come from resampling publications with replacement (4,000 resamples, fixed seed).
 - *Common horizon.* The loss of s at 50, 100 or 200 cycles after the reference is interpolated linearly between the accepted cycles of a series and is not extrapolated beyond its last cycle.
-- *Pairs inside a publication* are compared at the last common cycle, at the same current and reference cycle. For the modified against unmodified SPAN the orientation is fixed (modified minus unmodified), several pairs of one publication are summarized by their median, and the sign test is made over publications. Pairs in which the better cell is chosen by the outcome are descriptive only.
+- *Pairs inside a publication* are compared at the last common cycle. The two series must have the same reference cycle, separator, anode, stated temperature and cell format, and their currents may differ by at most 0.11 in absolute log ratio when both are reported; pairs in which both currents are missing are eligible, pairs with one missing current are not. For a modified SPAN and its control the orientation is fixed (modified minus control), several pairs of one publication are summarized by their median, and the sign test is made over publications. A control is either stated to be unmodified or has no statement about modification, and the comparison is repeated with stated controls only. Pairs in which the better cell is chosen by the outcome are descriptive only.
 - *Screen.* Sixteen predictors (14 properties of the cells and two descriptors of the test) were tested against three outcomes. The 48 p-values form one family and are reported with Benjamini–Hochberg q-values [@O19] in Table S{{T:screen}}.
-- *Missing data.* Each analysis uses the cells or series for which its variables are reported; the denominators are given with every result. A property that is not reported is coded as missing and never as zero or as absent.
+- *Missing data.* Each analysis uses the cells or series for which its variables are reported; the denominators are given with every result. A property that is not reported is coded as missing and never as zero or as absent. The broad modifier contrast pools materials stated to be unmodified and materials without a statement. Contrasts between electrolyte classes leave out the three series without a reported electrolyte; Table S{{T:contrasts}} also gives the result with these series in the non-carbonate group.
+- *Fit flags.* Model-based results (Figures 4 and 5b) are repeated without fits flagged as poorly identified or with a parameter at a bound, and without any flag (Table S{{T:flag_sensitivity}}).
 
 The analysis was exploratory: the hypotheses about electrolytes and materials were not fixed in advance. Publication-level inference accounts for the dependence inside publications, and not for publication bias or for confounding between studies.
 
@@ -298,6 +297,10 @@ The analysis was exploratory: the hypotheses about electrolytes and materials we
 | U₂ (mV) | 1,978 | +12 (−34 to 58; 0.61) | −3 (−68 to 61; 0.92) | −2 (−85 to 81; 0.96) | 16 | 67 |
 | U₃ (mV) | 1,636 | −23 (−111 to 66; 0.61) | −96 (−213 to 21; 0.11) | −124 (−277 to 29; 0.11) | 97 | 90 |
 | Z (Ω cm²), 41 cells | 47 | +46 (−15 to 108; 0.14) | +67 (−6 to 140; 0.07) | too few cells | 64 | 44 |
+
+**Table S{{T:flag_sensitivity}}.** Model-based results with and without flagged fits.
+
+{{TABLE:flag_sensitivity}}
 
 **Table S{{T:z_charge}}.** Fitted effective resistance Z against the charge-branch slope of the same rate test, one row per cell.
 
@@ -337,11 +340,11 @@ The mixed-model slope is sensitive to a few cells: it is 2.6 mV per wt % when th
 
 {{TABLE:classes_fade}}
 
-**Table S{{T:pairs_modified}}.** Pairs of a modified and an unmodified SPAN cycled in the same electrolyte in the same publication.
+**Table S{{T:pairs_modified}}.** Pairs of a modified SPAN and a control cycled in the same electrolyte in the same publication. The control is stated to be unmodified or has no statement about modification.
 
 {{TABLE:pairs_modified}}
 
-The modifiers of the 11 publications are selenium or tellurium (3) and reduced graphene oxide, black phosphorus, TiO₂, iodine, MoS₂, a polydopamine coating, boric acid and FeS₂ (8), as recorded in the database. For pairs in which the cell with the higher capacity is called the better one, the median difference of capacity at the last common cycle is 23 points for two electrolytes on the same cathode (24 pairs, 13 publications), 21 points for an additive (10 pairs, 8 publications) and 7 points for two SPAN materials in the same electrolyte (30 pairs, 21 publications). A positive difference is built into that selection, so these numbers are descriptive.
+The modifiers of the 11 publications are selenium or tellurium (3) and reduced graphene oxide, black phosphorus, TiO₂, iodine, MoS₂, a polydopamine coating, boric acid and FeS₂ (8), as recorded in the database. The four controls without a statement are the base materials of their publications, named SPAN or S/DPAN in the database; their label follows the rule of Section S1 and was not changed after the results were seen. In the pair of Wang 2024 at 200 mA g⁻¹, the digitized cycle-200 discharge of the selenium-modified cell ends at 184 mAh g⁻¹, whereas the text of that article states 322 mAh g⁻¹ after 200 cycles; the curve carries a quality flag and should be checked against the source figure. The median of that publication is positive with or without this pair. For pairs in which the cell with the higher capacity is called the better one, the median difference of capacity at the last common cycle is 23 points for two electrolytes on the same cathode (24 pairs, 13 publications), 21 points for an additive (10 pairs, 8 publications) and 7 points for two SPAN materials in the same electrolyte (30 pairs, 21 publications). A positive difference is built into that selection, so these numbers are descriptive.
 
 **Capacity retention stated in the text.** For the retention stated in the text of 63 publications (158 cells), a mixed model with the length of the test gives no detected effect of a modifier (p = 0.19) nor of the carbonate class (p = 0.64). This is a stored result with the two-class label of the earlier analysis; the outcome and the selection differ from those of the registration.
 
@@ -363,7 +366,7 @@ In series referenced at cycle 2 or 3 (106 series, 64 publications), by cycles 4�
 
 **Corrections made before the earlier draft.** Three errors of selection or classification had been found and corrected. (1) The choice of the rate test did not consider its temperature; 11 of 141 fitted cells had used a test at −20, −10, 60 or 70 °C. (2) Five fitted cells have a lithium–indium anode and had been counted as cells that the model does not describe. (3) The first rule that labelled a SPAN as modified treated every entry other than an exact “none” as a modifier and matched the symbols of selenium and tellurium inside unrelated words. A fourth point is a matter of selection and not an error: a contrast between electrolyte classes found in the series that the continuum model could analyze did not hold in the full set (Section S8).
 
-**Changes of this revision.** Table S{{T:changes}} lists the statements that changed after the consistency audit. Results that were not recomputed are marked as stored results where they appear.
+**Changes of this revision.** Table S{{T:changes}} lists the statements that changed after the consistency audit, and Table S{{T:changes2}} those of the second revision. Results that were not recomputed are marked as stored results where they appear.
 
 **Table S{{T:changes}}.** Statements of the earlier draft and of this revision.
 
@@ -389,9 +392,24 @@ In series referenced at cycle 2 or 3 (106 series, 64 publications), by cycles 4�
 | First cycle | 319 cells, 153 publications; 1,818 mAh g_S⁻¹, 73% above 1,675; +269 and +33 mV | 315 cells, 152 publications; 1,795 mAh g_S⁻¹, 65% above 1,675 for curves reported per mass of sulfur; +263 and +31 mV for the 121 cells with both branches |
 | Terminology | active material left or lost; model-free; described | capacity scale and its contraction; without a continuum model; applicability criteria |
 
+**Table S{{T:changes2}}.** Changes of the second revision.
+
+| Item | Before | Second revision |
+| --- | --- | --- |
+| Electrolyte classes | the three series without a reported electrolyte were counted in the non-carbonate group (5.2% vs 6.9%, p = 0.31) | contrasts between known classes (5.2% vs 6.7%, 135 vs 125 series, p = 0.38); the earlier grouping is kept as a sensitivity row; the conclusion is unchanged |
+| Modified SPAN and its control | “unmodified” control in 14 pairs | 10 controls stated to be unmodified and 4 without a statement; with stated controls only, 7 of 7 publications positive, median 8.9 points, p = 0.016 |
+| Figure 8b | axis “s(modified) − s(unmodified)” | “s(modified) − s(control)”; controls without a statement drawn open |
+| Table S{{T:pairs_modified}} | two rows of Wang 2024 without their current | current, mass basis and reference cycle of every pair |
+| Series of the registration | grouped by cell, test and current, labelled by test and current | the mass basis is part of the key and of a stable identifier; no series changed (no two bases share a cell, test and current) |
+| Stress tests (Table S{{T:stress}}) | stored current density and ohmic drop 1000 times too small in the result file; transport load of the grid cases computed with a wrong porosity | corrected in `a4_fv_tests.py`; Table S{{T:mesh}} now gives the transport load of each grid case; the simulated curves and all other values are unchanged |
+| Model-based results | without a sensitivity to the fit flags | repeated without flagged fits (Table S{{T:flag_sensitivity}}); the effect of dilute ether on U₁ falls from 47 to 30 mV, and to 21 mV (not detected) when every flagged fit is left out |
+| Lithium anode in Li–SPAN cells | “losses at the lithium anode can dominate while the cathode retains its sulfur” | “significant losses at the lithium anode while the cathode morphology is largely retained” [@O17] |
+| Locked test of the surrogate | mean 2.0 mV | mean 1.96 mV; the target for the mean is met, the target for every case is not |
+| References | authors abbreviated, several volumes missing | author lists and volumes completed from the authors' bibliographic check; S references one per paragraph |
+
 ## S10. Reproducibility
 
-Every number of the manuscript and of this document is produced by scripts of the project repository. The frozen result files of this revision are in `paper/jes_revision/results/`, and `results_manifest.json` lists each headline number with its source file and key. The database snapshot is needed for the rate fits, the registration and the analysis scripts; the figures need only the result files, except the example curves of Figures 3a and 6a.
+The project repository contains the analysis scripts and the frozen results of this revision under `paper/jes_revision/results/`. The file `results_manifest.json` links each headline number to its result file and key and checks that it appears in the built manuscript. The rate fits, the registration and the example profiles of Figures 3a and 6a also need the database snapshot, and repeating the surrogate calculations needs the trained checkpoints; neither is in the repository. `paper/jes_revision/check_inputs.py` lists these inputs with their SHA-256 checksums and reports which are present. Table S{{T:scripts}} lists the scripts and their outputs.
 
 **Table S{{T:scripts}}.** Scripts and outputs.
 
@@ -411,10 +429,12 @@ Every number of the manuscript and of this document is produced by scripts of th
 | Grid convergence and stress tests | `paper/jes_revision/analysis/a4_fv_tests.py` | `results/a4_fv_tests.json`, `a4_stress_rows.csv` |
 | Locked test set of the surrogate | `paper/jes_revision/analysis/a5_locked_test_set.py` | `results/a5_locked_test_set.json` |
 | One row per cell; first-cycle denominators | `paper/jes_revision/analysis/a6_unique_cell_checks.py` | `results/a6_unique_cell_checks.json` |
+| Model-based results with and without flagged fits | `paper/jes_revision/analysis/a7_flag_sensitivity.py` | `results/a7_flag_sensitivity.json` |
+| Inputs, checksums and versions | `paper/jes_revision/check_inputs.py` | `inputs_sha256.json` |
 | Figures | `paper/jes_revision/make_figures.py`, `make_si_figures.py` | `paper/jes_revision/figures/` (PDF and PNG) |
 | Tables of this document, numbering of references | `paper/jes_revision/make_si_tables.py`, `build.py` | `src/si_tables/`, `manuscript.md`, `supporting_information.md`, `reference_crosswalk.md` |
 
-**Environment and seeds.** Python 3 with numpy, scipy, pandas, statsmodels 0.15 and PyTorch (CPU, single precision for the surrogate). Seeds: training runs 0 and 1; locked test set 20261218; resampling and permutation seed 0. A rerun of `report/explore/explore_spandb.py` in a fresh environment reproduced the stored results to eight digits. A package lock file, a public archive with a persistent identifier and a license for code and data do not exist yet.
+**Environment and seeds.** Python 3 with numpy, scipy, pandas, statsmodels 0.15 and PyTorch (CPU, single precision for the surrogate). Seeds: training runs 0 and 1; locked test set 20261218; resampling and permutation seed 0. A rerun of `report/explore/explore_spandb.py` in a fresh environment reproduced the stored results to eight digits; the second revision then changed only the class contrasts and added identifiers to the pair table (Table S{{T:changes2}}). A package lock file, a public archive with a persistent identifier and a license for code and data do not exist yet.
 
 **Data release.** The derived tables contain cell, material and publication identifiers, the DOI, the source figure of every curve, the mass basis, the current, the stated temperature and the quality flags. The release of the digitized curves is subject to the rights of the original publications and is pending approval; the original article files are not redistributed.
 

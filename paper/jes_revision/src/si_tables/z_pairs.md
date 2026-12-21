@@ -1,5 +1,5 @@
 | Publication | DOI | Cell A | Cell B | ΔZ (Ω cm²) | ΔZ / s.d. | ΔU₂ (mV) | Δ charge-branch slope (Ω cm²) | Δ discharge-branch slope (Ω cm²) | Notes |
-| --------- | ------------------------------- | ------------------------------------------ | ------------------------------------------ | ------ | ------ | ------ | -------------- | ---------------- | ------------------------------------------ |
+| -------------- | ------------------ | ------------------ | ------------------ | ------- | -------- | ------- | ---------- | ------------- | --------------- |
 | Li 2017 | 10.1039/c7ta00040e | C1: 1 M LiTFSI in DOL:DME 1:1 v/v | C3: 1 M LiPF₆ in EC/DMC/EMC (ratio NR) | +21 | 3.6 | +90 |  |  | loading not reported; a parameter at a bound |
 | Li 2017 | 10.1039/c7ta00040e | C2: 1 M LiTFSI in DOL:DME 1:1 v/v | C4: 1 M LiPF₆ in EC/DMC/EMC (ratio NR) | −418 | −39.0 | −139 |  |  | loading not reported; a parameter at a bound; fit not unique |
 | Chen 2018 | 10.1016/j.electacta.2018.06.093 | C1: 1 M LiFSI in EMC:FEC = 7:3 (v/v) | C2: 1 M LiPF₆ in EMC:FEC = 7:3 (v/v) | +20 | 5.2 | +52 | +2 | +2 | a parameter at a bound |

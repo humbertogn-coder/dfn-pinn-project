@@ -1,5 +1,5 @@
 | Item | Count |
-| ------------------------------------------ | ------------------------------------------ |
+| --------------------------------- | --------------------------------- |
 | Publication records screened | 542 |
 | Voltage–capacity curves of one electrode at two or more currents / at one current / scalar values only | 106 / 175 / 17 |
 | Reviews or out of scope | 244 |

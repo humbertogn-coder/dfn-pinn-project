@@ -76,15 +76,20 @@ def curve(p, geo, rate, alpha=1.0, N=(20, 10), rtol=1e-6, n_out=1200, v_min=None
     return alpha * np.asarray(res["Q_mAh_gS"]), np.asarray(res["V"]), time.time() - t0
 
 
-def theta(geo, rate):
-    from dfn_pinn.lispan.geometry import loading_mg_cm2
+def current_A_m2(geo, rate):
+    """Current density of the scaled cell [A m-2] at a C-rate of the model: ONE_C (A m-2 of the reference cell) times
+    the sulfur mass of the scaled cell relative to the reference cell.  Equal to i_sp [A per g S] x loading [g S m-2]."""
+    from dfn_pinn.lispan.geometry import mass_ratio
     from dfn_pinn.lispan.rate_pinn import ONE_C
-    from dfn_pinn.lispan.two_curve import m_S_g
+    return float(rate * ONE_C * mass_ratio(geo["L_cat_um"], geo["f"]))
+
+
+def theta(geo, rate):
+    """Transport load Theta = I L / porosity^1.5 [A m-1] (geometry.transport_load: porosity of the cathode at scale
+    factor f, not the Li2S volume fraction eps_L0 used by mistake in the first version of this script)."""
+    from dfn_pinn.lispan.geometry import transport_load
     m = _W["m"]
-    i_sp = rate * ONE_C / m_S_g(m.p)                       # mA per g S
-    I = i_sp * loading_mg_cm2(m.p, geo["L_cat_um"], geo["f"]) * 1e-3 * 10.0      # mA/cm2 -> A/m2
-    por = float(build({}, geo).eps_L0)                      # initial electrolyte volume fraction of the cathode
-    return float(I * geo["L_cat_um"] * 1e-6 / por ** 1.5), float(I)
+    return float(transport_load(m.p, rate, geo["L_cat_um"], geo["f"])), current_A_m2(geo, rate)
 
 
 # ------------------------------------------------------------------------------------------------ (1) convergence
@@ -136,7 +141,10 @@ def stress_job(job):
     from dfn_pinn.lispan.rate_pinn import ONE_C
     from dfn_pinn.lispan.two_curve import m_S_g
     m = _W["m"]
-    I_mA_cm2 = rate * ONE_C / m_S_g(m.p) * loading_mg_cm2(m.p, geo["L_cat_um"], geo["f"]) * 1e-3
+    # i_sp = rate ONE_C / m_S_g is in A per g S, and A g-1 x mg cm-2 = mA cm-2 (the first version multiplied by a
+    # further 1e-3, so I_mA_cm2 and dV_IR_mV were stored 1000 times too small; the solver current was always right)
+    I_mA_cm2 = rate * ONE_C / m_S_g(m.p) * loading_mg_cm2(m.p, geo["L_cat_um"], geo["f"])
+    assert abs(I_mA_cm2 - current_A_m2(geo, rate) / 10.0) < 1e-9 * max(1.0, I_mA_cm2)
     out = {"geometry": gname, "chem": cname, "rate": rate, "I_mA_cm2": float(I_mA_cm2), "rows": []}
     ref = curve(build(chem, geo), geo, rate)[:2]
 
@@ -198,11 +206,31 @@ def stress_job(job):
     return out
 
 
+STRESS_COLUMNS = ["geometry", "chem", "rate", "scenario", "kind", "s_true", "dV_IR_mV", "q_rel", "s", "delta_mV", "rms_mV", "x", "F_obs",
+                  "F_scale", "F_cut", "r_bal", "share_scale", "s_sd", "delta_sd_mV"]
+
+
+def write_stress_rows(res_s):
+    """One row per simulated case of the stress tests (read by make_si_tables.py and make_si_figures.py)."""
+    import csv
+    with open(OUT / "a4_stress_rows.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=STRESS_COLUMNS, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for job in res_s:
+            for row in job["rows"]:
+                w.writerow({"geometry": job["geometry"], "chem": job["chem"], "rate": job["rate"], **row})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--rows-only", action="store_true", help="rewrite a4_stress_rows.csv from the stored a4_fv_tests.json")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if a.rows_only:
+        write_stress_rows(json.loads((OUT / "a4_fv_tests.json").read_text())["stress"])
+        print("written a4_stress_rows.csv")
+        return
     conv = [("low transport load", {"L_cat_um": 30.0, "f": 2.0}, 0.5), ("intermediate", {"L_cat_um": 100.0, "f": 1.5}, 2.0),
             ("high transport load", {"L_cat_um": 140.0, "f": 3.0}, 2.0)]
     stress = [(g, geo, c, r) for g, geo in (("67 um, f = 3", {"L_cat_um": 67.0, "f": 3.0}), ("140 um, f = 3", {"L_cat_um": 140.0, "f": 3.0}))
@@ -215,7 +243,10 @@ def main():
         for r in pool.imap_unordered(stress_job, stress):
             res_s.append(r)
             print(r["geometry"], r["chem"], r["rate"], len(r["rows"]), round(time.time() - t0), "s", flush=True)
+    order = {(g, c, r): k for k, (g, _, c, r) in enumerate(stress)}
+    res_s.sort(key=lambda r: order[(r["geometry"], r["chem"], r["rate"])])      # job order, not completion order
     (OUT / "a4_fv_tests.json").write_text(json.dumps({"convergence": res_c, "stress": res_s, "wall_s": time.time() - t0}, indent=1))
+    write_stress_rows(res_s)
     print("written")
 
 

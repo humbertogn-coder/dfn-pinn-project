@@ -1,0 +1,65 @@
+{
+ "inputs": {
+  "spandb/db": {
+   "files": 14,
+   "sha256": "69890b4c2fd2c6ef57a0b67f8ce91baf2a04ffb24727144266405301b08e8a63"
+  },
+  "spandb/curves": {
+   "files": 8001,
+   "sha256": "6ec43f3da533f6569ea8015b8ac7a625c6c40c0d433ddc7f4589d716abe2a749"
+  },
+  "weights/geo_v5_warm_s0/best.pt": {
+   "files": 1,
+   "sha256": "a3e9c039493d68b4e0c7088c6c5579a48482349adfcb3e21669ec8532786b08f"
+  },
+  "weights/geo_v5_warm_s0/best_metrics.json": {
+   "files": 1,
+   "sha256": "4d65597befb90e94d2a8f56ff38695d582970b4fdba72ef153138ba809d2dd86"
+  },
+  "weights/geo_v5_warm_s1/best.pt": {
+   "files": 1,
+   "sha256": "0b259db0f86d0c2b952ee25b832c7762d8641ba8ac0ba4eb6546035504a68c13"
+  },
+  "weights/geo_v5_warm_s1/best_metrics.json": {
+   "files": 1,
+   "sha256": "728b25ac5fe233a65fb46d778672e6fcb504ea6589de20f1e2eddd177b5f6cfa"
+  },
+  "weights/geo_v5_s0/best.pt": {
+   "files": 1,
+   "sha256": "e4a5f6dbd80866145de017642520f47725a1431b713890ff486d4d2072cfadaa"
+  },
+  "weights/geo_v5_s0/best_metrics.json": {
+   "files": 1,
+   "sha256": "71922120514ec951f0c7a43c6c373165da0ac499e3793f72413e9cd85f2650ad"
+  },
+  "weights/geo_v5_s1/best.pt": {
+   "files": 1,
+   "sha256": "3dcf48cd3be054bbf7b1be21bfba2d881e81f4aaff5248e08e788a09b56dda1a"
+  },
+  "weights/geo_v5_s1/best_metrics.json": {
+   "files": 1,
+   "sha256": "6a635b5e4bd03e6f7a0d606e4f1349c0d75e1251cf3f599989e2e3aef71d6d57"
+  },
+  "rate_fits/spandb_v5_rt": {
+   "files": 172,
+   "sha256": "9a36b0a6a02fba0ce154349407df69d1248a9cc12ca70f1d07bfbb3e087e094f"
+  },
+  "known_truth_v5_0.2+2.json": {
+   "files": 1,
+   "sha256": "36ea030a4a34e64f1c176d01163b62eab5d164d1a1edf79d12de8dc7b597d410"
+  },
+  "cycle_fits/spandb_v5_cycles_all": {
+   "files": 78,
+   "sha256": "505a701401291e3fcb96ac780c923e5409e0c0e31fa55c9a3b6e57ae0b165b49"
+  }
+ },
+ "versions_when_written": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "statsmodels": "0.15.0",
+  "matplotlib": "3.11.2",
+  "torch": "2.16.0+cu132"
+ }
+}

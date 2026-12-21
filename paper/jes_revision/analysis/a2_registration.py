@@ -113,7 +113,7 @@ def headline(G, GL):
     gl = GL[GL.dn > 0]
     out = {"series": int(len(g)), "cells": int(g.cell.nunique()), "publications": int(g.paper.nunique()),
            "later_cycles": int(len(gl)), "median_rms_mV": float(gl.rms.median()) if len(gl) else float("nan")}
-    last = gl.sort_values("cycle").groupby(["cell", "series"]).last().reset_index()
+    last = gl.sort_values("cycle").groupby("series_id").last().reset_index().sort_values(["cell", "series"], kind="stable")
     a = last[last.q_rel <= 0.90].copy()
     a["F_obs"] = 1 - a.q_rel
     a["F_scale"] = 1 - a.s
@@ -128,7 +128,8 @@ def headline(G, GL):
     gt["carb"] = gt["class"] == "carbonate"
     out["trend"] = {"series": int(len(gt)), "publications": int(gt.paper.nunique())}
     for flag, name in (("mod", "modified"), ("carb", "carbonate")):
-        A, B = gt[gt[flag]], gt[~gt[flag]]
+        gg = gt if flag == "mod" else gt[gt["class"] != "not reported"]      # class contrast: known classes only
+        A, B = gg[gg[flag]], gg[~gg[flag]]
         pa, pb = A.groupby("paper").s_loss_100.median(), B.groupby("paper").s_loss_100.median()
         p = float(stats.mannwhitneyu(pa, pb, alternative="two-sided").pvalue) if len(pa) > 2 and len(pb) > 2 else float("nan")
         out["trend"][name] = {"n": [int(len(A)), int(len(B))], "publications": [int(len(pa)), int(len(pb))],
@@ -200,16 +201,14 @@ def identifiability(K, meta, G, GL):
     for k in K:
         if k["type"] != "cycling" or k["direction"] != "discharge" or k["cycle"] is None:
             continue
-        key = (k["cell"], k["test"], None if k["i"] is None else round(k["i"], 6))
+        key = D.series_id(k["cell"], k["test"], None if k["i"] is None else round(k["i"], 6), k["basis"])
         cur = grp[key].get(k["cycle"])
         if cur is None or (cur["qc"] != "ok" and k["qc"] == "ok"):
             grp[key][k["cycle"]] = k
     rows = []
     gl = GL[GL.dn > 0]
     for r in gl.itertuples():
-        test, i = r.series.rsplit("@", 1)
-        key = (r.cell, test, None if i == "None" else round(float(i), 6))
-        d = grp.get(key)
+        d = grp.get(r.series_id)
         if d is None or r.ref_cycle not in d or r.cycle not in d:
             continue
         kr, kc = d[r.ref_cycle], d[r.cycle]
@@ -224,7 +223,8 @@ def identifiability(K, meta, G, GL):
         sg = s0 * np.exp(np.linspace(-0.15, 0.15, 61))
         mask = (x / sg.max() >= qr[0]) & (x / sg.min() <= qr[-1])
         if mask.sum() < 30:
-            rows.append({"cell": r.cell, "series": r.series, "cycle": r.cycle, "paper": r.paper, "fixed_support_points": int(mask.sum())})
+            rows.append({"cell": r.cell, "series": r.series, "series_id": r.series_id, "cycle": r.cycle, "paper": r.paper,
+                         "fixed_support_points": int(mask.sum())})
             continue
         prof = []
         for s in sg:
@@ -233,7 +233,7 @@ def identifiability(K, meta, G, GL):
         prof = np.array(prof) * 1e3
         j = int(np.argmin(prof))
         rmin = prof[j]
-        rec = {"cell": r.cell, "series": r.series, "cycle": r.cycle, "paper": r.paper, "s": s0, "dV": r.dV, "rms": r.rms,
+        rec = {"cell": r.cell, "series": r.series, "series_id": r.series_id, "cycle": r.cycle, "paper": r.paper, "s": s0, "dV": r.dV, "rms": r.rms,
                "fixed_support_points": int(mask.sum()), "s_fixed": float(sg[j]), "rms_fixed": float(rmin),
                "min_at_edge_of_profile": bool(j in (0, len(sg) - 1))}
         for sig in (3.0, 5.0, 10.0):       # s values whose misfit is within the stated voltage noise of the best one
@@ -313,6 +313,15 @@ def main():
                       "no_crossing_x_equal_1": int((a.x_delta >= 1.0).sum()), "abs_r_bal_above_0.05": int((a.r_bal.abs() > 0.05).sum()),
                       "delta_negative": int((a.dV < 0).sum()), "s_above_1": int((a.s > 1).sum()),
                       "sum_ratio_scale": float(a.F_scale.sum() / a.F_obs.sum()), "sum_ratio_cut": float(a.F_cut.sum() / a.F_obs.sum())}
+    known = a[a.i_mA_g.notna()]
+    pub = a.groupby("paper").share.median()
+    res["balance"]["aggregations_of_the_share"] = {
+        "all_series": {"aggregation": "median over series", "series": int(len(a)), "publications": int(a.paper.nunique()),
+                       "median": float(a.share.median())},
+        "series_with_recorded_current": {"aggregation": "median over series", "series": int(len(known)),
+                                         "publications": int(known.paper.nunique()), "median": float(known.share.median())},
+        "publication_weighted": {"aggregation": "median of the publication medians", "publications": int(len(pub)), "median": float(pub.median())},
+        "ratio_of_sums": {"aggregation": "sum of F_scale / sum of F_obs", "series": int(len(a)), "value": float(a.F_scale.sum() / a.F_obs.sum())}}
     gl = GL[GL.dn > 0]
     res["balance"]["all_later_cycles"] = {"n": int(len(gl)), "no_crossing": int((gl.x_delta >= 1.0).sum()),
                                           "r_bal_q": q3(gl.q_rel - gl.s * gl.x_delta), "s_above_1": int((gl.s > 1).sum()),
@@ -337,15 +346,12 @@ def main():
     Gv, GLv = run_variant(Kq, meta)
     var["curves_without_quality_flag"] = headline(Gv, GLv)[0]
     # identifiability screen: later cycles whose 5 % signal is at least 5 mV and whose 5 mV interval is closed
-    good = I[(I.signal_5pct_mV >= 5) & (~I.open_5.fillna(True).astype(bool))][["cell", "series", "cycle"]]
-    GLs = GL.merge(good.assign(keep=1), on=["cell", "series", "cycle"], how="left")
+    good = I[(I.signal_5pct_mV >= 5) & (~I.open_5.fillna(True).astype(bool))][["series_id", "cycle"]]
+    GLs = GL.merge(good.assign(keep=1), on=["series_id", "cycle"], how="left", validate="one_to_one")
     GLs = GLs[(GLs.dn == 0) | (GLs.keep == 1)]
-    keep_series = set(zip(GLs[GLs.dn > 0].cell, GLs[GLs.dn > 0].series))
-    Gs = G.copy()
-    Gs["skey"] = list(zip(Gs.cell, Gs.test + "@" + Gs.i_mA_g.map(lambda v: "None" if v is None or (isinstance(v, float) and np.isnan(v)) else str(v))))
-    Gs.loc[~Gs.skey.isin(keep_series), "usable"] = False
+    keep_series = set(GLs[GLs.dn > 0].series_id)
     var["identifiability_screen_later_cycles"] = {"later_cycles_kept": int((GLs.dn > 0).sum()), "series_kept": len(keep_series)}
-    lastS = GLs[GLs.dn > 0].sort_values("cycle").groupby(["cell", "series"]).last().reset_index()
+    lastS = GLs[GLs.dn > 0].sort_values("cycle").groupby("series_id").last().reset_index().sort_values(["cell", "series"], kind="stable")
     aS = lastS[lastS.q_rel <= 0.90]
     var["identifiability_screen_later_cycles"]["fade10"] = {"series": int(len(aS)), "publications": int(aS.paper.nunique()),
                                                             "share_scale_q": q3((1 - aS.s) / (1 - aS.q_rel))}
