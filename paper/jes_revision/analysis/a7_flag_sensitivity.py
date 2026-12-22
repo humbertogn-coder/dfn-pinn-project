@@ -49,12 +49,12 @@ def flags():
 
 
 def fig4a(F):
-    rows_t = list(csv.DictReader(open(ROOT / "report/explore/tables/rate_test_branches.csv")))
+    rows_t = list(csv.DictReader(open(ROOT / "report/explore/tables/rate_test_branches.csv", encoding="utf-8")))
     best = {}
     for r in rows_t:
         if r["cell"] not in best or num(r["n_currents"]) > num(best[r["cell"]]["n_currents"]):
             best[r["cell"]] = r
-    fit = {r["cell"]: r for r in csv.DictReader(open(ROOT / "report/spandb/analysis_v5_rt.csv"))
+    fit = {r["cell"]: r for r in csv.DictReader(open(ROOT / "report/spandb/analysis_v5_rt.csv", encoding="utf-8"))
            if r["room_temperature"] == "True" and r["anode_reference"] == "Li"}
     rows = []
     for r in best.values():
@@ -128,7 +128,7 @@ def main():
            "note": "'misfit' fires above 5 mV in every fit and is not a selection criterion",
            "fig4a_resistance_vs_charge_branch": fig4a(F), "fig4b_electrolyte_pairs": fig4b(F),
            "fig5b_class_effects": class_effects(F)}
-    (OUT / "a7_flag_sensitivity.json").write_text(json.dumps(res, indent=1, default=float))
+    (OUT / "a7_flag_sensitivity.json").write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in res.items() if k.startswith(("cells", "flag"))}, indent=1))
     for b, v in res["fig4a_resistance_vs_charge_branch"].items():
         for n, r in v.items():

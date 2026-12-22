@@ -112,7 +112,7 @@ def rate_fits():
     J = {}
     status = {}
     for f in glob.glob(str(ROOT / "results" / "lispan" / "spandb_v5_rt" / "*.json")):
-        d = json.load(open(f))
+        d = json.load(open(f, encoding="utf-8"))
         if "cell" not in d:
             continue
         status[d["cell"]] = (d.get("status"), d.get("reason") or d.get("skip_reason") or "")

@@ -33,3 +33,7 @@ results/*
 # OS/editor
 .DS_Store
 Thumbs.db
+
+# Li-SPAN release: built archives and the text of the article (not part of the repository)
+zenodo_packages/
+paper/jes_revision/submitted/

@@ -261,10 +261,15 @@ def register(q_ref, v_ref, q, v, lo=0.05, hi=0.90, n=80, s_bounds=(0.25, 1.8)):
             "edge": bool(s <= s_bounds[0] * 1.02 or s >= s_bounds[1] * 0.98)}
 
 
-def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), ref_min_cycle=2):
+def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), ref_min_cycle=2, attempts=None):
     """Model-free decomposition of every cycling series: each cycle >= ref_min_cycle is registered on the series' first
     such cycle (register()).  A cycle counts when the registration misfit is <= max_rms mV (same threshold as the
-    network fits) and the stretch is not at a bound.  Returns (series DataFrame, long DataFrame)."""
+    network fits) and the stretch is not at a bound.  Returns (series DataFrame, long DataFrame).
+
+    The series table counts the rejected later cycles by reason (n_no_overlap, n_edge, n_rms; one reason per cycle,
+    in this order of precedence), so that the counts of a selection table come from the same pass as the results.
+    When `attempts` is a list, one record per attempted later cycle is appended to it (series, reference curve,
+    evaluated curve, outcome)."""
     grp = defaultdict(dict)
     for k in K:
         if k["type"] not in types or k["direction"] != "discharge" or k["cycle"] is None:
@@ -290,17 +295,27 @@ def registered_series(K, meta, min_span=20, max_rms=25.0, types=("cycling",), re
         g_s = kr["g_s_per_g_basis"]
         rows = [{"cycle": ref, "s": 1.0, "dV": 0.0, "rms": 0.0, "q_rel": 1.0, "x_delta": 1.0}]
         n_bad = 0
+        why = {"no_overlap": 0, "edge": 0, "rms": 0}
         for c in cyc[1:]:
             g = register(kr["q"], kr["V"], d[c]["q"], d[c]["V"])
-            if g is None or g["rms_mV"] > max_rms or g["edge"]:
+            outcome = "no_overlap" if g is None else "edge" if g["edge"] else "rms" if g["rms_mV"] > max_rms else "accepted"
+            if attempts is not None:
+                attempts.append({"series_id": sid, "cell": cell, "paper": meta.loc[cell]["paper"], "test": test, "i_mA_g": i,
+                                 "basis": basis, "ref_cycle": ref, "reference_curve_id": kr.get("curve"), "cycle": c,
+                                 "curve_id": d[c].get("curve"), "outcome": outcome,
+                                 "s": np.nan if g is None else g["s"], "dV_mV": np.nan if g is None else g["dV_mV"],
+                                 "rms_mV": np.nan if g is None else g["rms_mV"]})
+            if outcome != "accepted":
                 n_bad += 1
+                why[outcome] += 1
                 continue
             rows.append({"cycle": c, "s": g["s"], "dV": g["dV_mV"], "rms": g["rms_mV"], "q_rel": qe[c] / qe[ref],
                          "x_delta": g["x_delta"]})
         rec = {"cell": cell, "paper": m["paper"], "class": m["class"], "test": test, "i_mA_g": i, "basis": basis,
                "series": label, "series_id": sid,
                "i_per_gS": (i / g_s) if (i and g_s) else np.nan, "q_ref_per_gS": (qe[ref] / g_s) if g_s else np.nan,
-               "ref_cycle": ref, "n_good": len(rows), "n_bad": n_bad, "usable": len(rows) >= 2,
+               "ref_cycle": ref, "n_good": len(rows), "n_bad": n_bad, "n_no_overlap": why["no_overlap"], "n_edge": why["edge"],
+               "n_rms": why["rms"], "usable": len(rows) >= 2,
                "ref_partial": bool(float(np.min(kr["q"])) > 0.15 * qe[ref])}
         for k in ("year", "salt", "separator", "dopant", "s_frac", "loading_S_mg_cm2", "li_thickness_um", "es_ratio",
                   "temperature_C", "format", "synthesis_T_C", "li_metal", "electrode", "material"):

@@ -7,6 +7,7 @@
   "cells_in_meta": 332,
   "series_built": 331,
   "usable": 273,
+  "series_removed_by_capacity_filter": 1,
   "later_cycles_attempted": 751,
   "later_cycles_rejected": 176,
   "later_cycles_accepted": 575,
@@ -24,10 +25,9 @@
   ],
   "rejection_reasons_later_cycles": {
    "accepted": 575,
-   "no_overlap_70pct": 95,
-   "rms_above_25mV": 69,
+   "no_overlap_70pct": 96,
    "s_at_bound": 11,
-   "series_dropped_capacity_outlier": 1
+   "rms_above_25mV": 69
   }
  },
  "base": {

@@ -37,7 +37,7 @@ def _init():
     from dfn_pinn.lispan.geo_pinn import load_geo_model
     torch.set_num_threads(1)
     _W["m"] = load_geo_model(str(V5))[0]
-    d = json.loads((ROOT / "configs" / "lispan_chem_design_v3.json").read_text())
+    d = json.loads((ROOT / "configs" / "lispan_chem_design_v3.json").read_text(encoding="utf-8"))
     ch = {}
     for c in d.get("eval_cases", []):
         ch.setdefault(c["id"].split("_")[0], c["chem"])
@@ -213,7 +213,7 @@ STRESS_COLUMNS = ["geometry", "chem", "rate", "scenario", "kind", "s_true", "dV_
 def write_stress_rows(res_s):
     """One row per simulated case of the stress tests (read by make_si_tables.py and make_si_figures.py)."""
     import csv
-    with open(OUT / "a4_stress_rows.csv", "w", newline="") as f:
+    with open(OUT / "a4_stress_rows.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=STRESS_COLUMNS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for job in res_s:
@@ -228,7 +228,7 @@ def main():
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.rows_only:
-        write_stress_rows(json.loads((OUT / "a4_fv_tests.json").read_text())["stress"])
+        write_stress_rows(json.loads((OUT / "a4_fv_tests.json").read_text(encoding="utf-8"))["stress"])
         print("written a4_stress_rows.csv")
         return
     conv = [("low transport load", {"L_cat_um": 30.0, "f": 2.0}, 0.5), ("intermediate", {"L_cat_um": 100.0, "f": 1.5}, 2.0),
@@ -245,7 +245,7 @@ def main():
             print(r["geometry"], r["chem"], r["rate"], len(r["rows"]), round(time.time() - t0), "s", flush=True)
     order = {(g, c, r): k for k, (g, _, c, r) in enumerate(stress)}
     res_s.sort(key=lambda r: order[(r["geometry"], r["chem"], r["rate"])])      # job order, not completion order
-    (OUT / "a4_fv_tests.json").write_text(json.dumps({"convergence": res_c, "stress": res_s, "wall_s": time.time() - t0}, indent=1))
+    (OUT / "a4_fv_tests.json").write_text(json.dumps({"convergence": res_c, "stress": res_s, "wall_s": time.time() - t0}, indent=1), encoding="utf-8", newline="\n")
     write_stress_rows(res_s)
     print("written")
 

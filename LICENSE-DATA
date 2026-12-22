@@ -1,0 +1,29 @@
+Data license
+
+Copyright (c) 2026 Carlos H. Guerrero Navarro, Joshua Tran and Perla B. Balbuena
+
+Except where noted below, the following material of this repository and of its archived deposit is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+
+  - result files (JSON and CSV) under paper/jes_revision/results/, paper/jes_revision/companion/,
+    paper/jes_revision/figure_data/ and report/
+  - tables under paper/jes_revision/si_tables/
+  - figures under paper/jes_revision/figures/
+  - trained network weights, run metrics, stored fits without digitized points and simulated tests distributed in
+    the archived deposit (LiSPAN_weights.zip, LiSPAN_fits_without_curves.zip, LiSPAN_simulated_tests.zip)
+
+You may share and adapt this material for any purpose, provided that you give appropriate credit, provide a link to
+the license and indicate if changes were made. Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested credit: C. H. Guerrero Navarro, J. Tran and P. B. Balbuena, "Rate Capability and Capacity Fade in Li-SPAN
+Batteries: Physics-Informed Modeling and Curve Registration", with the DOI of the archived deposit.
+
+Not covered by this license
+
+  - Source code, which is licensed under the MIT License (see LICENSE).
+  - Material read or digitized from publications of third parties, including the files under data/literature_span/,
+    data/span_natmater2026/ and results/lispan/paper_digitized/. The rights to the underlying figures remain with
+    their publishers and authors. These files are kept for the reproducibility of earlier parts of the project
+    and are not part of the archived Li-SPAN deposit.
+  - Bibliographic identifiers (DOI, journal, year, first author) in paper/jes_revision/companion/publications.csv,
+    which are facts and carry no license.

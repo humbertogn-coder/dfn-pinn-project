@@ -1,0 +1,48 @@
+{
+ "_note": "Metadata of the Zenodo record, kept here as a copy of what is entered in the web form. It is not read by Zenodo: the record is uploaded by hand.",
+ "upload_type": "dataset",
+ "title": "Code, results and trained networks for \"Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration\"",
+ "creators": [
+  {
+   "name": "Guerrero Navarro, Carlos H.",
+   "affiliation": "Texas A&M University"
+  },
+  {
+   "name": "Tran, Joshua",
+   "affiliation": "Texas A&M University"
+  },
+  {
+   "name": "Balbuena, Perla B.",
+   "affiliation": "Texas A&M University"
+  }
+ ],
+ "description": "<p>Code, frozen results and trained networks for the article <em>Rate Capability and Capacity Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration</em> (C. H. Guerrero Navarro, J. Tran and P. B. Balbuena; submitted to the Journal of The Electrochemical Society).</p><p>The article analyses discharge curves of lithium–sulfurized polyacrylonitrile (Li–SPAN) cells collected from 297 publications with two methods: fits of a continuum discharge model through a physics-informed neural network that takes the cathode thickness and porosity as inputs, and the registration of each later discharge curve of a cycling test on a reference curve of the same test, which separates a narrowing of the curve along the capacity axis from a downward shift.</p><p><strong>Files</strong></p><ul><li><code>LiSPAN_code_and_results.zip</code>: the Git repository at the tagged commit, with the analysis scripts, the frozen result files (JSON and CSV), the figures, the tables of the Supporting Information, the companion files and the tests. The analysis is in <code>paper/jes_revision/</code>.</li><li><code>LiSPAN_weights.zip</code>: the four trained networks of the geometry-dependent surrogate, with configuration, metrics and training history, and the fixed-geometry surrogate used for comparison.</li><li><code>LiSPAN_fits_without_curves.zip</code>: the stored fits of the continuum model, one file per cell (171 cells with a rate fit, 77 cells with cycle fits), without the digitized points.</li><li><code>LiSPAN_simulated_tests.zip</code>: simulated tests of the parameter recovery (20 cells) and of the cycle fits.</li><li><code>README.md</code>, <code>RESULTS_MAP.md</code>, <code>DATA_DICTIONARY.md</code>, <code>PUBLIC_MANIFEST.json</code>, <code>SHA256SUMS</code>, <code>LICENSE</code>, <code>LICENSE-DATA</code>.</li></ul><p><strong>Not included.</strong> The 8,001 digitized voltage–capacity curves and the tables of the database are not part of this record: the curves were read from figures of published articles and their redistribution has not been cleared. The record gives the results derived from them and the DOIs of the 297 publications.</p><p><strong>Reproduction.</strong> With the code archive alone, the tables of the Supporting Information, the companion files and Figures 1–3, 5, 6, 8, 9, S2 and S4–S10 are rebuilt from the frozen results. With the weights and the simulated test, the surrogate can be evaluated and tested against the finite-volume solver. Repeating every analysis from the curves needs the database, which is available from the corresponding author on request. <code>README.md</code> gives the commands.</p><p><strong>Licenses.</strong> Code: MIT. Result files, tables, figures, trained weights, stored fits and simulated tests: CC BY 4.0.</p>",
+ "version": "1.0.0",
+ "language": "eng",
+ "access_right": "open",
+ "license": "cc-by-4.0",
+ "additional_license_note": "Code under the MIT License (LICENSE); data under CC BY 4.0 (LICENSE-DATA)",
+ "keywords": [
+  "lithium-sulfur batteries",
+  "sulfurized polyacrylonitrile",
+  "SPAN",
+  "physics-informed neural network",
+  "continuum model",
+  "rate capability",
+  "capacity fade",
+  "curve registration",
+  "literature data"
+ ],
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "https://github.com/humbertogn-coder/dfn-pinn-project/tree/lispan-jes-v1.0.0",
+   "resource_type": "software"
+  }
+ ],
+ "to_add_when_available": [
+  "ORCID of each creator",
+  "funding (funder and award number)",
+  "DOI of the article: relation isSupplementTo, resource type journal article"
+ ]
+}

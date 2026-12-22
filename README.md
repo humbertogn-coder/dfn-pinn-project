@@ -1,5 +1,15 @@
 # DFN PINN Project
 
+> **Li–SPAN article (December 2026).** The analysis, frozen results, figures and tables of *Rate Capability and Capacity
+> Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration* (C. H. Guerrero Navarro, J. Tran and
+> P. B. Balbuena, submitted to the Journal of The Electrochemical Society) are in
+> [`paper/jes_revision/`](paper/jes_revision/README.md); release tag `lispan-jes-v1.0.0`. The trained networks and the
+> stored fits are in the archived deposit on Zenodo (https://doi.org/10.5281/zenodo.25518426). To cite, see [`CITATION.cff`](CITATION.cff).
+> Code: MIT ([`LICENSE`](LICENSE)); results, figures and weights: CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)).
+
+The rest of this page describes the project in which that work started: physics-informed neural networks for the
+Doyle–Fuller–Newman model.
+
 Research project to implement and evaluate physics-informed neural networks (PINNs) for the full Doyle-Fuller-Newman model, focusing on:
 
 - reproducible reference solutions with PyBaMM

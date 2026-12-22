@@ -32,7 +32,7 @@ N = 60
 def cases():
     from dfn_pinn.lispan.geometry import in_domain, transport_load
     from dfn_pinn.lispan.params import LiSPANParams
-    design = json.loads((ROOT / "configs" / "lispan_geo_design_v5.json").read_text())
+    design = json.loads((ROOT / "configs" / "lispan_geo_design_v5.json").read_text(encoding="utf-8"))
     spec, gspec = design["spec"], design["geo_spec"]
     p0 = LiSPANParams()
     rng = np.random.default_rng(SEED)
@@ -86,7 +86,7 @@ def main():
                             "end_shift_max_pct": float(max(e[f"cliff_shift_pct@{c}"] for c in loaded)), "per_case": per}
         print(run, {k: (round(x, 2) if isinstance(x, float) else x) for k, x in res["runs"][run].items() if k != "per_case"}, flush=True)
     res["wall_s"] = time.time() - t0
-    (OUT / "a5_locked_test_set.json").write_text(json.dumps(res, indent=1))
+    (OUT / "a5_locked_test_set.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print("written")
 
 

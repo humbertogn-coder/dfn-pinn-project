@@ -1,5 +1,12 @@
 {
  "fig1": {
+  "publications": 297,
+  "cells": 2933,
+  "curves": 8001,
+  "cells_with_curves": 935,
+  "note": "schematic; the curves of panels c and d are illustrations"
+ },
+ "fig2": {
   "Literature corpus": {
    "screened": 542,
    "with extracted data": 297,
@@ -24,12 +31,14 @@
    "capacity fade \u2265 10 % (balance)": 125
   }
  },
- "fig2": {
+ "fig3": {
+  "locked_cases": 60,
+  "locked_mean": 1.9623800651654422,
+  "locked_max": 17.671293705439435,
+  "locked_above_5mV": 7,
   "selection_mean": 0.6451879978816705,
   "validation_mean": 4.519731330613575,
   "validation_max": 21.821504367656814,
-  "locked_mean": 1.9623800651654422,
-  "locked_max": 17.671293705439435,
   "known_truth_rms": {
    "v4": {
     "U1": 12.7071249499313,
@@ -62,191 +71,73 @@
     "Z": 2.156552862034409
    }
   },
-  "cells_theta": 128
+  "known_truth_cells": 20,
+  "true_Z_ohm_cm2": 20.0,
+  "Z_rms_relative_to_true": {
+   "v4": 0.6735316912102196,
+   "v5_load": 0.2908340453404551,
+   "v5_true": 0.10782764310172047
+  }
  },
- "fig3": {
+ "fig4": {
   "cell": "2019_Chen_088186_C2",
-  "doi": "10.1038/s41467-019-08818-6",
-  "fit_mV": 13.068002233355545,
   "interpolation": 20.49727137284892,
-  "label_interpolation": "1 A g$^{-1}$",
+  "label_interpolation": "1 A g\u207b\u00b9",
   "extrapolation": 86.83443641890976,
-  "label_extrapolation": "4 A g$^{-1}$",
-  "n_calibration": 128,
-  "n_interpolated": 155,
-  "n_extrapolated": 56,
-  "share_interpolated_within_25": 0.4967741935483871,
-  "share_extrapolated_within_25": 0.32142857142857145,
+  "label_extrapolation": "4 A g\u207b\u00b9",
+  "fit_mV": 13.068002233355545,
+  "calibration_currents": [
+   "0.4 A g\u207b\u00b9",
+   "2 A g\u207b\u00b9"
+  ],
+  "doi": "10.1038/s41467-019-08818-6",
+  "median_mV": {
+   "calibration": 16.386095086475528,
+   "interpolation": 25.089512544058977,
+   "extrapolation": 36.9269468069528
+  },
+  "n": {
+   "calibration_cells": 128,
+   "interpolated_predictions": 155,
+   "extrapolated_predictions": 56
+  },
   "loading_bins": [
    {
-    "label": "\u2264 0.64",
+    "label": "\u22640.64",
     "n": 24,
     "described": 15,
     "good": 22
    },
    {
-    "label": "0.64\u20131.00",
+    "label": "0.64\u20131",
     "n": 33,
     "described": 18,
     "good": 28
    },
    {
-    "label": "1.00\u20131.83",
+    "label": "1\u20131.83",
     "n": 14,
     "described": 4,
     "good": 10
    },
    {
-    "label": "> 1.83",
+    "label": ">1.83",
     "n": 24,
     "described": 3,
     "good": 11
    }
   ]
  },
- "fig4": {
-  "cells": 55,
-  "spearman_all": 0.5777777777777778,
-  "n_good": 45,
-  "spearman_good": 0.7084321475625822,
-  "n_described": 27,
-  "spearman_described": 0.7893772893772893,
-  "Z_below_1": 5,
-  "pairs": [
-   {
-    "pair": "Li 2017, C1\u2192C3",
-    "dZ": 20.872910970275086,
-    "sd": 5.857147118039081,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": true,
-    "no_reported_loading": true
-   },
-   {
-    "pair": "Li 2017, C2\u2192C4",
-    "dZ": -418.21325311539766,
-    "sd": 10.715702144107544,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": true,
-    "no_reported_loading": true
-   },
-   {
-    "pair": "Chen 2018, C1\u2192C2",
-    "dZ": 20.159292894823935,
-    "sd": 3.8663676542556877,
-    "d_charge_slope": 2.0967539669657267,
-    "bound_or_non_unique": true,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Chen 2018, C1\u2192C4",
-    "dZ": 70.17672303588455,
-    "sd": 3.608162441113293,
-    "d_charge_slope": 19.444836521678635,
-    "bound_or_non_unique": true,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Chen 2018, C2\u2192C4",
-    "dZ": 50.017430141060615,
-    "sd": 3.856504633737575,
-    "d_charge_slope": 17.34808255471291,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Li 2018, C1\u2192C8",
-    "dZ": 0.00012149348943029651,
-    "sd": 14.584233904051942,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Chen 2019, C1\u2192C2",
-    "dZ": -31.595910639616374,
-    "sd": 4.426399164436975,
-    "d_charge_slope": -10.195692752137553,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Chen 2020, C1\u2192C2",
-    "dZ": -33.10104874660777,
-    "sd": 9.069887656316846,
-    "d_charge_slope": -44.028502888664235,
-    "bound_or_non_unique": true,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Liu 2022, C1\u2192C2",
-    "dZ": 6.666287525748139,
-    "sd": 3.6790164394501566,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": true,
-    "no_reported_loading": true
-   },
-   {
-    "pair": "Guo 2023, C1\u2192C4",
-    "dZ": -44.416730976886484,
-    "sd": 3.6358207022991156,
-    "d_charge_slope": -14.474096520348112,
-    "bound_or_non_unique": true,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Wu 2023b, C1\u2192C2",
-    "dZ": -163.53052198534562,
-    "sd": 9.9926188066439,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": true,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Chen 2024, C1\u2192C2",
-    "dZ": 113.75655833927739,
-    "sd": 5.752455410945051,
-    "d_charge_slope": 253.30935693007825,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Liu 2024, C2\u2192C3",
-    "dZ": 16.564744873535165,
-    "sd": 3.307257873369484,
-    "d_charge_slope": NaN,
-    "bound_or_non_unique": false,
-    "no_reported_loading": true
-   },
-   {
-    "pair": "Qin 2024, C1\u2192C2",
-    "dZ": 4.3736699224552,
-    "sd": 3.799415600003558,
-    "d_charge_slope": -28.379841797381168,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Qin 2024, C1\u2192C3",
-    "dZ": -17.250547707606863,
-    "sd": 3.916552497751103,
-    "d_charge_slope": -50.60105854853284,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   },
-   {
-    "pair": "Qin 2024, C2\u2192C3",
-    "dZ": -21.624217630062063,
-    "sd": 3.903453992472612,
-    "d_charge_slope": -22.221216751151672,
-    "bound_or_non_unique": false,
-    "no_reported_loading": false
-   }
-  ]
- },
  "fig5": {
-  "cells": 246,
-  "below_axis": 3,
-  "publications_with_lines": 24,
+  "cells_all_criteria": 27,
+  "spearman_all_criteria": 0.7893772893772893,
+  "cells_with_charge_data": 55,
+  "spearman_all": 0.5777777777777778,
+  "median_Z_over_slope_all_criteria": 0.5904832862996935,
+  "pairs_with_charge_data": 10,
+  "pairs_same_direction": 9
+ },
+ "fig6": {
   "between": {
    "slope_mV_per_wt": 4.191611494863068,
    "ci95": [
@@ -263,127 +154,154 @@
    ],
    "p": 0.10279852464212301
   },
-  "U1_by_class": {
-   "carbonate": {
-    "n": 26,
-    "median_V": 2.1980016199559262
-   },
-   "ether (dilute)": {
-    "n": 14,
-    "median_V": 2.2299259660283575
-   },
-   "LHCE": {
-    "n": 6,
-    "median_V": 2.204899872829563
-   },
-   "other liquid": {
-    "n": 3,
-    "median_V": 2.210993313824216
-   }
-  },
-  "U1_ether_vs_carbonate_mV": [
-   46.90259083178422,
-   14.248558589532152,
-   79.55662307403628,
-   0.004874801404636892
-  ]
- },
- "fig6": {
-  "example": {
-   "cell": "2019_Chen_9b09215_C1",
-   "ref_cycle": 60.0,
-   "cycle": 180.0,
-   "s": 0.7544290368949613,
-   "delta_mV": 64.21195357532591,
-   "x": 0.9847631677041172,
-   "rms_mV": 4.7998868080456605,
-   "Q_n_over_Q_ref": 0.7470830982988451
-  },
-  "s": {
-   "n": 116,
-   "cells": 45,
-   "pearson": 0.9548507603676009,
-   "spearman": 0.9514627301733749,
-   "mean_difference": -0.0037049694180495826,
-   "median_difference": -1.982720014503947e-06,
-   "central_95pct_of_differences": [
-    -0.13106685425797956,
-    0.041430142358084884
-   ]
-  },
-  "dV_reg": {
-   "n": 116,
-   "cells": 45,
-   "pearson": 0.977673709410771,
-   "spearman": 0.9704071041402375,
-   "mean_difference": 2.9179280066891704,
-   "median_difference": 1.631437076383154,
-   "central_95pct_of_differences": [
-    -38.267841877519615,
-    36.29315196087097
+  "U1_ether_minus_carbonate_mV": {
+   "all": [
+    46.90259083178349,
+    14.24855858953076,
+    79.55662307403622,
+    0.0048748014046384154
+   ],
+   "without_poorly_identified_or_box_edge": [
+    30.2706858497252,
+    2.5996495838933704,
+    57.94172211555703,
+    0.03202491793981224
+   ],
+   "without_any_flag_except_misfit": [
+    21.318884908365956,
+    -33.025322564402074,
+    75.66309238113399,
+    0.441963760735802
    ]
   }
  },
  "fig7": {
-  "series": 125,
-  "components_q25_med_q75": {
-   "F_obs": [
-    0.1474467410770539,
-    0.23437065368567467,
-    0.4024614790536468
-   ],
-   "F_scale": [
-    0.12607859399521937,
-    0.21531270458675866,
-    0.3756694328086252
-   ],
-   "F_cut": [
-    0.008988565415508722,
-    0.019749236815950633,
-    0.03331945123088701
-   ],
-   "r_bal": [
-    -0.02306725722871308,
-    -0.01230027432099973,
-    0.007513214735191469
-   ]
+  "example": {
+   "cell": "2019_Chen_9b09215_C1",
+   "reference_cycle": 60.0,
+   "cycle": 180.0,
+   "s": 0.7544290368949613,
+   "delta_mV": 64.21195357532591,
+   "rms_mV": 4.7998868080456605,
+   "x": 0.9847631677041172
   },
-  "share_q": [
-   0.8456450883806553,
-   0.968064811219443,
-   1.0375350658111195
-  ],
-  "share_above_1": 43,
-  "branch_cycles": 483,
-  "branch_big": 375,
-  "branch_opposite": 337,
-  "branch_outside_axes": 8
+  "sample": "all",
+  "later_cycles": 116,
+  "cells": 45,
+  "s_registration": {
+   "pearson": 0.9548507603676009,
+   "spearman": 0.9514627301733749,
+   "mean_difference": -0.0037049694180495826
+  },
+  "dV_registration_mV": {
+   "pearson": 0.977673709410771,
+   "spearman": 0.9704071041402375,
+   "mean_difference": 2.9179280066891704
+  }
  },
  "fig8": {
+  "series": 125,
+  "publications": 74,
+  "components_percent_q25_med_q75": {
+   "F_obs": [
+    14.744674107705391,
+    23.437065368567467,
+    40.24614790536468
+   ],
+   "F_scale": [
+    12.607859399521937,
+    21.531270458675866,
+    37.56694328086252
+   ],
+   "F_cut": [
+    0.8988565415508721,
+    1.9749236815950633,
+    3.331945123088701
+   ],
+   "r_bal": [
+    -2.306725722871308,
+    -1.2300274320999731,
+    0.7513214735191469
+   ]
+  },
+  "share_median_percent": 96.8064811219443,
+  "share_above_100": 43,
+  "share_below_0": 1,
+  "branch_cycles": 483,
+  "median_change_discharge_mV": -44.389473190076025,
+  "median_change_charge_mV": 63.73374601372106,
+  "cycles_with_discharge_change_of_20mV": 375,
+  "of_these_opposite_directions": 337
+ },
+ "fig9": {
   "series": 263,
-  "range": [
-   -65.74877399806029,
-   182.49503686749983
-  ],
-  "medians_by_label": {
-   "not_reported": 7.688748063588785,
-   "unmodified_stated": 9.109698108692813,
-   "Se_Te": 2.8797138829866795,
-   "other": 2.364366485354984
+  "by_modification": {
+   "Not specified": {
+    "series": 167,
+    "median": 7.688748063588785,
+    "q25": 1.5047140889982735,
+    "q75": 16.69204565363956
+   },
+   "Unmodified": {
+    "series": 22,
+    "median": 9.109698108692813,
+    "q25": -0.7956840006705354,
+    "q75": 33.218077540982435
+   },
+   "Se or Te": {
+    "series": 37,
+    "median": 2.8797138829866795,
+    "q25": -2.030570203274588,
+    "q75": 10.598716772824906
+   },
+   "Other modifiers": {
+    "series": 37,
+    "median": 2.364366485354984,
+    "q25": -0.05991104242001979,
+    "q75": 8.59183820449137
+   }
+  },
+  "reduction_at_equal_cycles": {
+   "50": [
+    2.3404234458605955,
+    0.8063738129799237,
+    3.7217372513909592
+   ],
+   "100": [
+    2.0485496553304667,
+    -2.977041300592056,
+    4.981928331930322
+   ],
+   "200": [
+    3.769462530782591,
+    -7.013372824476977,
+    6.190925110498846
+   ]
   },
   "pairs": 14,
   "publications_pairs": 11,
   "pairs_with_control_without_statement": 4,
-  "class_medians": {
-   "carbonate": 5.1981100295383555,
-   "other_liquid": 5.433947567703459,
-   "polymer_solid": 9.703095429348162
+  "by_electrolyte_class": {
+   "Carbonate": {
+    "series": 135,
+    "median": 5.1981100295383555,
+    "q25": 0.7069486952649562,
+    "q75": 15.852260018959887
+   },
+   "Other liquid": {
+    "series": 107,
+    "median": 5.433947567703459,
+    "q25": 0.09522914279167219,
+    "q75": 15.215942973203646
+   },
+   "Polymer or solid": {
+    "series": 18,
+    "median": 9.703095429348162,
+    "q25": 5.042080443258866,
+    "q75": 25.72659943443502
+   }
   },
-  "class_n": [
-   135,
-   107,
-   18
-  ]
+  "series_without_reported_electrolyte": 3
  },
  "figS1": {
   "geo_v5_warm_s0": {

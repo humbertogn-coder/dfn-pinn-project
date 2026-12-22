@@ -112,3 +112,20 @@ def test_register_truncated_discharge_goes_to_the_cut_off_term():
     g = register(q, v, q[:n], v[:n])                  # same profile stopped at 80 % of the capacity
     assert abs(g["s"] - 1.0) < 0.004 and abs(g["dV_mV"]) < 2.0
     assert abs(g["x_delta"] - q[n - 1] / q[-1]) < 0.01  # the loss is in s(1 - x), not in 1 - s
+
+
+def test_rejected_cycles_are_counted_by_reason_in_the_same_pass():
+    from datasets import registered_series
+    K = [_curve("C3", "T1", 500.0, "S", c, s=s) for c, s in ((10, 1.0), (30, 0.95), (60, 0.90))]
+    # a later cycle that cannot be superposed on the reference: misfit above the threshold
+    bad = _curve("C3", "T1", 500.0, "S", 90, s=0.9)
+    bad["V"] = bad["V"] + 0.12 * np.sin(np.linspace(0.0, 25.0, len(bad["V"])))
+    K.append(bad)
+    attempts = []
+    G, GL = registered_series(K, _meta(["C3"]), ref_min_cycle=10, attempts=attempts)
+    g = G.iloc[0]
+    assert g.n_bad == g.n_no_overlap + g.n_edge + g.n_rms
+    assert len(attempts) == 3                                   # one record per later cycle
+    assert sum(a["outcome"] == "accepted" for a in attempts) == (GL.dn > 0).sum()
+    assert sum(a["outcome"] != "accepted" for a in attempts) == g.n_bad == 1
+    assert {a["outcome"] for a in attempts} <= {"accepted", "no_overlap", "edge", "rms"}

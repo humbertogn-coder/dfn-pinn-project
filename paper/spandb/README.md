@@ -1,5 +1,8 @@
 # Test manuscript on SPAN-DB (2026-11-28)
 
+> **Note (2026-12-22).** `manuscript.md` and `supporting_information.md` of this draft are no longer in the repository.
+> The draft became the article in `paper/jes_revision/`; the figures and the script here are kept as a record.
+
 A first full draft, written as an exercise at the owner's request: "Mining the published voltage curves of Li-SPAN
 batteries with a physics-informed neural network and model-free curve registration", with Supporting Information.
 It is a different paper from `paper/manuscript/` (the single-cell PINN paper of October 2026).

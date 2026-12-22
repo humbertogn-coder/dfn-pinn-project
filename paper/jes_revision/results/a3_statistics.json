@@ -1759,6 +1759,8 @@
   "reported_per_g_sulfur_only": {
    "cells": 110,
    "publications": 62,
+   "with_valid_capacity": 109,
+   "above_1675": 71,
    "q1_per_gS_q": [
     1585.3,
     1795.24,

@@ -38,7 +38,7 @@ import analyze_spandb as A  # noqa: E402
 
 OUT = ROOT / "paper" / "jes_revision" / "results"
 SP = Path(os.environ["SPANDB"])
-EXP = json.load(open(ROOT / "report" / "explore" / "explore_spandb.json"))
+EXP = json.load(open(ROOT / "report" / "explore" / "explore_spandb.json", encoding="utf-8"))
 
 _EXPLICIT = re.compile(r"^(none|no\b|0(\.0+)?\s*(wt|at|mol)?\s*%)|no added|undoped|pristine|control", re.I)
 
@@ -154,8 +154,9 @@ def fade(T, meta, K):
                           for c, d in g.groupby("class")}
     out["axis_range_fig8"] = {"below_-30": int((g.s_loss_100 < -30).sum()), "above_60": int((g.s_loss_100 > 60).sum()),
                               "min": float(g.s_loss_100.min()), "max": float(g.s_loss_100.max()), "negative": int((g.s_loss_100 < 0).sum())}
-    g[["cell", "paper", "class", "material", "label3", "modified", "span", "ref_cycle", "last_cycle", "s_loss_100", "q_loss_100", "dV_100",
-       "s_loss_at50", "s_loss_at100", "s_loss_at200", "median_rms"]].to_csv(OUT / "a3_series.csv", index=False)
+    assert g.series_id.is_unique
+    g[["series_id", "cell", "paper", "test", "i_mA_g", "basis", "class", "material", "label3", "modified", "span", "ref_cycle", "last_cycle",
+       "s_loss_100", "q_loss_100", "dV_100", "s_loss_at50", "s_loss_at100", "s_loss_at200", "median_rms"]].to_csv(OUT / "a3_series.csv", index=False)
     return out
 
 
@@ -288,11 +289,17 @@ def first_cycle(T, K_all):
     F["basis_reported"] = F.cell.map(lambda c: "/".join(sorted(raw.get(c, {"?"}))))
     out["basis_of_first_cycle_curves"] = F.basis_reported.value_counts().to_dict()
     S = F[F.basis_reported == "S"]
-    out["reported_per_g_sulfur_only"] = {"cells": int(len(S)), "publications": int(S.paper.nunique()), "q1_per_gS_q": q3(S.q1_per_gS),
+    out["reported_per_g_sulfur_only"] = {"cells": int(len(S)), "publications": int(S.paper.nunique()),
+                                         "with_valid_capacity": int(S.q1_per_gS.notna().sum()),
+                                         "above_1675": int((S.q1_per_gS.dropna() > 1675).sum()), "q1_per_gS_q": q3(S.q1_per_gS),
                                          "share_above_1675": float((S.q1_per_gS.dropna() > 1675).mean()), "ratio_q": q3(S.q1_over_q2)}
     conv = F[(F.basis_reported != "S") & F.q1_per_gS.notna()]
     out["converted_with_reported_sulfur_content"] = {"cells": int(len(conv)), "q1_per_gS_q": q3(conv.q1_per_gS),
                                                      "share_above_1675": float((conv.q1_per_gS.dropna() > 1675).mean())}
+    # one row per cell: basis as stored, first discharge per gram of sulfur (empty when it cannot be expressed per gram of
+    # sulfur), whether that value was converted from another basis, and the ratio to the later cycle
+    F.assign(converted_from_another_basis=(F.basis_reported != "S") & F.q1_per_gS.notna())[
+        ["cell", "paper", "basis_reported", "q1_per_gS", "converted_from_another_basis", "q1_over_q2"]].to_csv(OUT / "a3_first_cycle.csv", index=False)
     return out
 
 

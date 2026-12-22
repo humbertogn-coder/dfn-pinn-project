@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article and the archived release."
+title: "Code and results for 'Rate Capability and Capacity Fade in Li-SPAN Batteries: Physics-Informed Modeling and Curve Registration'"
+type: software
+doi: "10.5281/zenodo.25518426"
+version: 1.0.0
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/humbertogn-coder/dfn-pinn-project"
+authors:
+  - family-names: "Guerrero Navarro"
+    given-names: "Carlos H."
+    affiliation: "Department of Chemical Engineering, Texas A&M University"
+  - family-names: "Tran"
+    given-names: "Joshua"
+    affiliation: "Department of Chemical Engineering, Texas A&M University"
+  - family-names: "Balbuena"
+    given-names: "Perla B."
+    affiliation: "Department of Chemical Engineering, Texas A&M University"
+keywords:
+  - lithium-sulfur batteries
+  - sulfurized polyacrylonitrile
+  - physics-informed neural network
+  - continuum model
+  - capacity fade
+  - rate capability
+preferred-citation:
+  type: article
+  title: "Rate Capability and Capacity Fade in Li-SPAN Batteries: Physics-Informed Modeling and Curve Registration"
+  authors:
+    - family-names: "Guerrero Navarro"
+      given-names: "Carlos H."
+    - family-names: "Tran"
+      given-names: "Joshua"
+    - family-names: "Balbuena"
+      given-names: "Perla B."
+  journal: "Journal of The Electrochemical Society"
+  year: 2026
+  status: submitted

@@ -1,0 +1,18 @@
+panel,unit,step,count
+a,publications,screened,542
+a,publications,with extracted data,297
+a,publications,with digitized curves,281
+a,curves,digitized,8001
+a,curves,voltage vs specific capacity,7317
+a,curves,nominal ambient or temperature not reported,6769
+a,curves,"of these, stated 15–35 °C",2103
+b,cells,two or more currents,171
+b,cells,fitted (pair in rate range),141
+b,cells,"eligible: ambient test, Li reference",128
+b,cells,calibration-compatible (≤ 25 mV),94
+b,cells,all applicability criteria,54
+c,series,two or more cycles,551
+c,series,reference at cycle ≥ 10 and a later cycle,332
+c,series,accepted,273
+c,series,span ≥ 20 cycles (rates),263
+c,series,capacity fade ≥ 10 % (balance),125

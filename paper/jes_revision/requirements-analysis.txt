@@ -1,0 +1,9 @@
+# Versions with which the frozen results of paper/jes_revision/ were written (Python 3.13.18).
+# Other recent versions are expected to work; the last digits of some statistics can differ.
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+statsmodels==0.15.0
+matplotlib==3.11.2
+torch==2.16.0        # only for the surrogate (levels 2 and 3)
+pytest

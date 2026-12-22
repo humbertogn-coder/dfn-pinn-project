@@ -1,0 +1,25 @@
+geometry_given_to_the_fit,parameter,unit,rms_error
+Fixed geometry,U1,mV,12.7071249499313
+Fixed geometry,U2,mV,16.004051370725985
+Fixed geometry,U3,mV,51.74812488985083
+Fixed geometry,b12,%,1.922498268626921
+Fixed geometry,b3,%,5.387748086425818
+Fixed geometry,k1,%,73.53608871752326
+Fixed geometry,u,%,3.3099836768531894
+Fixed geometry,Z,ohm cm2,13.470633824204391
+Loading only,U1,mV,3.3041577125636072
+Loading only,U2,mV,1.916749327537258
+Loading only,U3,mV,5.161959243123834
+Loading only,b12,%,1.044243769101904
+Loading only,b3,%,0.7309181855202959
+Loading only,k1,%,6.738057225084879
+Loading only,u,%,0.13420058922896116
+Loading only,Z,ohm cm2,5.816680906809101
+Known geometry,U1,mV,1.5023088487339904
+Known geometry,U2,mV,2.0112155129834433
+Known geometry,U3,mV,4.595262100812573
+Known geometry,b12,%,0.6446736171372176
+Known geometry,b3,%,0.468987659751548
+Known geometry,k1,%,3.6868321202232295
+Known geometry,u,%,0.15000413656513784
+Known geometry,Z,ohm cm2,2.156552862034409

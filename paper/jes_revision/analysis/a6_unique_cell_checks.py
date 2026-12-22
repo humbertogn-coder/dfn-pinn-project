@@ -47,14 +47,14 @@ def boot_rho(z, r, paper, n=4000, seed=0):
 
 
 def main():
-    R = list(csv.DictReader(open(ROOT / "report/explore/tables/rate_test_branches.csv")))
+    R = list(csv.DictReader(open(ROOT / "report/explore/tables/rate_test_branches.csv", encoding="utf-8")))
     best = {}
     for r in R:
         k = r["cell"]
         if k not in best or num(r["n_currents"]) > num(best[k]["n_currents"]):
             best[k] = r
     U = list(best.values())
-    F = {r["cell"]: r for r in csv.DictReader(open(ROOT / "report/spandb/analysis_v5_rt.csv"))
+    F = {r["cell"]: r for r in csv.DictReader(open(ROOT / "report/spandb/analysis_v5_rt.csv", encoding="utf-8"))
          if r["room_temperature"] == "True" and r["anode_reference"] == "Li"}
     res = {"rows_in_table": len(R), "unique_cells": len(U), "publications": len({r["paper"] for r in U}),
            "cells_listed_twice": sorted({r["cell"] for r in R if sum(x["cell"] == r["cell"] for x in R) > 1}),
@@ -80,7 +80,7 @@ def main():
                      "median_Z": float(np.median(z)), "median_slope": float(np.median(rc)), "Z_below_1": int((z < 1).sum())}
     res["fitted_Z_vs_charge_branch_slope"] = val
     # first cycle: denominators of each statement (the stored table has 319 rows; 4 have no later discharge curve)
-    FC = list(csv.DictReader(open(ROOT / "report/explore/tables/first_cycle.csv")))
+    FC = list(csv.DictReader(open(ROOT / "report/explore/tables/first_cycle.csv", encoding="utf-8")))
     ratio = np.array([num(r["q1_over_q2"]) for r in FC]); ok = np.isfinite(ratio)
     dv = np.array([num(r["discharge_voltage_gain_mV"]) for r in FC]); cv = np.array([num(r["charge_voltage_gain_mV"]) for r in FC])
     both = np.isfinite(dv) & np.isfinite(cv)
@@ -93,7 +93,7 @@ def main():
                           "charge_voltage_change_mV_median_both": float(np.median(cv[both])),
                           "cells_with_discharge_voltage_change": int(np.isfinite(dv).sum()), "discharge_voltage_change_mV_median_all": float(np.nanmedian(dv)),
                           "dilute_ether_by_LiNO3": lino3}
-    (OUT / "a6_unique_cell_checks.json").write_text(json.dumps(res, indent=1))
+    (OUT / "a6_unique_cell_checks.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(res, indent=1))
 
 

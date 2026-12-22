@@ -137,10 +137,10 @@ def headline(G, GL):
     return out, a
 
 
-def run_variant(K, meta, reg=None, ref_min_cycle=10):
+def run_variant(K, meta, reg=None, ref_min_cycle=10, attempts=None):
     D.register = reg or REGISTER0
     try:
-        G, GL = D.registered_series(K, meta, ref_min_cycle=ref_min_cycle)
+        G, GL = D.registered_series(K, meta, ref_min_cycle=ref_min_cycle, attempts=attempts)
     finally:
         D.register = REGISTER0
     return G, GL
@@ -162,36 +162,25 @@ def funnel(K, meta):
            "of_these_with_known_current": len(known_i),
            "with_reference_at_cycle_10_or_later_and_a_later_cycle": len(with_ref),
            "cells_in_meta": int(sum(k[0] in meta.index for k in with_ref))}
-    G, GL = run_variant(K, meta)
+    attempts = []
+    G, GL = run_variant(K, meta, attempts=attempts)
     out["series_built"] = int(len(G)); out["usable"] = int(G.usable.sum())
+    out["series_removed_by_capacity_filter"] = out["cells_in_meta"] - out["series_built"]
     out["later_cycles_attempted"] = int((G.n_good - 1).clip(lower=0).sum() + G.n_bad.sum())
     out["later_cycles_rejected"] = int(G.n_bad.sum()); out["later_cycles_accepted"] = int((GL.dn > 0).sum())
     out["series_without_accepted_later_cycle"] = int((~G.usable).sum())
     out["usable_with_span_20"] = int((G.usable & G.s_loss_100.notna()).sum())
     out["usable_reference_cycle_q"] = q3(G[G.usable].ref_cycle); out["usable_span_q"] = q3(G[G.usable].span)
-    # reasons of rejection, recomputed
-    reasons = defaultdict(int)
-    for (cell, test, i, basis), d in with_ref.items():
-        if cell not in meta.index:
-            continue
-        qe = {c: float(np.max(d[c]["q"])) for c in d}
-        cyc = sorted(c for c in d if c >= 10)
-        cyc = [c for c in cyc if not any(qe[c] < D.OUTLIER_Q * qe[c2] for c2 in cyc if c2 > c)]
-        if len(cyc) < 2:
-            reasons["series_dropped_capacity_outlier"] += 1
-            continue
-        kr = d[cyc[0]]
-        for c in cyc[1:]:
-            g = REGISTER0(kr["q"], kr["V"], d[c]["q"], d[c]["V"])
-            if g is None:
-                reasons["no_overlap_70pct"] += 1
-            elif g["edge"]:
-                reasons["s_at_bound"] += 1
-            elif g["rms_mV"] > 25:
-                reasons["rms_above_25mV"] += 1
-            else:
-                reasons["accepted"] += 1
-    out["rejection_reasons_later_cycles"] = dict(reasons)
+    # reasons of rejection, counted in the same pass as the results (one reason per later cycle, in this order of
+    # precedence: no overlap, s at a bound, misfit); a series removed by the capacity filter has no attempted cycle
+    reasons = {"accepted": out["later_cycles_accepted"], "no_overlap_70pct": int(G.n_no_overlap.sum()),
+               "s_at_bound": int(G.n_edge.sum()), "rms_above_25mV": int(G.n_rms.sum())}
+    A = pd.DataFrame(attempts)
+    assert len(A) == out["later_cycles_attempted"] == sum(reasons.values()), (len(A), out["later_cycles_attempted"], reasons)
+    assert reasons["no_overlap_70pct"] + reasons["s_at_bound"] + reasons["rms_above_25mV"] == out["later_cycles_rejected"]
+    assert not A.duplicated(["series_id", "cycle"]).any()
+    A.to_csv(OUT / "a2_registration_attempts.csv", index=False)
+    out["rejection_reasons_later_cycles"] = reasons
     return out, G, GL
 
 

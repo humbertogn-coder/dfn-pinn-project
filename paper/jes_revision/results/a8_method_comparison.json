@@ -1,0 +1,61 @@
+{
+ "definition": "later cycles marked 'described' by the stored cycle fits of the continuum model, registered on the reference curve of that fit; s of the model is the capacity scale relative to its reference",
+ "sign_conventions": {
+  "s": "capacity scale of the later cycle relative to the reference (1 = unchanged)",
+  "dV": "positive when the later curve is lower than the reference, in mV"
+ },
+ "described_later_cycles": 116,
+ "all_with_a_registration_result": {
+  "later_cycles": 116,
+  "cells": 45,
+  "publications": 31,
+  "capacity_scale": {
+   "pearson": 0.9548507603676007,
+   "spearman": 0.9514627301733749,
+   "median_abs_difference": 0.0067798418227102974,
+   "mean_difference_registration_minus_model": -0.0037049694180495826
+  },
+  "voltage_shift_mV": {
+   "pearson": 0.9776737094107705,
+   "spearman": 0.9704071041402375,
+   "median_abs_difference": 3.7203797408189647,
+   "mean_difference_registration_minus_model": 2.9179280066891704
+  },
+  "median_misfit_mV": {
+   "registration": 9.489925783854009,
+   "model": 16.628476819881204
+  }
+ },
+ "exclusions": {
+  "registration_no_overlap": 0,
+  "registration_s_at_bound": 0,
+  "registration_misfit_above_25mV": 4,
+  "cell_not_eligible_in_rate_analysis": 3,
+  "cycling_test_outside_nominal_ambient": 3,
+  "any": 6,
+  "cells_not_eligible": [
+   "2020_Jiang_202005991_C6"
+  ]
+ },
+ "restricted_sample": {
+  "later_cycles": 110,
+  "cells": 44,
+  "publications": 30,
+  "capacity_scale": {
+   "pearson": 0.9392677350033978,
+   "spearman": 0.9463607059937335,
+   "median_abs_difference": 0.006374218855617841,
+   "mean_difference_registration_minus_model": -0.00456993717794775
+  },
+  "voltage_shift_mV": {
+   "pearson": 0.979245727614778,
+   "spearman": 0.9697495660798414,
+   "median_abs_difference": 3.5365653333887845,
+   "mean_difference_registration_minus_model": 2.005013992092978
+  },
+  "median_misfit_mV": {
+   "registration": 8.76667352771406,
+   "model": 16.680547153656075
+  }
+ }
+}

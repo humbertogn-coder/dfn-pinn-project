@@ -1,0 +1,12 @@
+# Paths left out of `git archive` and of the source archives that GitHub builds for a release.
+# They stay in the repository; they are not part of the archived Li-SPAN deposit.
+
+# curves digitized from figures of publications of third parties (earlier parts of the project)
+data/literature_span export-ignore
+data/span_natmater2026 export-ignore
+results/lispan/paper_digitized export-ignore
+
+# drafts of a different article and internal working notes
+paper/manuscript export-ignore
+docs/PROJECT_STATE_snapshot.md export-ignore
+AGENTS.md export-ignore

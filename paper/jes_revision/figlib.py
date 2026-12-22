@@ -42,11 +42,11 @@ LOG = {}                                 # numbers printed on the figures, writt
 
 
 def jload(path):
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def rows(path):
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -93,6 +93,6 @@ def strip(ax, x0, y, width=0.32, seed=0, **kw):
 def write_log():
     """Merge the numbers of the figures drawn in this run into figures/figures.json."""
     path = FIG / "figures.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     old.update(LOG)
-    path.write_text(json.dumps(dict(sorted(old.items())), indent=1, default=float))
+    path.write_text(json.dumps(dict(sorted(old.items())), indent=1, default=float), encoding="utf-8", newline="\n")

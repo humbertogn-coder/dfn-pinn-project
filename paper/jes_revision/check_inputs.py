@@ -1,16 +1,19 @@
 #!/usr/bin/env python
-"""Check the inputs of the JES revision that are not in the repository, with SHA-256 checksums and package versions.
+"""Check the inputs of the analysis that are not in the repository, with SHA-256 checksums and package versions.
 
-    export SPANDB=/path/to/spandb_final           # database snapshot (db/*.csv and curves/*.csv)
-    python paper/jes_revision/check_inputs.py     # compare with inputs_sha256.json
-    python paper/jes_revision/check_inputs.py --write   # record the checksums of the inputs at hand
+    export SPANDB=/path/to/spandb_final                       # database snapshot (db/*.csv and curves/*.csv)
+    python paper/jes_revision/check_inputs.py                 # compare with inputs_sha256.json
+    python paper/jes_revision/check_inputs.py --public        # only the inputs of the public deposit (no database)
+    python paper/jes_revision/check_inputs.py --write         # record the checksums (refused when an input is missing)
 
-Two levels of reproduction are possible (README.md):
-1. From the frozen results in paper/jes_revision/results/: tables, numbering, manifest and most figures. Needs only the
-   repository (Figures 3a and 6a also read example curves from the snapshot).
-2. From the data and the trained weights: every analysis script. Needs the database snapshot, the four training runs of
-   the surrogate and the stored rate fits listed below, which are git-ignored or outside the repository.
-A missing input is reported with the path where it is expected; nothing is downloaded.
+Levels of reproduction (README.md):
+1. From the frozen results in paper/jes_revision/results/: tables, manifest and most figures. Needs only the repository.
+2. With the public deposit (trained weights, simulated test, fits without the digitized points): the surrogate itself
+   and the tests against the finite-volume solver.
+3. From the database snapshot and the complete fits: every analysis script. The snapshot and the digitized curves are
+   not public.
+A missing input, an input that differs from the ledger and an input without an entry in the ledger are errors (exit
+code 1); each is reported with the path where it is expected.  Nothing is downloaded.
 """
 from __future__ import annotations
 
@@ -82,9 +85,15 @@ def versions():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="record the checksums of the inputs at hand in inputs_sha256.json")
+    ap.add_argument("--public", action="store_true",
+                    help="check only the inputs of the public deposit: weights and the simulated test (the fits of the deposit carry "
+                         "no digitized points and have their own checksums in SHA256SUMS)")
     a = ap.parse_args()
     found, missing = {}, []
-    for name, (kind, files, where) in inputs().items():
+    todo = inputs()
+    if a.public:
+        todo = {k: v for k, v in todo.items() if k.startswith("weights/") or k.startswith("known_truth")}
+    for name, (kind, files, where) in todo.items():
         present = [(rel, p) for rel, p in files if p.exists()]
         if kind == "missing" or not present or (kind == "file" and len(present) != len(files)):
             missing.append((name, str(where)))
@@ -93,20 +102,26 @@ def main():
     ver = versions()
     print("versions:", ", ".join(f"{k} {v}" for k, v in ver.items()))
     if a.write:
-        LEDGER.write_text(json.dumps({"inputs": found, "versions_when_written": ver}, indent=1) + "\n")
+        if missing or a.public:
+            for name, where in missing:
+                print(f"{'MISSING':12s} {name}: expected at {where}")
+            print(f"{LEDGER.name} not written: the ledger is recorded only with every input at hand")
+            return 1
+        LEDGER.write_text(json.dumps({"inputs": found, "versions_when_written": ver}, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"written {LEDGER.name}: {len(found)} inputs")
-        return 0 if not missing else 1
-    ref = json.loads(LEDGER.read_text())["inputs"] if LEDGER.exists() else {}
-    bad = 0
+        return 0
+    ref = json.loads(LEDGER.read_text(encoding="utf-8"))["inputs"] if LEDGER.exists() else {}
+    bad = unknown = 0
     for name, rec in found.items():
         exp = ref.get(name)
-        state = "no reference" if exp is None else ("ok" if exp["sha256"] == rec["sha256"] and exp["files"] == rec["files"] else "DIFFERENT")
+        state = "NO REFERENCE" if exp is None else ("ok" if exp["sha256"] == rec["sha256"] and exp["files"] == rec["files"] else "DIFFERENT")
         bad += state == "DIFFERENT"
+        unknown += state == "NO REFERENCE"
         print(f"{state:12s} {name} ({rec['files']} files)")
     for name, where in missing:
         print(f"{'MISSING':12s} {name}: expected at {where}")
-    print(f"{len(found)} inputs found, {len(missing)} missing, {bad} different from {LEDGER.name}")
-    return 1 if (missing or bad) else 0
+    print(f"{len(found)} inputs found, {len(missing)} missing, {bad} different from {LEDGER.name}, {unknown} without a reference")
+    return 1 if (missing or bad or unknown) else 0
 
 
 if __name__ == "__main__":
