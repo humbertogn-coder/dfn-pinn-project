@@ -37,3 +37,8 @@ Thumbs.db
 # Li-SPAN release: built archives and the text of the article (not part of the repository)
 zenodo_packages/
 paper/jes_revision/submitted/
+
+# Curves digitized from publications of third parties: local only (not redistributed)
+data/literature_span/
+data/span_natmater2026/
+results/lispan/paper_digitized/

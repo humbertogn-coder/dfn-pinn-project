@@ -92,21 +92,21 @@
   ],
   "doi": "10.1038/s41467-019-08818-6",
   "median_mV": {
-   "calibration": 16.386095086475528,
-   "interpolation": 25.089512544058977,
-   "extrapolation": 36.9269468069528
+   "calibration": 16.17049944810391,
+   "interpolation": 25.502822179710694,
+   "extrapolation": 36.50924244892003
   },
   "n": {
    "calibration_cells": 128,
-   "interpolated_predictions": 155,
-   "extrapolated_predictions": 56
+   "interpolated_predictions": 154,
+   "extrapolated_predictions": 58
   },
   "loading_bins": [
    {
     "label": "\u22640.64",
     "n": 24,
     "described": 15,
-    "good": 22
+    "good": 21
    },
    {
     "label": "0.64\u20131",
@@ -156,10 +156,10 @@
   },
   "U1_ether_minus_carbonate_mV": {
    "all": [
-    46.90259083178349,
-    14.24855858953076,
-    79.55662307403622,
-    0.0048748014046384154
+    46.90148161626077,
+    14.32786234778819,
+    79.47510088473334,
+    0.004771393419060131
    ],
    "without_poorly_identified_or_box_edge": [
     30.2706858497252,
@@ -185,18 +185,18 @@
    "rms_mV": 4.7998868080456605,
    "x": 0.9847631677041172
   },
-  "sample": "all",
-  "later_cycles": 116,
+  "sample": "restricted",
+  "later_cycles": 112,
   "cells": 45,
   "s_registration": {
-   "pearson": 0.9548507603676009,
-   "spearman": 0.9514627301733749,
-   "mean_difference": -0.0037049694180495826
+   "pearson": 0.9412814335717175,
+   "spearman": 0.947346841152151,
+   "mean_difference": -0.004654181750008744
   },
   "dV_registration_mV": {
-   "pearson": 0.977673709410771,
-   "spearman": 0.9704071041402375,
-   "mean_difference": 2.9179280066891704
+   "pearson": 0.9859257455288777,
+   "spearman": 0.9704359859227116,
+   "mean_difference": 1.9859709220218686
   }
  },
  "fig8": {
@@ -415,42 +415,42 @@
  "figS4": {
   "all eligible cells (n = 128)": {
    "calibration": [
-    50,
+    52,
     94,
-    103,
-    109
+    102,
+    108
    ],
    "all_criteria": [
     12,
     54,
-    67,
-    76
+    66,
+    75
    ],
    "interpolation_passed": [
     3,
     33,
-    44,
-    50
+    43,
+    49
    ]
   },
   "cells with \u0398 \u2264 0.006 A m$^{-1}$ (n = 107)": {
    "calibration": [
-    40,
+    42,
     80,
-    87,
-    92
+    86,
+    91
    ],
    "all_criteria": [
     12,
     52,
-    65,
-    74
+    64,
+    73
    ],
    "interpolation_passed": [
     3,
     31,
-    42,
-    48
+    41,
+    47
    ]
   }
  },

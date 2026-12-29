@@ -4,26 +4,26 @@
   "s": "capacity scale of the later cycle relative to the reference (1 = unchanged)",
   "dV": "positive when the later curve is lower than the reference, in mV"
  },
- "described_later_cycles": 116,
+ "described_later_cycles": 118,
  "all_with_a_registration_result": {
-  "later_cycles": 116,
-  "cells": 45,
-  "publications": 31,
+  "later_cycles": 118,
+  "cells": 46,
+  "publications": 32,
   "capacity_scale": {
-   "pearson": 0.9548507603676007,
-   "spearman": 0.9514627301733749,
+   "pearson": 0.9558137825490388,
+   "spearman": 0.9522166102425326,
    "median_abs_difference": 0.0067798418227102974,
-   "mean_difference_registration_minus_model": -0.0037049694180495826
+   "mean_difference_registration_minus_model": -0.003799590838309139
   },
   "voltage_shift_mV": {
-   "pearson": 0.9776737094107705,
-   "spearman": 0.9704071041402375,
-   "median_abs_difference": 3.7203797408189647,
-   "mean_difference_registration_minus_model": 2.9179280066891704
+   "pearson": 0.9845986967603715,
+   "spearman": 0.9710976959232196,
+   "median_abs_difference": 3.7127888165211216,
+   "mean_difference_registration_minus_model": 2.884380109425131
   },
   "median_misfit_mV": {
    "registration": 9.489925783854009,
-   "model": 16.628476819881204
+   "model": 16.527314271699503
   }
  },
  "exclusions": {
@@ -38,24 +38,24 @@
   ]
  },
  "restricted_sample": {
-  "later_cycles": 110,
-  "cells": 44,
-  "publications": 30,
+  "later_cycles": 112,
+  "cells": 45,
+  "publications": 31,
   "capacity_scale": {
-   "pearson": 0.9392677350033978,
-   "spearman": 0.9463607059937335,
+   "pearson": 0.9412814335717172,
+   "spearman": 0.947346841152151,
    "median_abs_difference": 0.006374218855617841,
-   "mean_difference_registration_minus_model": -0.00456993717794775
+   "mean_difference_registration_minus_model": -0.004654181750008744
   },
   "voltage_shift_mV": {
-   "pearson": 0.979245727614778,
-   "spearman": 0.9697495660798414,
-   "median_abs_difference": 3.5365653333887845,
-   "mean_difference_registration_minus_model": 2.005013992092978
+   "pearson": 0.9859257455288769,
+   "spearman": 0.9704359859227116,
+   "median_abs_difference": 3.3935645726614965,
+   "mean_difference_registration_minus_model": 1.9859709220218686
   },
   "median_misfit_mV": {
    "registration": 8.76667352771406,
-   "model": 16.680547153656075
+   "model": 16.628476819881204
   }
  }
 }

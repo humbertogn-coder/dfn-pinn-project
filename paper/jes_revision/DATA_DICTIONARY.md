@@ -55,10 +55,14 @@ top-level keys; their nested keys carry descriptive names. `RESULTS_MAP.md` says
 | `a3_z_pairs.csv` | 16 pairs | see below |
 | `a4_fv_tests.json` | | `convergence` (grid of the solver), `stress` (registration of simulated curves) |
 | `a4_stress_rows.csv` | 240 simulated cases | see below |
-| `a5_locked_test_set.json` | | 60 test cases drawn with `seed`; `runs`: error of each trained network; `cases`: one record per case |
+| `a5_locked_test_set.json` | | 60 test cases drawn with `seed`; `runs`: error of each trained network (`mean_mV` and the other keys leave out the first 100 s and ±1% of the duration around steep voltage drops; `all_points` holds the same statistics over every point after the first 100 s); `cases`: one record per case |
 | `a6_unique_cell_checks.json` | | checks with one row per cell: voltage gaps, fitted Z against the charge-branch slope, first cycle |
 | `a7_flag_sensitivity.json` | | model-based results with and without flagged fits |
-| `a8_method_comparison.json`, `.csv` | 116 later cycles | registration against the cycle fits of the continuum model; see below |
+| `a8_method_comparison.json`, `.csv` | 118 later cycles | registration against the cycle fits of the continuum model; see below |
+| `a9_review_checks.json` | | checks added in version 1.1.0: `deviations`, `capacity`, `baseline`, `rate_share`, `modifier`, `balance`, `class_U1`, `resistance`, `recovery_test` (Tables S31–S35 and notes of Tables S7 and S10) |
+| `a9_cell_checks.csv` | 128 eligible cells | see below |
+| `a9_prediction_baseline.csv` | 212 scored predictions | see below |
+| `a10_fixed_cathode_control.json` | | 20 simulated cells fitted with the geometry-dependent surrogate and a cathode fixed at 100 µm, f = 1, and with the true geometry: r.m.s. errors (`rms_*`) and one record per cell (`cells`) |
 
 ### `a1_rate_cells.csv`
 
@@ -100,7 +104,7 @@ after the reference. Other columns as in the table of symbols.
 | `fixed_support_points` | | points on which every trial s is evaluated |
 | `s_fixed`, `rms_fixed` | none, mV | optimum on the fixed support |
 | `min_at_edge_of_profile` | true/false | the profile of the misfit has its minimum at an end of the scanned range |
-| `s_lo_3`, `s_hi_3`, `open_3` (also `_5`, `_10`) | none | range of s whose misfit stays within 3% (5%, 10%) of the minimum; `open` = the range is not closed inside the scan |
+| `s_lo_3`, `s_hi_3`, `open_3` (also `_5`, `_10`) | none | range of s whose misfit stays within a voltage noise of 3 mV (5 mV, 10 mV) of the best one, that is misfit² ≤ minimum² + noise²; `open` = the range is not closed inside the scan |
 | `signal_5pct_mV` | mV | r.m.s. voltage change for a 5% change of s with δ re-optimized |
 | `slope_mean_mV_per_10pct` | mV | mean voltage drop of the reference curve over 10% of its capacity |
 | `cond_scaled` | none | condition number of the scaled sensitivities of s and δ |
@@ -144,7 +148,31 @@ draws. Other columns as in the table of symbols.
 `s_registration`, `dV_registration_mV`, `rms_registration_mV`: registration of the same two curves.
 `registration_outcome`: as in `a2_registration_attempts.csv`. `eligible_rate_cell`: the cell is one of the 128
 eligible rate-tested cells. `cycling_test_nominal_ambient`: the cycling test is at nominal ambient or unreported
-temperature. `in_restricted_sample`: registration accepted, cell eligible and test at nominal ambient (110 rows).
+temperature. `in_restricted_sample`: registration accepted, cell eligible and test at nominal ambient (112 rows).
+
+### `a9_cell_checks.csv`
+
+One row per eligible rate-tested cell. `pooled_tests`: no rate test of the cell has two currents and the curves of all
+its tests were pooled. `fitted_curves_from_different_tests`: the two fitted curves belong to different tests.
+`geometry_set_to_a_limit`: f or the thickness is at a limit of the trained range. `fitted_curve_labeled_cycle_1`: a
+fitted curve carries the label cycle 1. `current_basis_note`: note of the fitting script on the basis of the current.
+`mass_basis_unknown`: the mass basis of the capacity is not stated. `separator_not_polyolefin`: a separator other
+than a polyolefin is reported. `data_beyond_time_window`: flag of Table S7. `geometry_refitted_with_u`: the fit was
+repeated with the loading rescaled by the fitted u. `thickness_reported_um`, `thickness_used_um`, `f_used`: cathode of
+the model cell. `Z_ohm_cm2`, `flag_resistance_at_lower_bound`: fitted resistance and its flag. `currents_in_test`,
+`held_out_currents`, `scored_predictions`: currents of the test, currents not fitted, predictions with an error.
+`i_slow_A_g`, `i_fast_A_g`: the two fitted specific currents (mass basis of the source). `q_end_measured_*`: last
+fitted point divided by 0.90 (mAh g⁻¹, basis of the source); `q_end_solver_*`: end capacity of the finite-volume solver
+at the fitted parameters (cut-off 1.0 V). `fv_net`: r.m.s. difference between solver and surrogate (mV). `theta_max`:
+transport load at the fastest fitted current (A m⁻¹). `util_S`: scale factor per gram of sulfur.
+
+### `a9_prediction_baseline.csv`
+
+One row per scored prediction with at least ten points inside both fitted curves. `kind`: interpolation or
+extrapolation in the current. `share_of_points_compared`: share of the points of the predicted curve whose capacity is
+reached by both fitted curves. `rmse_model_all_points_mV`: error of the model over all scored points (Figure 4b).
+`rmse_model_mV`, `rmse_linear_in_current_mV`, `rmse_linear_in_log_current_mV`: errors on the compared points of the
+model and of the voltage interpolated or extrapolated at equal capacity between the two fitted experimental curves.
 
 ## `companion/`
 

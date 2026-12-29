@@ -134,6 +134,23 @@ def anode_reference(anode):
     return "Li-In" if re.search(r"\bli\s*-\s*in\b|lithium\s*-?\s*indium|\bindium\b", a, re.I) else "Li"
 
 
+ONE_C_S_MA_G = 1672.0     # mA per g of sulfur at 1 C in the convention of the publications (elemental sulfur)
+
+
+def current_basis_from_c_rate(i_mA_g, c_rate, s_frac, tol=0.08):
+    """Mass basis that a stored specific current is on, read from its value per 1 C: about 1672 mA/g -> 'S', about
+    1672 x sulfur fraction -> 'SPAN'; None when the curve has no C-rate or the value fits neither (within `tol` in ln).
+    Used only to detect a specific current that is already on the capacity basis although the C-rate of the test is
+    defined on another basis (2024_Simanjuntak_144571_C1, 2018_Huang_c8ta03061h_C1-C3 in the snapshot of 2026-11-14)."""
+    if not i_mA_g or not c_rate or c_rate <= 0:
+        return None
+    per_c = i_mA_g / c_rate
+    for basis, ref in (("S", ONE_C_S_MA_G), ("SPAN", ONE_C_S_MA_G * s_frac if s_frac else None)):
+        if ref and abs(math.log(per_c / ref)) < tol:
+            return basis
+    return None
+
+
 def cell_curves(db, cell_id, prefer_room_temperature=True):
     """Chosen discharge curves of a cell: list of dicts (current A/g on the capacity basis, q, V, label, ...) and notes.
     prefer_room_temperature (default since 2026-11-27): among the rate tests of the cell, one at room temperature is
@@ -185,7 +202,11 @@ def curve_rows(db, cell_id):
             notes.append("basis_assumed")
         if xb.startswith("S+"):
             notes.append("chalcogen_basis")          # w_S is per g (S + Se/Te), not comparable with the S content
-        if cb != xb:
+        if cb != xb and current_basis_from_c_rate(i, num(k["c_rate"]), s_frac) == xb:
+            # tests.c_rate_basis is the basis of the C-rate DEFINITION; here the stored specific current is already on
+            # the capacity basis (its value per 1 C says so), so it must not be converted a second time
+            notes.append(f"current already per {xb}")
+        elif cb != xb:
             fa, fb = per_span.get(cb), per_span.get(xb)
             if not fa or not fb:
                 continue

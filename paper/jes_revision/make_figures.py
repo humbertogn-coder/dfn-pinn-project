@@ -11,8 +11,9 @@ figure_data/.  Without these inputs Figures 4 and 7 are not redrawn and the stor
 draws them with the panel left empty.
 
 Figure 7b,c compares registration with the cycle fits of the continuum model (analysis/a8_method_comparison.py).
-`--comparison-sample all` (default) draws every later cycle that the model fits mark as described; `restricted`
-leaves out the cycles whose registration is not accepted and the cell outside the eligible set (SI Section S9).
+`--comparison-sample restricted` (default, the sample of the article) leaves out the cycles whose registration is not
+accepted and the cells outside the eligible set (SI Section S9); `all` draws every later cycle that the model fits
+mark as described.
 
 Outputs: figures/figN_*.pdf and .png (600 dpi), figures/figures.json, figure_data/figN*.csv
 """
@@ -47,7 +48,7 @@ RATE = rows(RES / "a1_rate_cells.csv")
 FITS = {r["cell"]: r for r in rows(REPO / "report/spandb/analysis_v5_rt.csv")}
 TAB = REPO / "report/explore/tables"
 RUN = REPO / "results/lispan/spandb_v5_rt"
-SAMPLE = "all"
+SAMPLE = "restricted"
 EMPTY_PANELS = False
 
 

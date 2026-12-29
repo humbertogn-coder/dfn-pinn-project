@@ -7,4 +7,4 @@
 | Random start, seed 0 | 0.90 | 8.25 (35.9) | 3.84 (1.23; 29.4) | 65% / 82% | 1.61 / 18.3 | 0.43% / 0.51% |
 | Random start, seed 1 | 0.93 | 7.95 (34.7) | 3.73 (1.26; 29.0) | 68% / 82% | 1.57 / 17.8 | 0.39% / 0.45% |
 
-Voltage errors are r.m.s. differences in mV over the first 95% of the discharge. The last column gives the relative shift of the end of the discharge.
+Voltage errors are r.m.s. differences in mV over the first 95% of the discharge, after the first 100 s and outside a band of ±1% of the duration around a steep voltage drop of the reference. The last column gives the relative shift of the end of the discharge. With every point after the first 100 s the mean error of the selected run is 2.22 mV (median 0.76, maximum 17.7), 8 cases exceed 5 mV, and the means are 0.99 mV at Θ ≤ 0.006 A m⁻¹ and 10.2 mV above.

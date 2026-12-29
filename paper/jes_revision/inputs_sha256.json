@@ -42,7 +42,7 @@
   },
   "rate_fits/spandb_v5_rt": {
    "files": 172,
-   "sha256": "9a36b0a6a02fba0ce154349407df69d1248a9cc12ca70f1d07bfbb3e087e094f"
+   "sha256": "8a1f146b275eb0c53e7e95f645aba96a8969cda67beb0a1645dc3165ac4053d6"
   },
   "known_truth_v5_0.2+2.json": {
    "files": 1,
@@ -50,7 +50,7 @@
   },
   "cycle_fits/spandb_v5_cycles_all": {
    "files": 78,
-   "sha256": "505a701401291e3fcb96ac780c923e5409e0c0e31fa55c9a3b6e57ae0b165b49"
+   "sha256": "6c6cc59f9ceaca7cd516e2385e203644c492d1bc6fe1f1f7bb68f4f1d553557b"
   }
  },
  "versions_when_written": {

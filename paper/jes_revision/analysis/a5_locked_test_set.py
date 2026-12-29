@@ -79,11 +79,21 @@ def main():
         e = evaluate_geo(m, loaded)
         per = {cid: e[f"V_rmse_out_mV@{cid}"] for cid in loaded}
         th = np.array([loaded[c]["theta_A_m"] for c in loaded]); v = np.array([per[c] for c in loaded])
+        va = np.array([e[f"V_rmse_mV@{c}"] for c in loaded])
         res["runs"][run] = {"mean_mV": float(v.mean()), "median_mV": float(np.median(v)), "max_mV": float(v.max()),
                             "share_below_2mV": float((v < 2).mean()), "share_below_5mV": float((v < 5).mean()),
                             "mean_theta_le_0.006": float(v[th <= 0.006].mean()), "n_theta_le_0.006": int((th <= 0.006).sum()),
                             "mean_theta_gt_0.006": float(v[th > 0.006].mean()) if (th > 0.006).any() else None,
-                            "end_shift_max_pct": float(max(e[f"cliff_shift_pct@{c}"] for c in loaded)), "per_case": per}
+                            "end_shift_max_pct": float(max(e[f"cliff_shift_pct@{c}"] for c in loaded)), "per_case": per,
+                            # the values above leave out the points within 1 % of the discharge time of a steep voltage
+                            # drop (chem_pinn.cliff_metrics); below, every point after the first 100 s is counted
+                            "cases_above_5mV": int((v > 5).sum()),
+                            "all_points": {"mean_mV": float(va.mean()), "median_mV": float(np.median(va)), "max_mV": float(va.max()),
+                                           "share_below_2mV": float((va < 2).mean()), "cases_above_5mV": int((va > 5).sum()),
+                                           "mean_theta_le_0.006": float(va[th <= 0.006].mean()),
+                                           "mean_theta_gt_0.006": float(va[th > 0.006].mean()) if (th > 0.006).any() else None,
+                                           "lowest_theta_above_5mV": float(th[va > 5].min()) if (va > 5).any() else None,
+                                           "per_case": {cid: e[f"V_rmse_mV@{cid}"] for cid in loaded}}}
         print(run, {k: (round(x, 2) if isinstance(x, float) else x) for k, x in res["runs"][run].items() if k != "per_case"}, flush=True)
     res["wall_s"] = time.time() - t0
     (OUT / "a5_locked_test_set.json").write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")

@@ -8,7 +8,8 @@ Outputs
     companion/*.csv                 companion files of Tables S13, S22, S25, S28, S29 and S30 and of Figure S3:
                                     full rows, identifiers of the publications and cells, unrounded values
 
-Tables S2, S3 and S5 describe the model and are written in the Supporting Information itself; Table S11 is a stored
+Tables S2, S3 and S5 describe the model and are written in the Supporting Information itself; Tables S31 to S35 hold
+the checks added in the revision (analysis/a9_review_checks.py, a10_fixed_cathode_control.py); Table S11 is a stored
 result of the simulated cycling test and Table S19 is read from report/spandb/analysis_v5_rt.json (see RESULTS_MAP.md).
 No analysis is done here apart from formatting and the simple counts noted in the code.
 """
@@ -31,7 +32,7 @@ COMP.mkdir(exist_ok=True)
 NUMBER = {"corpus": 1, "mesh": 4, "runs": 6, "flags": 7, "rate_funnel": 8, "thresholds": 9, "known_truth": 10, "stress": 12, "reg_funnel": 13,
           "balance": 14, "identifiability": 15, "sensitivity": 16, "classes_fit": 17, "loading": 18, "flag_sensitivity": 20, "z_charge": 21,
           "z_pairs": 22, "sulfur": 23, "labels": 24, "contrasts": 25, "by_span": 26, "classes_fade": 27, "pairs_modified": 28, "screen": 29,
-          "first_cycle": 30}
+          "first_cycle": 30, "deviations": 31, "capacity_error": 32, "baseline": 33, "rate_share": 34, "modifier_length": 35}
 
 
 def companion(name, header, body):
@@ -119,6 +120,8 @@ def table(name, header, body, note="", cap=30):
 
 A1, A2, A3, A4, A5, A6 = (jl(RES / f) for f in ("a1_corpus_ratefits.json", "a2_registration.json", "a3_statistics.json", "a4_fv_tests.json",
                                               "a5_locked_test_set.json", "a6_unique_cell_checks.json"))
+A9 = jl(RES / "a9_review_checks.json") if (RES / "a9_review_checks.json").exists() else None
+A10 = jl(RES / "a10_fixed_cathode_control.json") if (RES / "a10_fixed_cathode_control.json").exists() else None
 FIGS = jl(HERE / "figures" / "figures.json")
 # Identifiers of the publications (DOI, year, first author, journal).  With the database snapshot (SPANDB) the list is
 # written to companion/publications.csv for the publications with extracted data; without it the stored list is read.
@@ -179,7 +182,10 @@ def runs():
                      f"{100 * r['share_below_2mV']:.0f}% / {100 * r['share_below_5mV']:.0f}%", f"{r['mean_theta_le_0.006']:.2f} / {r['mean_theta_gt_0.006']:.1f}", f"{cl:.2f}% / {r['end_shift_max_pct']:.2f}%"))
     table("runs", ["Run", "Checkpoint selection (24), mean", "Validation (72), mean (max)", "Locked test (60), mean (median; max)", "Locked cases below 2 mV / 5 mV",
                    "Locked mean, Θ ≤ 0.006 (52) / > 0.006 (8)", "Largest shift of the end of discharge, reference cases / locked"], body,
-          "Voltage errors are r.m.s. differences in mV over the first 95% of the discharge. The last column gives the relative shift of the end of the discharge.")
+          "Voltage errors are r.m.s. differences in mV over the first 95% of the discharge, after the first 100 s and outside a band of ±1% of the duration around a steep "
+          "voltage drop of the reference. The last column gives the relative shift of the end of the discharge. "
+          + (lambda a: f"With every point after the first 100 s the mean error of the selected run is {a['mean_mV']:.2f} mV (median {a['median_mV']:.2f}, maximum {a['max_mV']:.1f}), "
+             f"{a['cases_above_5mV']} cases exceed 5 mV, and the means are {a['mean_theta_le_0.006']:.2f} mV at Θ ≤ 0.006 A m⁻¹ and {a['mean_theta_gt_0.006']:.1f} mV above.")(A5["runs"]["geo_v5_warm_s0"]["all_points"]))
 
 
 def known():
@@ -196,13 +202,25 @@ def known():
             if "err" in ft:
                 mis.setdefault(vn, []).append(ft["rms_mV"])
                 pred.setdefault(vn, []).extend(v["rms_mV"] for v in ft["predictions"].values() if "rms_mV" in v)
+    extra = ""
+    if A9 and "loading_only" in A9.get("recovery_test", {}):
+        r4, lo = A9["recovery_test"]["fixed_geometry_surrogate_without_thinnest_cathode"], A9["recovery_test"]["loading_only"]
+        extra = (f" Without the four cells with the {r4['cathode_left_out_um']:.0f} µm cathode, the errors of the fixed-geometry surrogate are {r4['rms_U1_mV']:.1f}, {r4['rms_U2_mV']:.1f} and "
+                 f"{r4['rms_U3_mV']:.1f} mV ({r4['cells']} cells). In {lo['cells_where_the_assumed_f_is_true']} of the 20 cells the assumed f = 3 is the true value, so the loading-only fit "
+                 f"equals the fit with the true geometry; in the other {lo['other_cells']} cells the r.m.s. error of Z is {100 * lo['rms_Z_over_true_Z_in_the_other_cells']:.0f}% of the true resistance.")
     body = []
     for vn, lab in (("v5_true", "Geometry-dependent, true thickness and porosity"), ("v5_load", "Geometry-dependent, sulfur loading only (f = 3 assumed)"), ("v4", "Fixed geometry")):
         e = k[vn]
         body.append((lab, f"{e['U1']:.1f}", f"{e['U2']:.1f}", f"{e['U3']:.1f}", f"{e['b12']:.1f}", f"{e['b3']:.1f}", f"{e['k1']:.1f}", f"{e['u']:.2f}", f"{e['Z']:.1f}",
                      f"{min(mis[vn]):.1f}–{max(mis[vn]):.1f}", f"≤ {max(pred[vn]):.1f}"))
+    if A10 and "Z_ohm_cm2" in A10["rms_fixed_cathode"]:
+        c = A10["rms_fixed_cathode"]
+        body.insert(2, ("Geometry-dependent, cathode fixed at 100 µm and f = 1 (control)", f"{c['U1']:.1f}", f"{c['U2']:.1f}", f"{c['U3']:.1f}", f"{c['b12_pct']:.1f}", f"{c['b3_pct']:.1f}",
+                        f"{c['k1_pct']:.1f}", f"{c['u_pct']:.2f}", f"{c['Z_ohm_cm2']:.1f}", f"{c['smallest_misfit_mV']:.1f}–{c['largest_misfit_mV']:.1f}", f"≤ {c['largest_interpolated_prediction_mV']:.1f}"))
+        body[3] = ("Fixed-geometry surrogate (100 µm, f = 1; 618 µm glass-fibre separator)",) + body[3][1:]
     table("known_truth", ["Surrogate and geometry given to the fit", "U₁ (mV)", "U₂ (mV)", "U₃ (mV)", "b₁₂ (%)", "b₃ (%)", "k₁ (%)", "u (%)", "Z (Ω cm²)", "Misfit (mV)", "Interpolated predictions (mV)"], body,
-          "R.m.s. error of each recovered parameter over the 20 simulated cells. For the fixed-geometry surrogate, Z is converted to the area of the simulated cell.")
+          "R.m.s. error of each recovered parameter over the 20 simulated cells, all with the 25 µm polyolefin separator. For the fits with a fixed cathode, Z is converted to "
+          "the area of the simulated cell. The fixed-geometry surrogate differs from the simulated cells in the separator as well as in the cathode; the control row changes the cathode only." + extra)
 
 
 NOPAIR = "skipped: no pair inside the network's rate range"
@@ -237,10 +255,13 @@ def funnel():
     table("thresholds", ["Threshold", "Calibration-compatible", "Interpolation tested; passed", "Calibration only", "All criteria (publications)",
                          f"Θ ≤ 0.006 A m⁻¹ ({tl['25']['eligible']} cells): calibration-compatible", "Θ ≤ 0.006 A m⁻¹: all criteria"], body)
     fl = rf["flags"]
-    lab = {"misfit": "Misfit above 5 mV, the level of the surrogate error", "box_edge": "A parameter at a bound", "poorly_identified": "A poorly identified parameter", "Z_CC_zero": "Resistance at zero",
+    lab = {"misfit": "Misfit above 5 mV, the level of the surrogate error", "box_edge": "A parameter at a bound", "poorly_identified": "A poorly identified parameter", "Z_CC_zero": "Resistance below 40 Ω cm² (lowest 2% of its range)",
            "beyond_window": "Data beyond the time window", "correlated": "Strongly correlated parameters", "non_unique": "A second solution fits as well",
            "transport_load": "Transport load above 0.006 A m⁻¹", "rate_edge": "A curve at the edge of the rate range", "outside_domain": "Outside the trained domain (Θ > 0.03 A m⁻¹)"}
-    table("flags", ["Flag", "Cells (of 128)"], [(lab[k], v) for k, v in fl.items()])
+    zr = A9["resistance"] if A9 else None
+    table("flags", ["Flag", "Cells (of 128)"], [(lab[k], v) for k, v in fl.items()],
+          (f"The resistance flag marks a value within 2% of the range of Z (0–2,000 Ω cm²) from its lower bound: {zr['below_1_ohm_cm2']} of the {zr['cells_with_flag']} "
+           f"flagged values are below 1 Ω cm² and {zr['from_1_to_40_ohm_cm2']} lie between 1 and {zr['largest_ohm_cm2']:.0f} Ω cm²." if zr else ""))
 
 
 def classes():
@@ -442,7 +463,7 @@ def fade():
     body = [(nm[c], f"{ct[c]['n']} ({ct[c]['publications']})", f"{ct[c]['s_loss_100'][1]:.1f} ({ct[c]['s_loss_100'][0]:.1f} to {ct[c]['s_loss_100'][2]:.1f})".replace("-", "−"), f"{ct[c]['q_loss_100']:.1f}", f"{ct[c]['dV_100']:.0f}", f"{ct[c]['span']:.0f}") for c in order if c in ct]
     table("classes_fade", ["Electrolyte class", "Series (publications)", "Capacity-scale loss, % per 100 cycles, median (quartiles)", "Capacity loss, % per 100 cycles", "Voltage translation, mV per 100 cycles", "Median length (cycles)"], body)
     bs = fd["by_span"]
-    body = [(f"{b['span'][0]}–{b['span'][1]}" if b["span"][1] < 4000 else f"> {b['span'][0]}", b["n"], f"{b['median_all']:.1f}", f"{b['n'] - b['n_modified']} / {b['n_modified']}", f"{b['median_unmodified']:.1f} / {b['median_modified']:.1f}") for b in bs]
+    body = [(f"{b['span'][0]}–{b['span'][1] - 1}" if b["span"][1] < 4000 else f"≥ {b['span'][0]}", b["n"], f"{b['median_all']:.1f}", f"{b['n'] - b['n_modified']} / {b['n_modified']}", f"{b['median_unmodified']:.1f} / {b['median_modified']:.1f}") for b in bs]
     table("by_span", ["Length of the test after the reference (cycles)", "Series", "Median capacity-scale loss (% per 100 cycles)", "Series: other / modified", "Median: other / modified"], body)
     P = A3["pairs_modified"]["rows"]
     body, full = [], []
@@ -544,10 +565,99 @@ def flag_sensitivity():
           "The misfit flag fires above 5 mV in every fit and is not a criterion. Figure 6a uses measured voltages and no fitted parameter.")
 
 
+def review_checks():
+    """Tables S31-S35: checks added in the revision (analysis/a9_review_checks.py)."""
+    if not A9:
+        print("review checks: a9_review_checks.json not found, Tables S31-S35 kept as stored")
+        return
+    d = A9["deviations"]
+    lab = [("geometry_refitted_with_u", "Loading of the model cell rescaled by the fitted u and the fit repeated"),
+           ("data_beyond_time_window", "Fitted data beyond the time window of the surrogate"),
+           ("pooled_tests", "Rate curves pooled from several tests of the cell"),
+           ("fitted_curves_from_different_tests", "of these, the two fitted curves come from different tests"),
+           ("mass_basis_unknown", "Mass basis of the capacity not stated (taken as given)"),
+           ("geometry_set_to_a_limit", "Thickness or f set to a limit of the trained range"),
+           ("separator_not_polyolefin", "Separator reported and not a polyolefin"),
+           ("fitted_curve_labeled_cycle_1", "A fitted curve labelled cycle 1")]
+    c = d["categories"]
+    body = [(t, c[k]["cells"], c[k]["calibration_compatible"], c[k]["all_criteria"], c[k]["interpolation_tested"]) for k, t in lab]
+    a, w = d["all_cells"], d["without_pooled_limit_or_cycle1"]
+    body += [("All eligible cells", a["eligible"], a["calibration_compatible"], a["all_criteria"], a["interpolation_tested"]),
+             ("Without pooled tests, geometry at a limit and cycle-1 curves", w["eligible"], w["calibration_compatible"], w["all_criteria"], w["interpolation_tested"])]
+    ta, tw, th, ho = a["loading_trend"], w["loading_trend"], d["thickness"], d["held_out_currents"]
+    la = d["loading_and_surrogate_accuracy"]
+    hl, tl, tn = la["highest_loading_group"], la["trend_theta_le_0.006"], la["trend_without_solver_check"]
+    table("deviations", ["Property of the fit", "Cells (of 128)", "Calibration-compatible", "All criteria", "Of these, interpolation tested"], body,
+          f"A cell can appear in several rows. Odds ratio of meeting all criteria per e-fold of sulfur loading: {ta['odds_ratio_per_efold']:.2f} "
+          f"({ta['ci95'][0]:.2f}–{ta['ci95'][1]:.2f}, {peq(ta['p'])}; {ta['cells']} cells) for all cells and {tw['odds_ratio_per_efold']:.2f} "
+          f"({tw['ci95'][0]:.2f}–{tw['ci95'][1]:.2f}, {peq(tw['p'])}; {tw['cells']} cells) without the {w['cells_left_out']} cells of the last row. "
+          f"A reported thickness is kept in {th['kept']} of {th['reported']} cells and changed in {th['recalculated']}, where f or the thickness is at a limit of the trained range. "
+          f"Of the {ho['total']} currents that were not fitted, {ho['scored']} have a scored prediction and {ho['not_scored']} lie outside the rate range or the time window. "
+          f"In the highest loading group, {hl['fail_solver_check']} of {hl['cells']} cells fail the solver check and none of the {hl['with_interpolated_prediction']} cells with an interpolated prediction "
+          f"meets all criteria. For the {tl['cells']} cells with Θ ≤ 0.006 A m⁻¹ the odds ratio is {tl['odds_ratio_per_efold']:.2f} ({tl['ci95'][0]:.2f}–{tl['ci95'][1]:.2f}, {peq(tl['p'])}); "
+          f"without the solver check as a criterion it is {tn['odds_ratio_per_efold']:.2f} ({tn['ci95'][0]:.2f}–{tn['ci95'][1]:.2f}, {peq(tn['p'])}).", cap=44)
+    k = A9["capacity"]
+    body = []
+    for key, t in (("all_criteria", "Cells that meet all criteria"), ("eligible", "All eligible cells")):
+        x = k[key]
+        body.append((t, x["cells"], f"{100 * x['median_loss_measured']:.1f}", f"{100 * x['median_loss_solver']:.1f}", f"{x['cells_losing_more_than_5pct']}; {100 * x['median_share_explained']:.0f}%",
+                     f"{x['solver_over_measured_slow_q'][1]:.2f} ({x['solver_over_measured_slow_q'][0]:.2f}–{x['solver_over_measured_slow_q'][2]:.2f})",
+                     f"{x['solver_over_measured_fast_q'][1]:.2f} ({x['solver_over_measured_fast_q'][0]:.2f}–{x['solver_over_measured_fast_q'][2]:.2f})"))
+    table("capacity_error", ["Cells", "n", "Measured loss of end capacity between the two fitted currents, median (%)", "Loss in the solver at the fitted parameters, median (%)",
+                             "Cells losing more than 5%; median share of the loss reproduced", "Solver / measured end capacity, slow current", "Solver / measured end capacity, fast current"], body,
+          "The measured end capacity is the last fitted point divided by 0.90; the solver runs to 1.0 V, whereas the cut-off voltages of the experiments differ. "
+          "The applicability criteria test the voltage over the fitted range and not the end capacity.", cap=22)
+    b = A9["baseline"]
+    body = []
+    for key, t in (("interpolation_all", "Interpolation, all eligible cells"), ("interpolation_cells_meeting_all_criteria", "Interpolation, cells that meet all criteria"),
+                   ("extrapolation_all", "Extrapolation, all eligible cells"), ("extrapolation_cells_meeting_all_criteria", "Extrapolation, cells that meet all criteria")):
+        x = b[key]
+        body.append((t, f"{x['predictions']} ({x['cells']})", f"{x['median_model_mV']:.1f}", f"{x['median_linear_mV']:.1f}", f"{x['median_log_mV']:.1f}",
+                     f"{100 * x['model_within_25mV']:.0f}% / {100 * x['linear_within_25mV']:.0f}%", f"{x['model_better_than_linear']} of {x['predictions']}"))
+    cc, ex = b["calibration_compatible_cells_with_interpolation"], b["extrapolation_cells_meeting_all_criteria"]
+    table("baseline", ["Predictions", "Predictions (cells)", "Model, median RMSE (mV)", "Linear in current (mV)", "Linear in log current (mV)", "Within 25 mV: model / linear", "Model better than linear"], body,
+          f"The comparison curves are obtained from the two fitted experimental curves alone: at each capacity the voltage is interpolated or extrapolated linearly in the current or in its logarithm. "
+          f"The three predictions are scored on the same points, the capacities reached by both fitted curves (median {100 * b['interpolation_all']['median_share_of_points']:.0f}% of the points of an "
+          f"interpolated curve), so the model errors differ slightly from those of Figure 4b. Of the {cc['cells']} calibration-compatible cells with an interpolated prediction, every prediction is within "
+          f"25 mV in {cc['all_within_25mV_model']} with the model and in {cc['all_within_25mV_linear']} with the linear interpolation. Of the {ex['cells']} cells that meet all criteria and have an "
+          f"extrapolated prediction, {ex['cells_above_25mV_at_least_once']} exceed 25 mV at least once.", cap=26)
+    r = A9["rate_share"]
+    body = []
+    for key, t in (("5x", "Rate tests, 5 times the lowest current"), ("10x", "Rate tests, 10 times the lowest current")):
+        x = r[key]
+        for thr in ("10", "23"):
+            y = x[f"loss_at_least_{thr}pct"]
+            body.append((t, f"≥ {thr}%", f"{y['cells']} cells", f"{y['median_share_of_scale']:.2f} ({y['ci95_publications'][0]:.2f}–{y['ci95_publications'][1]:.2f})"))
+    cy, bl = r["cycling_reference"], A9["balance"]
+    body += [("Cycling series (Table S14)", "≥ 10%", f"{cy['series']} series", f"{cy['median_share_of_scale']:.2f}"),
+             ("Cycling series", "≥ 23%", f"{cy['series_with_loss_at_least_23pct']} series", f"{cy['median_share_of_scale_loss_at_least_23pct']:.2f}"),
+             ("Cycling series, cut-off term taken first", "≥ 10%", f"{bl['series']} series", f"{bl['share_scale_cut_first_q'][1]:.2f} ({bl['share_scale_cut_first_q'][0]:.2f}–{bl['share_scale_cut_first_q'][2]:.2f})")]
+    x5 = r["5x"]
+    table("rate_share", ["Curves compared", "Relative capacity loss", "n", "Share of the loss in the capacity scale, (1 − s)/F_obs, median"], body,
+          f"In a rate test each curve is registered on the curve at the lowest current of the same test, without a limit on the misfit; in cycling the reference is an earlier cycle at the same current. "
+          f"Intervals of the rate tests are 95% intervals from resampling publications; for the last row the quartiles are given. At five times the lowest current {x5['cells']} cells from "
+          f"{x5['publications']} publications have a curve: median relative capacity {x5['median_relative_capacity']:.2f}, median scale {x5['median_capacity_scale']:.2f}, scale below 0.90 in "
+          f"{x5['scale_below_0.90']} cells, largest scale {x5['largest_scale']:.2f}. The balance 1 − s x can be written as (1 − s) + s (1 − x), as in the article, or as (1 − x) + x (1 − s); "
+          f"the last row uses the second form, in which the cut-off term has a median share of {bl['share_cut_cut_first_q'][1]:.2f}. Over the accepted later cycles of the {cy['pearson_scale_vs_relative_capacity']['series']} "
+          f"series, the Pearson correlation between s and the relative capacity is {cy['pearson_scale_vs_relative_capacity']['r']:.2f}.", cap=40)
+    m = A9["modifier"]
+    body = []
+    for key, t in (("all", "All series that span at least 20 cycles"), ("shorter_than_100_cycles", "Shorter than 100 cycles"), ("100_cycles_or_more", "100 cycles or more"),
+                   ("current_reported", "Current reported"), ("current_not_reported", "Current not reported"), ("three_or_more_later_cycles", "Three or more accepted later cycles"),
+                   ("measured_capacity_all", "All series, measured capacity instead of s")):
+        x = m[key]
+        body.append((t, f"{x['series']} ({x['modified']})", f"{x['median_comparison']:.1f}", f"{x['median_modified']:.1f}".replace("-", "−"), pf(x["p_mixed_normal_scores"])))
+    table("modifier_length", ["Series", "n (modified)", "Median loss, comparison group (% per 100 cycles)", "Median loss, modified (% per 100 cycles)", "p (mixed model)"], body,
+          f"Losses are losses of the capacity scale in percent of s per 100 cycles, except in the last row. The mixed model uses normal scores computed within each subset and a random intercept per publication. "
+          f"The interaction between modification and the logarithm of the length of the test has p = {pf(m['interaction_with_log_length_p'])}. "
+          f"The rate of a series is the slope of 1 − s against the cycle number over the reference and the accepted later cycles: {m['series_with_one_later_cycle']} series have one later cycle "
+          f"and {m['series_with_two_later_cycles']} have two.", cap=34)
+
+
 if __name__ == "__main__":
     import sys
     sys.path.insert(0, str(HERE))
-    corpus(); runs(); known(); funnel(); classes(); pairs(); registration(); stress(); fade(); flag_sensitivity()
+    corpus(); runs(); known(); funnel(); classes(); pairs(); registration(); stress(); fade(); flag_sensitivity(); review_checks()
     f4, f7 = FIGS.get("fig4", {}), FIGS.get("fig7", {}).get("example", {})
     src = [("Figure 4a", f4.get("cell", ""), f4.get("doi", "")),
            ("Figure 7a", f7.get("cell", ""), PAPERS.get("_".join(str(f7.get("cell", "")).split("_")[:-1]), {}).get("doi", ""))]

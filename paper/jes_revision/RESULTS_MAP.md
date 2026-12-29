@@ -4,7 +4,7 @@ For every figure and table of the article: the file that holds the numbers, the 
 script that draws or formats it. Paths are relative to `paper/jes_revision/` unless they start at the repository root
 (`results/…`, `report/…`, `configs/…`). The reproduction levels (1, 2, 3) are defined in `README.md`.
 
-`results_manifest.json` lists the 137 numbers quoted in the running text with their source file and key.
+`results_manifest.json` lists the 179 numbers quoted in the running text with their source file and key.
 
 ## Main text
 
@@ -22,7 +22,7 @@ script that draws or formats it. Paths are relative to `paper/jes_revision/` unl
 | 6a | V_mid against sulfur content, between and within publications | `results/a3_statistics.json` (`sulfur_content`); `figure_data/fig6a_sulfur_content_slopes.csv` | `analysis/a3_statistics.py` | `make_figures.py` | 1 |
 | 6b | Ether against carbonate, U₁ | `results/a7_flag_sensitivity.json` (`fig5b_class_effects`); `figure_data/fig6b_ether_vs_carbonate_U1.csv` | `analysis/a7_flag_sensitivity.py` | `make_figures.py` | 1 |
 | 7a | Example of the registration | digitized curves of `2019_Chen_9b09215_C1`, cycles 60 and 180 (not public); source in `companion/example_curve_sources.csv` | `report/explore/datasets.py` (`register`) | `make_figures.py` | 3 |
-| 7b–c | Registration against the cycle fits of the continuum model | `results/a8_method_comparison.csv` and `.json` | `analysis/a8_method_comparison.py` | `make_figures.py` (`--comparison-sample all` or `restricted`) | 3 (drawn together with panel a) |
+| 7b–c | Registration against the cycle fits of the continuum model | `results/a8_method_comparison.csv` and `.json` | `analysis/a8_method_comparison.py` | `make_figures.py` (`--comparison-sample restricted`, the default, or `all`) | 3 (drawn together with panel a) |
 | 8a–b | Capacity balance | `results/a2_balance_series.csv`; `figure_data/fig8ab_capacity_balance.csv` | `analysis/a2_registration.py` | `make_figures.py` | 1 |
 | 8c | Changes of the discharge and charge branches | `report/explore/tables/`; `figure_data/fig8c_branch_changes.csv` | `report/explore/explore_spandb.py` | `make_figures.py` | 1 |
 | 9a, 9d | Capacity-scale loss by modification and by electrolyte class | `results/a3_series.csv`; `figure_data/fig9a_loss_by_modification.csv`, `fig9d_loss_by_electrolyte_class.csv` | `analysis/a3_statistics.py` | `make_figures.py` | 1 |
@@ -68,7 +68,7 @@ the text of the Supporting Information.
 | S7 | Flags of the 128 eligible fits | `S07_flags.md` | `results/a1_corpus_ratefits.json` (`rate_fits`) | `analysis/a1_corpus_ratefits.py` |
 | S8 | Selection of the rate-tested cells | `S08_rate_funnel.md` | `results/a1_corpus_ratefits.json` (`rate_fits.funnel_25mV`) | `analysis/a1_corpus_ratefits.py` |
 | S9 | Thresholds of the voltage misfit | `S09_thresholds.md` | `results/a1_corpus_ratefits.json` (`rate_fits.thresholds`) | `analysis/a1_corpus_ratefits.py` |
-| S10 | Recovery of known parameters | `S10_known_truth.md` | `figures/figures.json` (`fig3.known_truth_rms`); last two columns from `results/lispan/geometry/known_truth_v5_0.2+2.json` (level 2) | `scripts/lispan_geo_known_truth.py` |
+| S10 | Recovery of known parameters | `S10_known_truth.md` | `figures/figures.json` (`fig3.known_truth_rms`); last two columns from `results/lispan/geometry/known_truth_v5_0.2+2.json` (level 2); control row from `results/a10_fixed_cathode_control.json`; note from `results/a9_review_checks.json` (`recovery_test`) | `scripts/lispan_geo_known_truth.py`, `analysis/a10_fixed_cathode_control.py`, `analysis/a9_review_checks.py` |
 | S11 | Recovery of imposed changes in simulated cycling | none | stored output of `scripts/lispan_cycle_known_truth.py`: `results/lispan/cycles/known_truth_cycles.json` (repository root; in `LiSPAN_simulated_tests.zip`); summary in `docs/SPANDB_CYCLES.md` | `scripts/lispan_cycle_known_truth.py` |
 | S12 | Registration of simulated curves | `S12_stress.md` | `results/a4_stress_rows.csv`, `results/a4_fv_tests.json` (`stress`) | `analysis/a4_fv_tests.py` |
 | S13 | Selection of the cycling series | `S13_reg_funnel.md` | `results/a2_registration.json` (`funnel`); one row per attempted later cycle in `results/a2_registration_attempts.csv` | `analysis/a2_registration.py` |
@@ -89,6 +89,11 @@ the text of the Supporting Information.
 | S28 | Modified and control cells (M01–M14) | `S28_pairs_modified.md` | `results/a3_statistics.json` (`pairs_modified`); full rows in `companion/table_S28_modifier_pairs.csv` | `analysis/a3_statistics.py` |
 | S29 | Screen of 16 predictors, 48 tests | `S29_screen.md` | `results/a3_statistics.json` (`screen_48_tests`); unrounded values in `companion/table_S29_screen_48_tests.csv` | `analysis/a3_statistics.py` |
 | S30 | First discharge | `S30_first_cycle.md` | `results/a3_statistics.json` (`first_cycle`), `results/a3_first_cycle.csv` | `analysis/a3_statistics.py` |
+| S31 | Rate fits by property of the fit; counts without pooled tests, geometry at a limit and cycle-1 curves | `S31_deviations.md` | `results/a9_review_checks.json` (`deviations`), one row per cell in `results/a9_cell_checks.csv` | `analysis/a9_review_checks.py` |
+| S32 | End capacity of the fitted curves: measurement and solver | `S32_capacity_error.md` | `results/a9_review_checks.json` (`capacity`), `results/a9_cell_checks.csv` | `analysis/a9_review_checks.py` |
+| S33 | Model predictions against an interpolation between the fitted curves | `S33_baseline.md` | `results/a9_review_checks.json` (`baseline`), one row per prediction in `results/a9_prediction_baseline.csv` | `analysis/a9_review_checks.py` |
+| S34 | Share of the capacity scale in rate tests and in cycling; other order of the balance | `S34_rate_share.md` | `results/a9_review_checks.json` (`rate_share`, `balance`) | `analysis/a9_review_checks.py` |
+| S35 | Modifier contrast by length of the test and by reporting | `S35_modifier_length.md` | `results/a9_review_checks.json` (`modifier`) | `analysis/a9_review_checks.py` |
 
 ## Inputs of the analysis scripts
 
@@ -102,6 +107,8 @@ the text of the Supporting Information.
 | `analysis/a6_unique_cell_checks.py` | `report/explore/tables/`, stored rate fits | 3 |
 | `analysis/a7_flag_sensitivity.py` | `report/spandb/analysis_v5_rt.csv`, `results/a3_z_pairs.csv`, `report/explore/tables/` | 1 |
 | `analysis/a8_method_comparison.py` | database snapshot, stored cycle fits `results/lispan/spandb_v5_cycles_all/` | 3 |
+| `analysis/a9_review_checks.py` | stored rate fits with their points, `results/a1_rate_cells.csv`, `results/a2_balance_series.csv`, `results/a3_series.csv`, `report/explore/tables/rate_capability.csv`, `report/spandb/analysis_v5_rt.csv`, stored recovery test | 3 |
+| `analysis/a10_fixed_cathode_control.py` | weights of `geo_v5_warm_s0`; solves and fits 20 simulated cells (about 30 min on two cores) | 2 |
 
 `check_inputs.py` compares the inputs at hand with `inputs_sha256.json` and stops when one is missing or differs;
 `check_inputs.py --public` checks only the inputs of the public deposit.

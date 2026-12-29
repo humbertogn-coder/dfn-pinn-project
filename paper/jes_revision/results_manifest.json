@@ -14,7 +14,7 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/funnel_25mV/all_criteria",
    "document": "manuscript",
-   "text": "Of 128 eligible cells, 54 met the criteria for model applicability"
+   "text": "Of 128 eligible cells, 54 met the voltage criteria for model applicability, 33 with a tested intermediate current"
   },
   {
    "id": "abstract.loading",
@@ -33,12 +33,20 @@
    "text": "Across 125 cycling series with at least 10% capacity loss, narrowing accounted for a median of 97%"
   },
   {
-   "id": "abstract.recovery_fixed",
-   "value": 51.74812488985083,
-   "source": "paper/jes_revision/figures/figures.json",
-   "key": "fig3/known_truth_rms/v4: U1 and U3",
+   "id": "abstract.recovery_fixed_low",
+   "value": 2.3936666524636614,
+   "source": "paper/jes_revision/results/a10_fixed_cathode_control.json",
+   "key": "rms_fixed_cathode: smallest of U1, U2, U3",
    "document": "manuscript",
-   "text": "from 13–52 to 1.5–4.6 mV"
+   "text": "from 2.4–8.0 to 1.5–4.6 mV"
+  },
+  {
+   "id": "abstract.recovery_fixed_high",
+   "value": 7.973349352012852,
+   "source": "paper/jes_revision/results/a10_fixed_cathode_control.json",
+   "key": "rms_fixed_cathode: largest of U1, U2, U3",
+   "document": "manuscript",
+   "text": "from 2.4–8.0 to 1.5–4.6 mV"
   },
   {
    "id": "abstract.recovery_known",
@@ -46,7 +54,7 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig3/known_truth_rms/v5_true: U1 and U3",
    "document": "manuscript",
-   "text": "from 13–52 to 1.5–4.6 mV"
+   "text": "from 2.4–8.0 to 1.5–4.6 mV"
   },
   {
    "id": "corpus.screened",
@@ -146,11 +154,11 @@
   },
   {
    "id": "rate.solver_data",
-   "value": 17.303401031037787,
+   "value": 17.094423143215927,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/solver_vs_data_all_median_mV",
    "document": "manuscript",
-   "text": "against experimental data (17 mV)"
+   "text": "the finite-volume solver and the experimental data was 17 mV"
   },
   {
    "id": "reg.known_current",
@@ -250,27 +258,27 @@
   },
   {
    "id": "rate.interp_median",
-   "value": 25.089512544058977,
+   "value": 25.502822179710694,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/in_between_predictions/median_mV",
    "document": "manuscript",
-   "text": "increased from 25 mV for interpolation to 37 mV for extrapolation"
+   "text": "increased from 26 mV for interpolation to 37 mV for extrapolation"
   },
   {
    "id": "rate.extrap_median",
-   "value": 36.9269468069528,
+   "value": 36.50924244892003,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/extrapolated_predictions/median_mV",
    "document": "manuscript",
-   "text": "increased from 25 mV for interpolation to 37 mV for extrapolation"
+   "text": "increased from 26 mV for interpolation to 37 mV for extrapolation"
   },
   {
    "id": "rate.counts",
-   "value": 155,
+   "value": 154,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/in_between_predictions/n",
    "document": "manuscript",
-   "text": "calibration (128 cells), interpolation (155 predictions) and extrapolation (56 predictions)"
+   "text": "interpolation (154 predictions) and extrapolation (58 predictions)"
   },
   {
    "id": "rate.loading_low",
@@ -310,7 +318,7 @@
    "source": "report/explore/explore_spandb.json",
    "key": "rate_tests_model_free/cells_with_stretch_below_0p9_at_5x",
    "document": "manuscript",
-   "text": "44% of the experimental cells showed a contraction of more than 10%"
+   "text": "45 of the 102 cells with such a curve (44%) showed a contraction of more than 10%"
   },
   {
    "id": "rate.u_median",
@@ -418,7 +426,7 @@
   },
   {
    "id": "u1.ether",
-   "value": 46.90259083178349,
+   "value": 46.90148161626077,
    "source": "paper/jes_revision/results/a7_flag_sensitivity.json",
    "key": "fig5b_class_effects/U0_1_mV/all/effects_vs_carbonate/ether (dilute)/0",
    "document": "manuscript",
@@ -430,7 +438,7 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig7/example/s",
    "document": "manuscript",
-   "text": "by s = 0.754 and decreasing its voltage by 64 mV"
+   "text": "by s = 0.754 and lowered its voltage by 64 mV"
   },
   {
    "id": "reg.example_delta",
@@ -438,7 +446,7 @@
    "source": "paper/jes_revision/figures/figures.json",
    "key": "fig7/example/delta_mV",
    "document": "manuscript",
-   "text": "by s = 0.754 and decreasing its voltage by 64 mV"
+   "text": "by s = 0.754 and lowered its voltage by 64 mV"
   },
   {
    "id": "reg.example_contraction",
@@ -450,11 +458,11 @@
   },
   {
    "id": "cyc.model_series",
-   "value": 47,
+   "value": 48,
    "source": "report/cycles/cycles_v5_all.json",
    "key": "summary/usable_series",
    "document": "manuscript",
-   "text": "a later discharge in 47 series"
+   "text": "a later discharge in 48 series"
   },
   {
    "id": "reg.accepted",
@@ -482,35 +490,35 @@
   },
   {
    "id": "reg.parity_n",
-   "value": 116,
+   "value": 112,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
-   "key": "all_with_a_registration_result/later_cycles",
+   "key": "restricted_sample/later_cycles",
    "document": "manuscript",
-   "text": "for the 116 later cycles that both could describe"
+   "text": "for the 112 later cycles from 45 cells that met the comparison criteria"
   },
   {
    "id": "reg.parity_cells",
    "value": 45,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
-   "key": "all_with_a_registration_result/cells",
+   "key": "restricted_sample/cells",
    "document": "manuscript",
-   "text": "for 116 later cycles from 45 cells"
+   "text": "for 112 later cycles from 45 cells"
   },
   {
    "id": "reg.parity_s",
-   "value": 0.9548507603676007,
+   "value": 0.9412814335717172,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
-   "key": "all_with_a_registration_result/capacity_scale/pearson",
+   "key": "restricted_sample/capacity_scale/pearson",
    "document": "manuscript",
-   "text": "0.95 for the capacity scale and 0.98 for the voltage shift"
+   "text": "0.94 for the capacity scale and 0.99 for the voltage shift"
   },
   {
    "id": "reg.parity_dV",
-   "value": 0.9776737094107705,
+   "value": 0.9859257455288769,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
-   "key": "all_with_a_registration_result/voltage_shift_mV/pearson",
+   "key": "restricted_sample/voltage_shift_mV/pearson",
    "document": "manuscript",
-   "text": "0.95 for the capacity scale and 0.98 for the voltage shift"
+   "text": "0.94 for the capacity scale and 0.99 for the voltage shift"
   },
   {
    "id": "bal.series",
@@ -714,11 +722,11 @@
   },
   {
    "id": "fade.subset",
-   "value": 42,
+   "value": 43,
    "source": "report/explore/robustness_cycles.json",
    "key": "network_series/n_series",
    "document": "manuscript",
-   "text": "in the 42 cycling series that the continuum model could describe"
+   "text": "in the 43 cycling series that the continuum model could describe"
   },
   {
    "id": "first.cells",
@@ -782,7 +790,7 @@
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "corpus/publications_with_curves",
    "document": "manuscript",
-   "text": "8,001 voltage profiles from 281 publications"
+   "text": "8,001 voltage profiles from 281 of the 297 publications"
   },
   {
    "id": "conclusions.cells",
@@ -842,7 +850,7 @@
   },
   {
    "id": "si.solver_data_described",
-   "value": 14.059108471890003,
+   "value": 13.954690528562924,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/described/median_solver_vs_data_mV",
    "document": "si",
@@ -850,11 +858,11 @@
   },
   {
    "id": "si.fit_time",
-   "value": 78.80781614780426,
+   "value": 78.86216378211975,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/fit_wall_time_s/median",
    "document": "si",
-   "text": "took a median of 79 s (quartiles 68–92 s)"
+   "text": "took a median of 79 s (quartiles 68–93 s)"
   },
   {
    "id": "si.loading_or",
@@ -866,11 +874,11 @@
   },
   {
    "id": "si.loading_or_cal",
-   "value": 0.27268904766829555,
+   "value": 0.3079743098417746,
    "source": "paper/jes_revision/results/a1_corpus_ratefits.json",
    "key": "rate_fits/loading/gee_outcome_calibration_within_25/odds_ratio_per_e_fold",
    "document": "si",
-   "text": "it was 0.27 (0.10–0.74, p = 0.011)"
+   "text": "it was 0.31 (0.12–0.79, p = 0.015)"
   },
   {
    "id": "si.reg_series",
@@ -1042,11 +1050,11 @@
   },
   {
    "id": "si.subset",
-   "value": 1.013550200900311,
+   "value": 1.0135502009001598,
    "source": "report/explore/robustness_cycles.json",
    "key": "network_series/active_sulfur_loss_per_100/median_carbonate",
    "document": "si",
-   "text": "carbonate cells lost 1.0% and the others 5.4% of the scale factor per 100 cycles"
+   "text": "carbonate cells lost 1.0% and the others 5.7% of the scale factor per 100 cycles"
   },
   {
    "id": "si.first_valid",
@@ -1066,19 +1074,35 @@
   },
   {
    "id": "si.parity_n",
-   "value": 110,
+   "value": 112,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
    "key": "restricted_sample/later_cycles",
    "document": "si",
-   "text": "left 110 discharges from 44 cells"
+   "text": "left 112 discharges from 45 cells across 31 publications"
   },
   {
    "id": "si.parity_s",
-   "value": 0.9392677350033978,
+   "value": 0.9412814335717172,
    "source": "paper/jes_revision/results/a8_method_comparison.json",
    "key": "restricted_sample/capacity_scale/pearson",
    "document": "si",
-   "text": "0.94 for the capacity scale and 0.98 for the voltage shift"
+   "text": "0.94 for the capacity scale and 0.99 for the voltage shift"
+  },
+  {
+   "id": "si.parity_all_n",
+   "value": 118,
+   "source": "paper/jes_revision/results/a8_method_comparison.json",
+   "key": "all_with_a_registration_result/later_cycles",
+   "document": "si",
+   "text": "Including all 118 discharges from 46 cells gave correlations of 0.96 and 0.98"
+  },
+  {
+   "id": "si.parity_all_s",
+   "value": 0.9558137825490388,
+   "source": "paper/jes_revision/results/a8_method_comparison.json",
+   "key": "all_with_a_registration_result/capacity_scale/pearson",
+   "document": "si",
+   "text": "Including all 118 discharges from 46 cells gave correlations of 0.96 and 0.98"
   },
   {
    "id": "si.parity_excluded",
@@ -1095,16 +1119,328 @@
    "key": "capacity_fade/first_cycles/capacity_balance_residual_q25_med_q75/1",
    "document": "si",
    "text": "the remainder of the balance is −0.10 (−0.13 to −0.05)"
+  },
+  {
+   "id": "rev.locked_all_points",
+   "value": 2.2158925018497633,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/all_points/mean_mV",
+   "document": "manuscript",
+   "text": "with those points included, the mean error was 2.22 mV"
+  },
+  {
+   "id": "rev.control_U1",
+   "value": 6.52233356064587,
+   "source": "paper/jes_revision/results/a10_fixed_cathode_control.json",
+   "key": "rms_fixed_cathode/U1",
+   "document": "manuscript",
+   "text": "the RMS errors of the three potentials were 6.5, 2.4 and 8.0 mV"
+  },
+  {
+   "id": "rev.control_U3",
+   "value": 7.973349352012852,
+   "source": "paper/jes_revision/results/a10_fixed_cathode_control.json",
+   "key": "rms_fixed_cathode/U3",
+   "document": "manuscript",
+   "text": "the RMS errors of the three potentials were 6.5, 2.4 and 8.0 mV"
+  },
+  {
+   "id": "rev.fixed_all",
+   "value": 51.74812488985083,
+   "source": "paper/jes_revision/figures/figures.json",
+   "key": "fig3/known_truth_rms/v4/U3",
+   "document": "manuscript",
+   "text": "compared with 12.7, 16.0 and 51.7 mV for the fixed-geometry PINN and 1.5, 2.0 and 4.6 mV with the true geometry"
+  },
+  {
+   "id": "rev.fixed_without_thin",
+   "value": 13.170815600585348,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "recovery_test/fixed_geometry_surrogate_without_thinnest_cathode/rms_U3_mV",
+   "document": "manuscript",
+   "text": "the errors of the fixed-geometry PINN were 4.4, 7.6 and 13.2 mV"
+  },
+  {
+   "id": "rev.loading_only_Z",
+   "value": 0.36647182520509625,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "recovery_test/loading_only/rms_Z_over_true_Z_in_the_other_cells",
+   "document": "manuscript",
+   "text": "(37% in the 12 cells whose porosity differed from the assumed value)"
+  },
+  {
+   "id": "rev.pooled",
+   "value": 20,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/categories/pooled_tests/cells",
+   "document": "manuscript",
+   "text": "we pooled the tests of the cell (20 cells; in 13 of them, the two fitted curves came from different tests)"
+  },
+  {
+   "id": "rev.cycle1",
+   "value": 4,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/categories/fitted_curve_labeled_cycle_1/cells",
+   "document": "manuscript",
+   "text": "except in four cells in which every curve of the test carried that label"
+  },
+  {
+   "id": "rev.not_scored",
+   "value": 117,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/held_out_currents/not_scored",
+   "document": "manuscript",
+   "text": "Of the 329 currents that were not fitted, 117 lay outside the rate range or the time window"
+  },
+  {
+   "id": "rev.refit_u",
+   "value": 104,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/categories/geometry_refitted_with_u/cells",
+   "document": "manuscript",
+   "text": "we repeated the fit (104 cells)"
+  },
+  {
+   "id": "rev.thickness",
+   "value": 9,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/thickness/recalculated",
+   "document": "manuscript",
+   "text": "The reported thickness was kept in 5 of the 14 cells and recalculated in 9"
+  },
+  {
+   "id": "rev.limit",
+   "value": 19,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/categories/geometry_set_to_a_limit/cells",
+   "document": "manuscript",
+   "text": "In 19 cells, the thickness or the porosity was set to a limit of that range"
+  },
+  {
+   "id": "rev.capacity_measured",
+   "value": 0.11181790024869165,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "capacity/all_criteria/median_loss_measured",
+   "document": "manuscript",
+   "text": "the 54 cells lost a median of 11.2% of their end capacity, whereas the solver at the fitted parameters lost 5.4%"
+  },
+  {
+   "id": "rev.capacity_solver",
+   "value": 0.05358216325320747,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "capacity/all_criteria/median_loss_solver",
+   "document": "manuscript",
+   "text": "the 54 cells lost a median of 11.2% of their end capacity, whereas the solver at the fitted parameters lost 5.4%"
+  },
+  {
+   "id": "rev.baseline_linear",
+   "value": 18.36872373134459,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "baseline/interpolation_all/median_linear_mV",
+   "document": "manuscript",
+   "text": "median error of 18 mV at the intermediate currents, compared with 21 mV for the model on the same points"
+  },
+  {
+   "id": "rev.baseline_model",
+   "value": 21.476987538596806,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "baseline/interpolation_all/median_model_mV",
+   "document": "manuscript",
+   "text": "median error of 18 mV at the intermediate currents, compared with 21 mV for the model on the same points"
+  },
+  {
+   "id": "rev.baseline_extrap_model",
+   "value": 36.567379353830745,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "baseline/extrapolation_all/median_model_mV",
+   "document": "manuscript",
+   "text": "the model was more accurate (37 versus 45 mV)"
+  },
+  {
+   "id": "rev.baseline_extrap_linear",
+   "value": 45.449031791943426,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "baseline/extrapolation_all/median_linear_mV",
+   "document": "manuscript",
+   "text": "the model was more accurate (37 versus 45 mV)"
+  },
+  {
+   "id": "rev.loading_solver",
+   "value": 14,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/loading_and_surrogate_accuracy/highest_loading_group/fail_solver_check",
+   "document": "manuscript",
+   "text": "in the highest loading group, 14 of 24 cells failed the comparison with the solver"
+  },
+  {
+   "id": "rev.loading_low_theta",
+   "value": 76,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/loading_and_surrogate_accuracy/trend_theta_le_0.006/cells",
+   "document": "manuscript",
+   "text": "among the 76 cells with a transport load at or below 0.006 A m⁻¹ the association was not significant"
+  },
+  {
+   "id": "rev.rate_share",
+   "value": 0.7259334687400127,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "rate_share/5x/loss_at_least_10pct/median_share_of_scale",
+   "document": "manuscript",
+   "text": "In the 69 cells that lost at least 10% of their capacity at this current, the contraction accounted for a median of 73% of the loss"
+  },
+  {
+   "id": "rev.rate_share_cells",
+   "value": 69,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "rate_share/5x/loss_at_least_10pct/cells",
+   "document": "manuscript",
+   "text": "In the 69 cells that lost at least 10% of their capacity at this current, the contraction accounted for a median of 73% of the loss"
+  },
+  {
+   "id": "rev.rate_share_23",
+   "value": 0.8896058847029437,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "rate_share/5x/loss_at_least_23pct/median_share_of_scale",
+   "document": "manuscript",
+   "text": "and for 89% in the cells that lost at least 23%"
+  },
+  {
+   "id": "rev.u1_clustered",
+   "value": 0.05213085021495766,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "class_U1/clustered_by_publication/p",
+   "document": "manuscript",
+   "text": "was −0.4 to 94 mV (p = 0.052)"
+  },
+  {
+   "id": "rev.balance_order",
+   "value": 0.9255244033314403,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "balance/share_scale_cut_first_q/1",
+   "document": "manuscript",
+   "text": "with the cut-off term first, the median share of the contraction is 93%"
+  },
+  {
+   "id": "rev.cut_share",
+   "value": 0.08492785197554353,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "balance/share_cut_scale_first_q/1",
+   "document": "manuscript",
+   "text": "through a uniform voltage shift accounted for a median of 8% of the loss"
+  },
+  {
+   "id": "rev.modifier_interaction",
+   "value": 0.00875684420558254,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/interaction_with_log_length_p",
+   "document": "manuscript",
+   "text": "(interaction p = 0.009)"
+  },
+  {
+   "id": "rev.modifier_short",
+   "value": 10.12274833295691,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/shorter_than_100_cycles/median_comparison",
+   "document": "manuscript",
+   "text": "In the 135 series shorter than 100 cycles, the median loss was 10.1% per 100 cycles for the comparison group and −0.7% for modified SPAN"
+  },
+  {
+   "id": "rev.modifier_short_mod",
+   "value": -0.728507486094394,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/shorter_than_100_cycles/median_modified",
+   "document": "manuscript",
+   "text": "In the 135 series shorter than 100 cycles, the median loss was 10.1% per 100 cycles for the comparison group and −0.7% for modified SPAN"
+  },
+  {
+   "id": "rev.modifier_long",
+   "value": 5.064765233621192,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/100_cycles_or_more/median_comparison",
+   "document": "manuscript",
+   "text": "In the 128 longer series, the medians were 5.1% and 3.4% (p = 0.63"
+  },
+  {
+   "id": "rev.modifier_two_points",
+   "value": 95,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/series_with_one_later_cycle",
+   "document": "manuscript",
+   "text": "In 95 series, the slope rests on the reference and a single later cycle"
+  },
+  {
+   "id": "si.rev_all_points",
+   "value": 2.2158925018497633,
+   "source": "paper/jes_revision/results/a5_locked_test_set.json",
+   "key": "runs/geo_v5_warm_s0/all_points/mean_mV",
+   "document": "si",
+   "text": "the mean error of the selected run is 2.22 mV (median 0.76, maximum 17.7), 8 cases exceed 5 mV"
+  },
+  {
+   "id": "si.rev_resistance_flag",
+   "value": 26,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "resistance/below_1_ohm_cm2",
+   "document": "si",
+   "text": "26 of the 34 flagged values are below 1 Ω cm² and 8 lie between 1 and 38 Ω cm²"
+  },
+  {
+   "id": "si.rev_u_per_sulfur",
+   "value": 1.721885577939062,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/scale_factor_per_gram_sulfur/largest",
+   "document": "si",
+   "text": "two cells that meet all criteria exceed 1.6 (largest value 1.72)"
+  },
+  {
+   "id": "si.rev_u1_clustered",
+   "value": 46.88466872304417,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "class_U1/clustered_by_publication/difference_mV",
+   "document": "si",
+   "text": "+47 mV (−0.4 to +94; p = 0.052; 49 cells, 33 publications)"
+  },
+  {
+   "id": "si.rev_sensitivity",
+   "value": 44,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "deviations/without_pooled_limit_or_cycle1/all_criteria",
+   "document": "si",
+   "text": "Without pooled tests, geometry at a limit and cycle-1 curves | 88 | 75 | 44 | 28"
+  },
+  {
+   "id": "si.rev_control_row",
+   "value": 6.52233356064587,
+   "source": "paper/jes_revision/results/a10_fixed_cathode_control.json",
+   "key": "rms_fixed_cathode/U1",
+   "document": "si",
+   "text": "Geometry-dependent, cathode fixed at 100 µm and f = 1 (control) | 6.5 | 2.4 | 8.0"
+  },
+  {
+   "id": "si.rev_rate_5x",
+   "value": 45,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "rate_share/5x/scale_below_0.90",
+   "document": "si",
+   "text": "The scale fell below 0.90 in 45 of these 102 cells (44%)"
+  },
+  {
+   "id": "si.rev_interaction",
+   "value": 0.00875684420558254,
+   "source": "paper/jes_revision/results/a9_review_checks.json",
+   "key": "modifier/interaction_with_log_length_p",
+   "document": "si",
+   "text": "has p = 0.0088"
   }
  ],
  "checked_against": {
   "manuscript": {
-   "file": "LiSPAN_JES_manuscript.docx",
-   "sha256": "e7d789b240089cbbad92cdeaa4d9bd5da6cda80c1966185ad1f202fa6227963e"
+   "file": "LiSPAN_JES_manuscript_2_clean.docx",
+   "sha256": "e25e42e0965229d7ae6d91ef67102b1d8a063de2c5415389c8021ea6726889eb"
   },
   "si": {
-   "file": "LiSPAN_JES_SI.docx",
-   "sha256": "d135694b0ee1518b91d5c94a46a003f181f13f185cb18f3a2d7696dcc493f090"
+   "file": "LiSPAN_JES_SI_2_clean.docx",
+   "sha256": "74cfc91f8235848f748f328e7394f4f0c34575debd8aa2028c12f732a6599f0d"
   }
  },
  "missing": []

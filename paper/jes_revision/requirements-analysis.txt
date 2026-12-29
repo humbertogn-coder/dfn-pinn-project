@@ -6,4 +6,7 @@ pandas==3.0.5
 statsmodels==0.15.0
 matplotlib==3.11.2
 torch==2.16.0        # only for the surrogate (levels 2 and 3)
+#   A failure of this torch build on macOS with Apple Silicon was reported to us and not reproduced (the results were
+#   written on Linux, CPU only). If it fails there, install the torch 2.x build that pip offers for that platform:
+#   the surrogate runs on one CPU core in single precision and level 1 does not import torch.
 pytest

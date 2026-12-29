@@ -8,7 +8,7 @@
 | Figure 5b: electrolyte pairs (both cells) | All cells | 16 pairs (11) | 13 with ΔZ beyond ±2 sd; charge branch of the same sign in 9 of 10 |
 | Figure 5b: electrolyte pairs (both cells) | Without 'poorly identified' or 'parameter at a bound' | 7 pairs (5) | 6 with ΔZ beyond ±2 sd; charge branch of the same sign in 5 of 6 |
 | Figure 5b: electrolyte pairs (both cells) | Strict screen | 2 pairs (2) | 2 with ΔZ beyond ±2 sd; charge branch of the same sign in 2 of 2 |
-| Figure 6b: U₁, dilute ether minus carbonate (mV) | All cells | 49 (33) | +47 (+14 to +80); p = 0.0049 |
+| Figure 6b: U₁, dilute ether minus carbonate (mV) | All cells | 49 (33) | +47 (+14 to +79); p = 0.0048 |
 | Figure 6b: U₁, dilute ether minus carbonate (mV) | Without 'poorly identified' or 'parameter at a bound' | 29 (23) | +30 (+3 to +58); p = 0.032 |
 | Figure 6b: U₁, dilute ether minus carbonate (mV) | Strict screen | 15 (14) | +21 (−33 to +76); p = 0.44 |
 

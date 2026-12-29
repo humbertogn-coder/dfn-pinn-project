@@ -3,107 +3,107 @@
  "claim": "carbonate 1.0 % vs other 5.4 % of the active sulfur per 100 cycles (42 series, p 0.007)",
  "temperature_rule": "parts D-E use the cycling tests at room temperature only (15-35 degC, or no stated temperature); parts A-C test the claim on the series it was made with",
  "network_series": {
-  "n_series": 42,
-  "n_cells": 40,
-  "n_papers": 28,
+  "n_series": 43,
+  "n_cells": 41,
+  "n_papers": 29,
   "papers_in_both_groups": 1,
   "active_sulfur_loss_per_100": {
    "n_carbonate": 23,
-   "n_other": 19,
-   "papers": 28,
+   "n_other": 20,
+   "papers": 29,
    "papers_carbonate": 17,
-   "papers_other": 12,
-   "median_carbonate": 1.013550200900311,
-   "median_other": 5.373292259227385,
+   "papers_other": 13,
+   "median_carbonate": 1.0135502009001598,
+   "median_other": 5.659486849593374,
    "iqr_carbonate": [
-    -1.0947224336568793,
-    4.5203522399257405
+    -1.094722433656899,
+    4.520352239925757
    ],
    "iqr_other": [
-    2.7484953286308014,
-    10.370172912326456
+    3.0261622979392873,
+    11.886939241919933
    ],
-   "p_series": 0.006851957447613693,
-   "p_paper": 0.04878188267844301,
-   "p_permutation_papers": 0.03539292141571686,
-   "median_difference": 4.359742058327074,
+   "p_series": 0.004222598637131526,
+   "p_paper": 0.026545094902759647,
+   "p_permutation_papers": 0.01979604079184163,
+   "median_difference": 4.645936648693214,
    "median_difference_ci95_boot_papers": [
-    0.302465743350992,
-    10.851493192735933
+    0.8961320145041203,
+    11.362995348508802
    ]
   },
   "voltage_loss_per_100_mV": {
    "n_carbonate": 23,
-   "n_other": 19,
-   "papers": 28,
+   "n_other": 20,
+   "papers": 29,
    "papers_carbonate": 17,
-   "papers_other": 12,
+   "papers_other": 13,
    "median_carbonate": 9.643858629913245,
-   "median_other": 27.67618885762254,
+   "median_other": 27.999799953115456,
    "iqr_carbonate": [
-    2.3029516997805377,
-    39.77742510345321
+    2.302951699780538,
+    39.7774251034532
    ],
    "iqr_other": [
-    8.081297250910415,
-    50.00295330926748
+    8.736186362748583,
+    52.087293351312326
    ],
-   "p_series": 0.3497818754123053,
-   "p_paper": 0.739809535239069,
-   "p_permutation_papers": 0.38032393521295743,
-   "median_difference": 18.032330227709295,
+   "p_series": 0.23762734326315216,
+   "p_paper": 0.5030949436026939,
+   "p_permutation_papers": 0.3667266546690662,
+   "median_difference": 18.35594132320221,
    "median_difference_ci95_boot_papers": [
-    -24.145227140825174,
-    36.21350004881876
+    -22.99721869557661,
+    41.988069857968235
    ]
   },
   "measured_capacity_loss_per_100": {
    "n_carbonate": 23,
-   "n_other": 19,
-   "papers": 28,
+   "n_other": 20,
+   "papers": 29,
    "papers_carbonate": 17,
-   "papers_other": 12,
-   "median_carbonate": 3.6350951685955266,
-   "median_other": 7.399691511628341,
+   "papers_other": 13,
+   "median_carbonate": 3.6350951685955044,
+   "median_other": 7.659363973376617,
    "iqr_carbonate": [
-    1.4169246895348122,
-    7.8483070837168984
+    1.4169246895348147,
+    7.848307083716904
    ],
    "iqr_other": [
-    2.62359199283771,
-    11.26185531387748
+    2.6334272217371915,
+    11.48278204540465
    ],
-   "p_series": 0.12319343148026195,
-   "p_paper": 0.2233302163926154,
-   "p_permutation_papers": 0.20515896820635873,
-   "median_difference": 3.7645963430328147,
+   "p_series": 0.07751004514108649,
+   "p_paper": 0.13189704508826744,
+   "p_permutation_papers": 0.22535492901419715,
+   "median_difference": 4.024268804781112,
    "median_difference_ci95_boot_papers": [
-    -1.5103012388799963,
-    8.498655069721401
+    -1.4432138764678522,
+    8.681671557309574
    ]
   },
   "leave_one_paper_out": {
    "p_range": [
-    0.0019041933520048935,
-    0.02004155150785551
+    0.0011159472351770113,
+    0.012113583620202003
    ],
    "median_difference_range": [
-    3.8103069579139968,
-    4.682903775711185
+    4.085024508120672,
+    4.9690983660772625
    ]
   },
   "group_medians_of_covariates": {
    "span": {
     "carbonate": 198.0,
-    "other": 245.0
+    "other": 230.0
    },
    "ref_cycle": {
     "carbonate": 10.0,
-    "other": 15.0
+    "other": 12.5
    },
    "model_rate_C": {
     "carbonate": 0.4392014821413773,
-    "other": 0.4257181892346258
+    "other": 0.38064811689826805
    },
    "loading_S_mg_cm2": {
     "carbonate": 0.91,
@@ -117,111 +117,111 @@
   "mixed_models": [
    {
     "formula": "yn ~ carb",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.8164440870616637,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8652665011302988,
     "ci95": [
-     -1.417917310258461,
-     -0.2149708638648664
+     -1.4420117450861134,
+     -0.2885212571744842
     ],
-    "p": 0.007803185560929945
+    "p": 0.003277347416683427
    },
    {
     "formula": "yn ~ carb + lnspan",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.8031341412039722,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8431712232764316,
     "ci95": [
-     -1.410760121054544,
-     -0.19550816135340054
+     -1.4255869467379134,
+     -0.2607554998149497
     ],
-    "p": 0.009580963869649874
+    "p": 0.004547308758806205
    },
    {
     "formula": "yn ~ carb + lnspan + lnref",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.7747075972874965,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8326615299796165,
     "ci95": [
-     -1.4108666344185816,
-     -0.13854856015641137
+     -1.4352988102419006,
+     -0.23002424971733237
     ],
-    "p": 0.016994673562729032
+    "p": 0.006767484301998708
    },
    {
     "formula": "yn ~ carb + lnrate",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.8204673100920182,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8555371662603651,
     "ci95": [
-     -1.4426880959871882,
-     -0.1982465241968483
+     -1.4554101876434884,
+     -0.25566414487724176
     ],
-    "p": 0.00975399599976044
+    "p": 0.005185238214879134
    },
    {
     "formula": "yn ~ carb + lnload",
     "n": 36,
     "papers": 25,
-    "beta_carbonate": -0.9330665076804541,
+    "beta_carbonate": -0.933066507680454,
     "ci95": [
      -1.5963302364589858,
-     -0.2698027789019224
+     -0.2698027789019223
     ],
-    "p": 0.005829169319388419
+    "p": 0.005829169319388425
    },
    {
     "formula": "yn ~ carb + s_frac",
-    "n": 39,
-    "papers": 27,
-    "beta_carbonate": -0.6704761754658068,
+    "n": 40,
+    "papers": 28,
+    "beta_carbonate": -0.7207186429319747,
     "ci95": [
-     -1.2523906863747145,
-     -0.08856166455689929
+     -1.282117216570553,
+     -0.15932006929339648
     ],
-    "p": 0.023930001353111283
+    "p": 0.011863294565980969
    },
    {
     "formula": "yn ~ carb + doped",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.8158945466276668,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8634052673405609,
     "ci95": [
-     -1.4245940877620429,
-     -0.20719500549329073
+     -1.4511241556462258,
+     -0.2756863790348961
     ],
-    "p": 0.008611212984183079
+    "p": 0.003985068932989064
    },
    {
     "formula": "yn ~ carb + lnspan + lnref + lnrate",
-    "n": 42,
-    "papers": 28,
-    "beta_carbonate": -0.7962448415732131,
+    "n": 43,
+    "papers": 29,
+    "beta_carbonate": -0.8469092219087757,
     "ci95": [
-     -1.4413192314035412,
-     -0.1511704517428849
+     -1.4646596238422336,
+     -0.22915881997531773
     ],
-    "p": 0.015551553333587258
+    "p": 0.007209127749895479
    },
    {
     "formula": "yn ~ carb + lnspan + lnref + lnrate + lnload",
     "n": 36,
     "papers": 25,
-    "beta_carbonate": -0.8894924405872288,
+    "beta_carbonate": -0.8894924405872294,
     "ci95": [
-     -1.615658861152498,
-     -0.1633260200219594
+     -1.6156588611524991,
+     -0.16332602002195973
     ],
-    "p": 0.016359717877644942
+    "p": 0.016359717877644904
    }
   ],
   "ols_winsorized_cluster_robust": {
-   "beta_carbonate_pct_per_100": -5.005186711398434,
+   "beta_carbonate_pct_per_100": -6.112520858781783,
    "ci95": [
-    -8.71805453402851,
-    -1.2923188887683574
+    -11.245570344716286,
+    -0.9794713728472804
    ],
-   "p": 0.008237946719415919
+   "p": 0.019597933220874837
   },
   "analysis_choices": {
    "threshold_and_span": [
@@ -229,43 +229,43 @@
      "misfit_threshold_mV": 15.0,
      "min_span": 20,
      "n_carbonate": 9,
-     "n_other": 9,
-     "papers": 15,
+     "n_other": 10,
+     "papers": 16,
      "papers_carbonate": 8,
-     "papers_other": 7,
-     "median_carbonate": 1.9243957656481328,
-     "median_other": 5.973042395051693,
+     "papers_other": 8,
+     "median_carbonate": 1.924395765648025,
+     "median_other": 8.169530928832998,
      "iqr_carbonate": [
-      0.7715273600952239,
-      5.445971195250215
+      0.7715273600952205,
+      5.445971195250235
      ],
      "iqr_other": [
-      3.8118125498271738,
-      17.978151327166092
+      4.1752662132814695,
+      26.19976504589079
      ],
-     "p_series": 0.11196135426374831,
-     "p_paper": 0.1205905205905206
+     "p_series": 0.06619257972219345,
+     "p_paper": 0.06495726495726495
     },
     {
      "misfit_threshold_mV": 15.0,
      "min_span": 50,
      "n_carbonate": 9,
-     "n_other": 8,
-     "papers": 14,
+     "n_other": 9,
+     "papers": 15,
      "papers_carbonate": 8,
-     "papers_other": 6,
-     "median_carbonate": 1.9243957656481328,
-     "median_other": 5.619334799348039,
+     "papers_other": 7,
+     "median_carbonate": 1.924395765648025,
+     "median_other": 5.973042395051655,
      "iqr_carbonate": [
-      0.7715273600952239,
-      5.445971195250215
+      0.7715273600952205,
+      5.445971195250235
      ],
      "iqr_other": [
-      3.211527318718755,
-      12.269052428752277
+      3.811812549827155,
+      17.978151327166085
      ],
-     "p_series": 0.1995886466474702,
-     "p_paper": 0.22843822843822847
+     "p_series": 0.11196135426374831,
+     "p_paper": 0.1205905205905206
     },
     {
      "misfit_threshold_mV": 15.0,
@@ -275,15 +275,15 @@
      "papers": 10,
      "papers_carbonate": 4,
      "papers_other": 6,
-     "median_carbonate": 2.562309877110349,
-     "median_other": 5.619334799348039,
+     "median_carbonate": 2.5623098771103594,
+     "median_other": 5.619334799348035,
      "iqr_carbonate": [
-      0.7715273600952239,
-      8.205749677272696
+      0.7715273600952205,
+      8.205749677272628
      ],
      "iqr_other": [
-      4.175266213281477,
-      9.267775195723676
+      4.1752662132814695,
+      9.267775195723669
      ],
      "p_series": 0.42857142857142855,
      "p_paper": 0.17142857142857143
@@ -292,43 +292,43 @@
      "misfit_threshold_mV": 20.0,
      "min_span": 20,
      "n_carbonate": 19,
-     "n_other": 18,
-     "papers": 28,
+     "n_other": 19,
+     "papers": 29,
      "papers_carbonate": 16,
-     "papers_other": 12,
-     "median_carbonate": 0.7715273600952239,
-     "median_other": 5.659486849593378,
+     "papers_other": 13,
+     "median_carbonate": 0.7715273600952205,
+     "median_other": 5.945681439959379,
      "iqr_carbonate": [
-      -1.4209453094931197,
-      3.0785215808558077
+      -1.4209453094931375,
+      3.0785215808558197
      ],
      "iqr_other": [
-      2.4708283593223186,
-      8.079686843319568
+      2.748495328630823,
+      10.070243180198515
      ],
-     "p_series": 0.0027615441228930155,
-     "p_paper": 0.011403035251223163
+     "p_series": 0.0016158370842358247,
+     "p_paper": 0.006128862494315107
     },
     {
      "misfit_threshold_mV": 20.0,
      "min_span": 50,
      "n_carbonate": 19,
-     "n_other": 17,
-     "papers": 28,
+     "n_other": 18,
+     "papers": 29,
      "papers_carbonate": 16,
-     "papers_other": 12,
-     "median_carbonate": 0.7715273600952239,
-     "median_other": 5.945681439959371,
+     "papers_other": 13,
+     "median_carbonate": 0.7715273600952205,
+     "median_other": 5.959361917505516,
      "iqr_carbonate": [
-      -1.4209453094931197,
-      3.0785215808558077
+      -1.4209453094931375,
+      3.0785215808558197
      ],
      "iqr_other": [
-      2.1931613900138354,
-      8.275442966760792
+      2.4708283593223594,
+      10.967643286917376
      ],
-     "p_series": 0.00320934379342207,
-     "p_paper": 0.011403035251223163
+     "p_series": 0.0018416156358907693,
+     "p_paper": 0.006128862494315107
     },
     {
      "misfit_threshold_mV": 20.0,
@@ -338,15 +338,15 @@
      "papers": 20,
      "papers_carbonate": 10,
      "papers_other": 10,
-     "median_carbonate": 1.733348833815886,
-     "median_other": 5.945681439959371,
+     "median_carbonate": 1.7333488338158847,
+     "median_other": 5.945681439959379,
      "iqr_carbonate": [
-      0.3956487226457169,
-      4.517413553543703
+      0.39564872264571926,
+      4.5174135535437046
      ],
      "iqr_other": [
-      2.6493904185101083,
-      7.883930719878341
+      2.649390418510106,
+      7.883930719878339
      ],
      "p_series": 0.06727796053834897,
      "p_paper": 0.12122450301291662
@@ -355,43 +355,43 @@
      "misfit_threshold_mV": 25.0,
      "min_span": 20,
      "n_carbonate": 23,
-     "n_other": 19,
-     "papers": 28,
+     "n_other": 20,
+     "papers": 29,
      "papers_carbonate": 17,
-     "papers_other": 12,
-     "median_carbonate": 1.013550200900311,
-     "median_other": 5.373292259227385,
+     "papers_other": 13,
+     "median_carbonate": 1.0135502009001598,
+     "median_other": 5.659486849593374,
      "iqr_carbonate": [
-      -1.0947224336568793,
-      4.5203522399257405
+      -1.094722433656899,
+      4.520352239925757
      ],
      "iqr_other": [
-      2.7484953286308014,
-      10.370172912326456
+      3.0261622979392873,
+      11.886939241919933
      ],
-     "p_series": 0.006851957447613693,
-     "p_paper": 0.04878188267844301
+     "p_series": 0.004222598637131526,
+     "p_paper": 0.026545094902759647
     },
     {
      "misfit_threshold_mV": 25.0,
      "min_span": 50,
      "n_carbonate": 23,
-     "n_other": 17,
-     "papers": 28,
+     "n_other": 18,
+     "papers": 29,
      "papers_carbonate": 17,
-     "papers_other": 12,
-     "median_carbonate": 1.013550200900311,
-     "median_other": 5.373292259227385,
+     "papers_other": 13,
+     "median_carbonate": 1.0135502009001598,
+     "median_other": 5.659486849593374,
      "iqr_carbonate": [
-      -1.0947224336568793,
-      4.5203522399257405
+      -1.094722433656899,
+      4.520352239925757
      ],
      "iqr_other": [
-      2.1931613900138354,
-      8.87530243101667
+      2.4708283593223594,
+      11.117608152981346
      ],
-     "p_series": 0.012784129388593196,
-     "p_paper": 0.04392834866884675
+     "p_series": 0.007665924138637063,
+     "p_paper": 0.02382158674761137
     },
     {
      "misfit_threshold_mV": 25.0,
@@ -401,14 +401,14 @@
      "papers": 20,
      "papers_carbonate": 11,
      "papers_other": 10,
-     "median_carbonate": 2.407697252743624,
-     "median_other": 5.373292259227385,
+     "median_carbonate": 2.407697252743631,
+     "median_other": 5.373292259227369,
      "iqr_carbonate": [
-      0.7726209523020737,
-      5.3352040793011515
+      0.772620952302072,
+      5.33520407930116
      ],
      "iqr_other": [
-      2.6303800198261795,
+      2.6303800198261706,
       8.575372698888732
      ],
      "p_series": 0.09709106759647709,
@@ -418,43 +418,43 @@
      "misfit_threshold_mV": 30.0,
      "min_span": 20,
      "n_carbonate": 26,
-     "n_other": 19,
-     "papers": 30,
+     "n_other": 20,
+     "papers": 31,
      "papers_carbonate": 19,
-     "papers_other": 12,
-     "median_carbonate": 1.0138580577612064,
-     "median_other": 5.373292259227385,
+     "papers_other": 13,
+     "median_carbonate": 1.0138580577611238,
+     "median_other": 5.659486849593374,
      "iqr_carbonate": [
-      -1.7436523668164234,
-      6.668248954313331
+      -1.743652366816453,
+      6.668248954313339
      ],
      "iqr_other": [
-      2.7484953286308014,
-      10.370172912326456
+      3.0261622979392873,
+      11.886939241919933
      ],
-     "p_series": 0.019676485001055444,
-     "p_paper": 0.08477960894224487
+     "p_series": 0.012672974740133295,
+     "p_paper": 0.05036626389673853
     },
     {
      "misfit_threshold_mV": 30.0,
      "min_span": 50,
      "n_carbonate": 25,
-     "n_other": 18,
-     "papers": 29,
+     "n_other": 19,
+     "papers": 30,
      "papers_carbonate": 18,
-     "papers_other": 12,
-     "median_carbonate": 1.0141659146221016,
-     "median_other": 5.659486849593378,
+     "papers_other": 13,
+     "median_carbonate": 1.014165914622088,
+     "median_other": 5.945681439959379,
      "iqr_carbonate": [
       0.20313743266220838,
-      7.075674874001036
+      7.07567487400104
      ],
      "iqr_other": [
-      2.4708283593223186,
-      11.11760815298135
+      2.748495328630823,
+      11.908835090203628
      ],
-     "p_series": 0.031232244921543854,
-     "p_paper": 0.11239908770654287
+     "p_series": 0.020232526362347677,
+     "p_paper": 0.06853730355544271
     },
     {
      "misfit_threshold_mV": 30.0,
@@ -464,14 +464,14 @@
      "papers": 22,
      "papers_carbonate": 13,
      "papers_other": 10,
-     "median_carbonate": 2.527081720767695,
-     "median_other": 5.373292259227385,
+     "median_carbonate": 2.5270817207676974,
+     "median_other": 5.373292259227369,
      "iqr_carbonate": [
       0.7737145445089234,
-      7.285454360371013
+      7.285454360370977
      ],
      "iqr_other": [
-      2.6303800198261795,
+      2.6303800198261706,
       8.575372698888732
      ],
      "p_series": 0.326182923185952,
@@ -481,43 +481,43 @@
      "misfit_threshold_mV": 40.0,
      "min_span": 20,
      "n_carbonate": 27,
-     "n_other": 19,
-     "papers": 30,
+     "n_other": 20,
+     "papers": 31,
      "papers_carbonate": 19,
-     "papers_other": 12,
-     "median_carbonate": 1.013550200900311,
-     "median_other": 5.373292259227385,
+     "papers_other": 13,
+     "median_carbonate": 1.0135502009001598,
+     "median_other": 5.659486849593374,
      "iqr_carbonate": [
-      -1.0947224336568793,
-      6.260823034625625
+      -1.094722433656899,
+      6.260823034625638
      ],
      "iqr_other": [
-      2.075046081209214,
-      10.370172912326456
+      2.134103735611569,
+      11.874485388785445
      ],
-     "p_series": 0.04012675126651609,
-     "p_paper": 0.2161099763008778
+     "p_series": 0.025949584698699762,
+     "p_paper": 0.1345475795210754
     },
     {
      "misfit_threshold_mV": 40.0,
      "min_span": 50,
      "n_carbonate": 26,
-     "n_other": 18,
-     "papers": 29,
+     "n_other": 19,
+     "papers": 30,
      "papers_carbonate": 18,
-     "papers_other": 12,
-     "median_carbonate": 1.7106237268219675,
-     "median_other": 5.659486849593378,
+     "papers_other": 13,
+     "median_carbonate": 1.7106237268218956,
+     "median_other": 5.945681439959379,
      "iqr_carbonate": [
-      0.2104952570365696,
-      6.668248954313331
+      0.21049525703656946,
+      6.668248954313339
      ],
      "iqr_other": [
-      2.015988426806903,
-      11.11760815298135
+      2.075046081209243,
+      11.883927383934651
      ],
-     "p_series": 0.06095331953923362,
-     "p_paper": 0.26193283344736606
+     "p_series": 0.03971494632982819,
+     "p_paper": 0.16724657806258836
     },
     {
      "misfit_threshold_mV": 40.0,
@@ -527,14 +527,14 @@
      "papers": 22,
      "papers_carbonate": 13,
      "papers_other": 10,
-     "median_carbonate": 2.527081720767695,
-     "median_other": 5.373292259227385,
+     "median_carbonate": 2.5270817207676974,
+     "median_other": 5.373292259227369,
      "iqr_carbonate": [
-      0.5936084894936046,
-      7.285454360371013
+      0.5936084894935997,
+      7.285454360370977
      ],
      "iqr_other": [
-      1.8895000644803615,
+      1.8895000644803626,
       8.575372698888732
      ],
      "p_series": 0.5208948207168557,
@@ -544,43 +544,43 @@
      "misfit_threshold_mV": null,
      "min_span": 20,
      "n_carbonate": 28,
-     "n_other": 21,
-     "papers": 33,
+     "n_other": 22,
+     "papers": 34,
      "papers_carbonate": 20,
-     "papers_other": 14,
-     "median_carbonate": 1.5896123064194239,
-     "median_other": 5.945681439959371,
+     "papers_other": 15,
+     "median_carbonate": 1.5896123064194259,
+     "median_other": 5.959361917505516,
      "iqr_carbonate": [
-      -1.1689371690925057,
-      6.556271450251306
+      -1.1689371690924595,
+      6.556271450251228
      ],
      "iqr_other": [
-      2.1931613900138354,
-      11.902811374233027
+      2.59782417996721,
+      14.478381663934073
      ],
-     "p_series": 0.026950495721813947,
-     "p_paper": 0.08966897350601853
+     "p_series": 0.01851964763606472,
+     "p_paper": 0.05965520879367723
     },
     {
      "misfit_threshold_mV": null,
      "min_span": 50,
      "n_carbonate": 27,
-     "n_other": 20,
-     "papers": 32,
+     "n_other": 21,
+     "papers": 33,
      "papers_carbonate": 19,
-     "papers_other": 14,
-     "median_carbonate": 2.407697252743624,
-     "median_other": 5.959361917505532,
+     "papers_other": 15,
+     "median_carbonate": 2.407697252743631,
+     "median_other": 5.973042395051655,
      "iqr_carbonate": [
-      -0.17163302920380646,
-      6.72940592483455
+      -0.1716330292037783,
+      6.729405924834499
      ],
      "iqr_other": [
-      2.1341037356115247,
-      12.761334804133371
+      2.1931613900138953,
+      15.33690509383441
      ],
-     "p_series": 0.03786164703398924,
-     "p_paper": 0.11307387617862287
+     "p_series": 0.02616565859070014,
+     "p_paper": 0.07690984017457218
     },
     {
      "misfit_threshold_mV": null,
@@ -590,15 +590,15 @@
      "papers": 23,
      "papers_carbonate": 13,
      "papers_other": 11,
-     "median_carbonate": 2.527081720767695,
-     "median_other": 5.659486849593378,
+     "median_carbonate": 2.5270817207676974,
+     "median_other": 5.659486849593374,
      "iqr_carbonate": [
-      0.31573631899290405,
-      7.285454360371013
+      0.3157363189929064,
+      7.285454360370977
      ],
      "iqr_other": [
-      1.9232154184424768,
-      9.622737671671564
+      1.9232154184424763,
+      9.622737671671562
      ],
      "p_series": 0.3774866177946965,
      "p_paper": 0.8620150697772326
@@ -607,22 +607,22 @@
    "room_temperature_rate_fit_and_cycling_test_only": {
     "series_left_out": 1,
     "n_carbonate": 23,
-    "n_other": 18,
-    "papers": 27,
+    "n_other": 19,
+    "papers": 28,
     "papers_carbonate": 17,
-    "papers_other": 11,
-    "median_carbonate": 1.013550200900311,
-    "median_other": 5.098574709020847,
+    "papers_other": 12,
+    "median_carbonate": 1.0135502009001598,
+    "median_other": 5.373292259227369,
     "iqr_carbonate": [
-     -1.0947224336568793,
-     4.5203522399257405
+     -1.094722433656899,
+     4.520352239925757
     ],
     "iqr_other": [
-     2.4708283593223186,
-     8.725337564952701
+     2.748495328630823,
+     10.370172912326453
     ],
-    "p_series": 0.011241892940017767,
-    "p_paper": 0.09036914497175809
+    "p_series": 0.006851957447613693,
+    "p_paper": 0.04878188267844301
    },
    "rate_described_only": {
     "n_carbonate": 15,
@@ -630,113 +630,113 @@
     "papers": 19,
     "papers_carbonate": 13,
     "papers_other": 6,
-    "median_carbonate": 1.013550200900311,
-    "median_other": 5.673167327139539,
+    "median_carbonate": 1.0135502009001598,
+    "median_other": 5.673167327139511,
     "iqr_carbonate": [
-     0.2178530814109308,
-     4.004140536180282
+     0.21785308141093054,
+     4.004140536180297
     ],
     "iqr_other": [
-     3.407149759873839,
-     9.877618733804592
+     3.4071497598738403,
+     9.877618733804596
     ],
     "p_series": 0.019412050237194937,
     "p_paper": 0.02852720035382574
    },
    "not_rate_described": {
     "n_carbonate": 8,
-    "n_other": 11,
-    "papers": 17,
+    "n_other": 12,
+    "papers": 18,
     "papers_carbonate": 8,
-    "papers_other": 9,
-    "median_carbonate": 1.5896123064194239,
-    "median_other": 4.823857158814308,
+    "papers_other": 10,
+    "median_carbonate": 1.5896123064194259,
+    "median_other": 5.3847692993868375,
     "iqr_carbonate": [
-     -6.217518015963678,
+     -6.217518015963727,
      5.405387274118336
     ],
     "iqr_other": [
-     2.562949311901949,
-     10.370172912326456
+     2.9333892895748472,
+     11.886939241919933
     ],
-    "p_series": 0.20600142891164563,
-    "p_paper": 0.2765939942410531
+    "p_series": 0.1568627450980392,
+    "p_paper": 0.20307143836555602
    },
    "one_series_per_cell": {
     "n_carbonate": 23,
-    "n_other": 17,
-    "papers": 28,
+    "n_other": 18,
+    "papers": 29,
     "papers_carbonate": 17,
-    "papers_other": 12,
-    "median_carbonate": 1.013550200900311,
-    "median_other": 5.945681439959371,
+    "papers_other": 13,
+    "median_carbonate": 1.0135502009001598,
+    "median_other": 5.959361917505516,
     "iqr_carbonate": [
-     -1.0947224336568793,
-     4.5203522399257405
+     -1.094722433656899,
+     4.520352239925757
     ],
     "iqr_other": [
-     2.1931613900138354,
-     11.865043393636244
+     2.4708283593223594,
+     11.930730938487322
     ],
-    "p_series": 0.00862616401191833,
-    "p_paper": 0.039489007456034765
+    "p_series": 0.00514532446280906,
+    "p_paper": 0.02134383924307503
    },
    "liquids_only": {
     "n_carbonate": 23,
-    "n_other": 13,
-    "papers": 24,
+    "n_other": 14,
+    "papers": 25,
     "papers_carbonate": 17,
-    "papers_other": 8,
-    "median_carbonate": 1.013550200900311,
-    "median_other": 5.945681439959371,
+    "papers_other": 9,
+    "median_carbonate": 1.0135502009001598,
+    "median_other": 7.110562203360086,
     "iqr_carbonate": [
-     -1.0947224336568793,
-     4.5203522399257405
+     -1.094722433656899,
+     4.520352239925757
     ],
     "iqr_other": [
-     3.8118125498271738,
-     11.952626786771047
+     4.064823702073941,
+     14.001266222894762
     ],
-    "p_series": 0.0041658553104971,
-    "p_paper": 0.015863902179691653
+    "p_series": 0.002263075794831148,
+    "p_paper": 0.008267551224999994
    },
    "carbonate_vs_dilute_ether": {
     "n_carbonate": 23,
-    "n_other": 4,
-    "papers": 20,
+    "n_other": 5,
+    "papers": 21,
     "papers_carbonate": 17,
-    "papers_other": 3,
-    "median_carbonate": 1.013550200900311,
-    "median_other": 9.247979292381583,
+    "papers_other": 4,
+    "median_carbonate": 1.0135502009001598,
+    "median_other": 14.68414603493601,
     "iqr_carbonate": [
-     -1.0947224336568793,
-     4.5203522399257405
+     -1.094722433656899,
+     4.520352239925757
     ],
     "iqr_other": [
-     3.684816729182322,
-     26.91473036502675
+     3.811812549827155,
+     28.940302952132356
     ],
-    "p_series": 0.027464387464387466,
-    "p_paper": 0.07192982456140351
+    "p_series": 0.008302808302808303,
+    "p_paper": 0.0177109440267335
    },
    "reference_from_cycle_5": {
     "n_carbonate": 20,
-    "n_other": 19,
-    "papers": 25,
+    "n_other": 20,
+    "papers": 26,
     "papers_carbonate": 14,
-    "papers_other": 12,
-    "median_carbonate": 2.4673894867556596,
-    "median_other": 5.373292259227385,
+    "papers_other": 13,
+    "median_carbonate": 2.467389486755664,
+    "median_other": 5.659486849593374,
     "iqr_carbonate": [
-     0.6356311607264257,
-     7.38759863604694
+     0.6356311607264238,
+     7.387598636046915
     ],
     "iqr_other": [
-     3.4707716039402534,
-     10.370172912326456
+     3.5542427722864884,
+     11.886939241919933
     ],
-    "p_series": 0.03632512253664099,
-    "p_paper": 0.06786186499477573
+    "p_series": 0.023903145867558404,
+    "p_paper": 0.039173308961157845
    },
    "reference_from_cycle_10": {
     "n_carbonate": 20,
@@ -744,37 +744,37 @@
     "papers": 25,
     "papers_carbonate": 14,
     "papers_other": 12,
-    "median_carbonate": 2.4673894867556596,
-    "median_other": 5.373292259227385,
+    "median_carbonate": 2.467389486755664,
+    "median_other": 5.373292259227369,
     "iqr_carbonate": [
-     0.6356311607264257,
-     7.38759863604694
+     0.6356311607264238,
+     7.387598636046915
     ],
     "iqr_other": [
-     2.7484953286308014,
-     11.89444313075906
+     2.748495328630823,
+     11.894443130759056
     ],
     "p_series": 0.061693984565603384,
     "p_paper": 0.06046912263398003
    },
    "loss_at_50_cycles_after_reference": {
     "n_carbonate": 23,
-    "n_other": 17,
-    "papers": 28,
+    "n_other": 18,
+    "papers": 29,
     "papers_carbonate": 17,
-    "papers_other": 12,
+    "papers_other": 13,
     "median_carbonate": 0.45892006024147447,
-    "median_other": 1.6519146336238855,
+    "median_other": 2.5100644286637444,
     "iqr_carbonate": [
      -4.151878511548935,
      1.8204442665195775
     ],
     "iqr_other": [
-     -1.5288728578824795,
-     4.243447174996873
+     -1.092763595835125,
+     9.982205003363346
     ],
-    "p_series": 0.09512970748766797,
-    "p_paper": 0.17683555588278854
+    "p_series": 0.05683206729409377,
+    "p_paper": 0.10263350419707061
    },
    "loss_at_100_cycles_after_reference": {
     "n_carbonate": 15,
@@ -817,25 +817,25 @@
   }
  },
  "registration_vs_network": {
-  "n_cycles": 116,
-  "n_cells": 45,
+  "n_cycles": 118,
+  "n_cells": 46,
   "active_material": {
-   "pearson": 0.9548507603676007,
-   "spearman": 0.9514627301733749,
+   "pearson": 0.9558137825490388,
+   "spearman": 0.9522166102425326,
    "median_abs_difference": 0.0067798418227102974,
-   "p90_abs_difference": 0.0393982315998509,
-   "mean_difference_reg_minus_net": -0.0037049694180495826
+   "p90_abs_difference": 0.03918256299692619,
+   "mean_difference_reg_minus_net": -0.003799590838309139
   },
   "voltage_loss_mV": {
-   "pearson": 0.9776737094107705,
-   "spearman": 0.9704071041402375,
-   "median_abs_difference": 3.7203797408189647,
-   "p90_abs_difference": 28.988954294328586,
-   "mean_difference_reg_minus_net": 2.9179280066891704
+   "pearson": 0.9845986967603715,
+   "spearman": 0.9710976959232196,
+   "median_abs_difference": 3.7127888165211216,
+   "p90_abs_difference": 27.871097313704162,
+   "mean_difference_reg_minus_net": 2.884380109425131
   },
   "median_misfit_mV": {
    "registration": 9.489925783854009,
-   "network": 16.628476819881204
+   "network": 16.527314271699503
   },
   "known_truth_simulated_cells": {
    "n_aged_states": 54,
@@ -879,23 +879,23 @@
     "papers": 135,
     "papers_carbonate": 86,
     "papers_other": 66,
-    "median_carbonate": 2.0894403456126103,
-    "median_other": 3.73454918668839,
+    "median_carbonate": 2.089440345612612,
+    "median_other": 3.7345491866885365,
     "iqr_carbonate": [
-     -8.685220661471716,
-     12.777379310486353
+     -8.685220661471782,
+     12.777379310486186
     ],
     "iqr_other": [
-     -2.6288300731943357,
-     16.386891140472827
+     -2.6288300731943695,
+     16.386891140472834
     ],
     "p_series": 0.09722223802655855,
     "p_paper": 0.24237125668964188,
     "p_permutation_papers": 0.17627457514161946,
-    "median_difference": 1.6451088410757797,
+    "median_difference": 1.6451088410759245,
     "median_difference_ci95_boot_papers": [
-     -1.6229687948627944,
-     6.0759858827734945
+     -1.6229687948627418,
+     6.075985882773489
     ]
    },
    "capacity_loss_per_100": {
@@ -904,23 +904,23 @@
     "papers": 135,
     "papers_carbonate": 86,
     "papers_other": 66,
-    "median_carbonate": 7.478138982091248,
-    "median_other": 6.131971000420041,
+    "median_carbonate": 7.478138982091205,
+    "median_other": 6.13197100042004,
     "iqr_carbonate": [
-     1.7556903511994466,
-     16.99259720376302
+     1.755690351199453,
+     16.99259720376298
     ],
     "iqr_other": [
-     0.5822874313878739,
-     21.53413158172043
+     0.5822874313878174,
+     21.534131581720416
     ],
     "p_series": 0.7534585288158527,
     "p_paper": 0.8191705759001353,
     "p_permutation_papers": 0.6004665111629457,
-    "median_difference": -1.3461679816712069,
+    "median_difference": -1.3461679816711651,
     "median_difference_ci95_boot_papers": [
-     -5.134113819636193,
-     5.437701178920696
+     -5.134113819636112,
+     5.437701178920759
     ]
    },
    "voltage_loss_per_100_mV": {
@@ -929,23 +929,23 @@
     "papers": 135,
     "papers_carbonate": 86,
     "papers_other": 66,
-    "median_carbonate": 23.31074516475516,
-    "median_other": 29.606684573599722,
+    "median_carbonate": 23.310745164755158,
+    "median_other": 29.60668457359971,
     "iqr_carbonate": [
-     -1.2302308328468206,
-     70.56921986747918
+     -1.2302308328468183,
+     70.56921986747916
     ],
     "iqr_other": [
-     4.640196972173129,
-     98.02848809598495
+     4.640196972173127,
+     98.02848809598498
     ],
     "p_series": 0.10391070008531024,
     "p_paper": 0.12156414979769377,
     "p_permutation_papers": 0.518160613128957,
-    "median_difference": 6.295939408844561,
+    "median_difference": 6.2959394088445535,
     "median_difference_ci95_boot_papers": [
-     -12.106763860890384,
-     25.418419327667294
+     -12.106763860890391,
+     25.418419327667287
     ]
    },
    "liquids_only": {
@@ -954,15 +954,15 @@
     "papers": 125,
     "papers_carbonate": 86,
     "papers_other": 53,
-    "median_carbonate": 2.0894403456126103,
-    "median_other": 3.285507027879018,
+    "median_carbonate": 2.089440345612612,
+    "median_other": 3.2855070278789915,
     "iqr_carbonate": [
-     -8.685220661471716,
-     12.777379310486353
+     -8.685220661471782,
+     12.777379310486186
     ],
     "iqr_other": [
      -3.9015419703530267,
-     13.095479350778634
+     13.095479350778534
     ],
     "p_series": 0.3343781301829176,
     "p_paper": 0.6819531513455754
@@ -973,15 +973,15 @@
     "papers": 122,
     "papers_carbonate": 84,
     "papers_other": 52,
-    "median_carbonate": 2.130386759350839,
-    "median_other": 2.7938542749939375,
+    "median_carbonate": 2.130386759350811,
+    "median_other": 2.7938542749939455,
     "iqr_carbonate": [
-     -7.708106466156208,
-     12.641343267422013
+     -7.708106466156225,
+     12.64134326742178
     ],
     "iqr_other": [
-     -4.9537594712808435,
-     12.650670039778902
+     -4.953759471280832,
+     12.650670039778927
     ],
     "p_series": 0.619174329631788,
     "p_paper": 0.926856909726637
@@ -992,15 +992,15 @@
     "papers": 107,
     "papers_carbonate": 86,
     "papers_other": 28,
-    "median_carbonate": 2.0894403456126103,
-    "median_other": 3.9625283230654675,
+    "median_carbonate": 2.089440345612612,
+    "median_other": 3.9625283230654618,
     "iqr_carbonate": [
-     -8.685220661471716,
-     12.777379310486353
+     -8.685220661471782,
+     12.777379310486186
     ],
     "iqr_other": [
-     -2.784380501629232,
-     22.757905110165133
+     -2.784380501629239,
+     22.757905110165115
     ],
     "p_series": 0.14867482804093146,
     "p_paper": 0.21465532743796978
@@ -1011,15 +1011,15 @@
     "papers": 102,
     "papers_carbonate": 86,
     "papers_other": 21,
-    "median_carbonate": 2.0894403456126103,
-    "median_other": 3.075880651855263,
+    "median_carbonate": 2.089440345612612,
+    "median_other": 3.0758806518552495,
     "iqr_carbonate": [
-     -8.685220661471716,
-     12.777379310486353
+     -8.685220661471782,
+     12.777379310486186
     ],
     "iqr_other": [
-     -5.189431297011429,
-     9.062491932671634
+     -5.189431297011432,
+     9.062491932671586
     ],
     "p_series": 0.7202746076457553,
     "p_paper": 0.8908218074911579
@@ -1031,23 +1031,23 @@
      "papers": 95,
      "papers_carbonate": 86,
      "papers_other": 12,
-     "median_carbonate": 2.0894403456126103,
-     "median_other": 8.492526331266582,
+     "median_carbonate": 2.089440345612612,
+     "median_other": 8.49252633126656,
      "iqr_carbonate": [
-      -8.685220661471716,
-      12.777379310486353
+      -8.685220661471782,
+      12.777379310486186
      ],
      "iqr_other": [
-      2.0370807078787943,
-      24.436646554294782
+      2.037080707878841,
+      24.43664655429476
      ],
      "p_series": 0.016475881605936406,
      "p_paper": 0.030610353820619062,
      "p_permutation_papers": 0.1752749083638787,
-     "median_difference": 6.403085985653972,
+     "median_difference": 6.403085985653949,
      "median_difference_ci95_boot_papers": [
-      -0.4486167928198423,
-      22.45554414994232
+      -0.4486167928197755,
+      22.455544149942344
      ]
     },
     "capacity": {
@@ -1056,23 +1056,23 @@
      "papers": 95,
      "papers_carbonate": 86,
      "papers_other": 12,
-     "median_carbonate": 7.478138982091248,
+     "median_carbonate": 7.478138982091205,
      "median_other": 12.878935746700742,
      "iqr_carbonate": [
-      1.7556903511994466,
-      16.99259720376302
+      1.755690351199453,
+      16.99259720376298
      ],
      "iqr_other": [
-      5.691695505431049,
-      45.07733421674364
+      5.691695505431037,
+      45.077334216743736
      ],
      "p_series": 0.01404525500647569,
      "p_paper": 0.014972583372945061,
      "p_permutation_papers": 0.3315561479506831,
-     "median_difference": 5.4007967646094945,
+     "median_difference": 5.400796764609537,
      "median_difference_ci95_boot_papers": [
-      -2.628189294712423,
-      36.58193039813668
+      -2.6281892947124157,
+      36.58193039813678
      ]
     }
    },
@@ -1082,15 +1082,15 @@
     "papers": 65,
     "papers_carbonate": 39,
     "papers_other": 31,
-    "median_carbonate": 3.1877137459596576,
-    "median_other": 3.3104703428503983,
+    "median_carbonate": 3.18771374595967,
+    "median_other": 3.3104703428503788,
     "iqr_carbonate": [
-     0.12949860497833546,
-     12.590689745484848
+     0.12949860497833487,
+     12.5906897454848
     ],
     "iqr_other": [
-     -0.9121953594754006,
-     8.66277129252803
+     -0.9121953594753867,
+     8.662771292528024
     ],
     "p_series": 0.40650298702418586,
     "p_paper": 0.7495474474141479
@@ -1156,32 +1156,32 @@
     "HCE": {
      "series": 6,
      "papers": 6,
-     "active_material_loss": 5.5104587319435545,
-     "capacity_loss": 8.763266663653825,
+     "active_material_loss": 5.510458731943627,
+     "capacity_loss": 8.763266663653829,
      "voltage_loss_mV": 86.87864258257574,
      "median_span": 94.0
     },
     "LHCE": {
      "series": 29,
      "papers": 13,
-     "active_material_loss": 2.8838912320652144,
-     "capacity_loss": 5.247891990288791,
-     "voltage_loss_mV": 26.156372565679785,
+     "active_material_loss": 2.8838912320652264,
+     "capacity_loss": 5.247891990288778,
+     "voltage_loss_mV": 26.15637256567978,
      "median_span": 95.0
     },
     "carbonate": {
      "series": 155,
      "papers": 86,
-     "active_material_loss": 2.0894403456126103,
-     "capacity_loss": 7.478138982091248,
-     "voltage_loss_mV": 23.31074516475516,
+     "active_material_loss": 2.089440345612612,
+     "capacity_loss": 7.478138982091205,
+     "voltage_loss_mV": 23.310745164755158,
      "median_span": 98.0
     },
     "ether (dilute)": {
      "series": 47,
      "papers": 28,
-     "active_material_loss": 3.9625283230654675,
-     "capacity_loss": 10.624134924212806,
+     "active_material_loss": 3.9625283230654618,
+     "capacity_loss": 10.624134924212802,
      "voltage_loss_mV": 38.1369304436173,
      "median_span": 98.0
     },
@@ -1189,30 +1189,30 @@
      "series": 3,
      "papers": 2,
      "active_material_loss": 0.19652081954319134,
-     "capacity_loss": 1.435038830566447,
-     "voltage_loss_mV": 26.380439478988,
+     "capacity_loss": 1.4350388305664845,
+     "voltage_loss_mV": 26.38043947898802,
      "median_span": 81.0
     },
     "not reported": {
      "series": 4,
      "papers": 3,
-     "active_material_loss": 11.17677271652139,
-     "capacity_loss": 23.586162422543207,
-     "voltage_loss_mV": 142.7107734476934,
+     "active_material_loss": 11.176772716521317,
+     "capacity_loss": 23.586162422543204,
+     "voltage_loss_mV": 142.71077344769338,
      "median_span": 69.0
     },
     "other liquid": {
      "series": 19,
      "papers": 10,
-     "active_material_loss": 0.4469342717111928,
-     "capacity_loss": 3.178366379152571,
-     "voltage_loss_mV": 14.548326240212415,
+     "active_material_loss": 0.4469342717111894,
+     "capacity_loss": 3.178366379152507,
+     "voltage_loss_mV": 14.54832624021241,
      "median_span": 145.0
     },
     "polymer / solid": {
      "series": 19,
      "papers": 12,
-     "active_material_loss": 8.492526331266582,
+     "active_material_loss": 8.49252633126656,
      "capacity_loss": 12.878935746700742,
      "voltage_loss_mV": 38.41422070189418,
      "median_span": 148.0
@@ -1223,54 +1223,54 @@
      "formula": "yn ~ carb",
      "n": 282,
      "papers": 135,
-     "beta_carbonate": -0.1297514592849211,
+     "beta_carbonate": -0.12975145928492146,
      "ci95": [
-      -0.3884212637405981,
-      0.1289183451707559
+      -0.3884212637405986,
+      0.12891834517075565
      ],
-     "p": 0.32553938538786875
+     "p": 0.32553938538786775
     },
     {
      "formula": "yn ~ carb + lnspan",
      "n": 282,
      "papers": 135,
-     "beta_carbonate": -0.12329971154682942,
+     "beta_carbonate": -0.12329971154682816,
      "ci95": [
-      -0.3829990379052455,
-      0.13639961481158666
+      -0.38299903790524414,
+      0.1363996148115878
      ],
-     "p": 0.3520868155653494
+     "p": 0.35208681556535404
     },
     {
      "formula": "yn ~ carb + lnspan + lnref",
      "n": 282,
      "papers": 135,
-     "beta_carbonate": -0.07484292115996743,
+     "beta_carbonate": -0.07484292115996834,
      "ci95": [
-      -0.3335135803370775,
-      0.18382773801714264
+      -0.3335135803370784,
+      0.18382773801714175
      ],
-     "p": 0.5706533363835674
+     "p": 0.5706533363835626
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + doped",
      "n": 282,
      "papers": 135,
-     "beta_carbonate": -0.08558591508743327,
+     "beta_carbonate": -0.08558591508743293,
      "ci95": [
-      -0.34045154989231674,
-      0.16927971971745023
+      -0.3404515498923163,
+      0.1692797197174504
      ],
-     "p": 0.5104279006519474
+     "p": 0.5104279006519488
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnload",
      "n": 193,
      "papers": 98,
-     "beta_carbonate": 0.03785255025179804,
+     "beta_carbonate": 0.03785255025179805,
      "ci95": [
-      -0.28574777343519187,
-      0.361452873938788
+      -0.285747773435192,
+      0.3614528739387881
      ],
      "p": 0.8186643791513335
     },
@@ -1278,52 +1278,52 @@
      "formula": "yn ~ carb + lnspan + lnref + lnrate",
      "n": 125,
      "papers": 61,
-     "beta_carbonate": 0.05430746064787663,
+     "beta_carbonate": 0.05430746064787691,
      "ci95": [
-      -0.3115545258574893,
-      0.4201694471532425
+      -0.31155452585748883,
+      0.4201694471532426
      ],
-     "p": 0.7711039383465276
+     "p": 0.7711039383465264
     }
    ],
    "selection": {
     "inside_network_set": {
      "n_carbonate": 21,
-     "n_other": 17,
-     "papers": 25,
+     "n_other": 18,
+     "papers": 26,
      "papers_carbonate": 16,
-     "papers_other": 10,
-     "median_carbonate": 0.12949860497833546,
-     "median_other": 5.106164045785818,
+     "papers_other": 11,
+     "median_carbonate": 0.12949860497833487,
+     "median_other": 5.529134353745158,
      "iqr_carbonate": [
-      -1.7492252706389058,
-      2.436487263844493
+      -1.749225270638916,
+      2.4364872638444814
      ],
      "iqr_other": [
-      2.0789964953200135,
-      8.807474085871526
+      2.1183276733309353,
+      11.178963427493336
      ],
-     "p_series": 0.010645266507516543,
-     "p_paper": 0.13307596168829836
+     "p_series": 0.007136477112971335,
+     "p_paper": 0.07980882556361904
     },
     "outside_network_set": {
      "n_carbonate": 134,
-     "n_other": 110,
-     "papers": 124,
+     "n_other": 109,
+     "papers": 123,
      "papers_carbonate": 79,
-     "papers_other": 61,
-     "median_carbonate": 2.513611515711272,
-     "median_other": 3.5847670048566185,
+     "papers_other": 60,
+     "median_carbonate": 2.513611515711263,
+     "median_other": 3.4349848230251148,
      "iqr_carbonate": [
-      -10.6035385832089,
-      13.408677831317439
+      -10.603538583208879,
+      13.408677831317426
      ],
      "iqr_other": [
-      -4.603169762663064,
-      17.310277094336453
+      -4.855175459948153,
+      16.50363882631231
      ],
-     "p_series": 0.23859973100557152,
-     "p_paper": 0.49599996370009636
+     "p_series": 0.2745135118925157,
+     "p_paper": 0.570238863946374
     }
    }
   },
@@ -1346,23 +1346,23 @@
     "papers": 124,
     "papers_carbonate": 74,
     "papers_other": 67,
-    "median_carbonate": 5.75041393893259,
-    "median_other": 5.262543820620096,
+    "median_carbonate": 5.750413938932576,
+    "median_other": 5.262543820620108,
     "iqr_carbonate": [
-     0.589593920448344,
-     15.188134283760606
+     0.5895939204483241,
+     15.188134283760586
     ],
     "iqr_other": [
-     0.010272467298077521,
+     0.010272467298060549,
      16.3285172975531
     ],
     "p_series": 0.8398337284953097,
     "p_paper": 0.389351490781511,
     "p_permutation_papers": 0.8877040986337887,
-    "median_difference": -0.48787011831249405,
+    "median_difference": -0.4878701183124683,
     "median_difference_ci95_boot_papers": [
-     -4.648029095295743,
-     4.89323307711622
+     -4.648029095295738,
+     4.893233077116228
     ]
    },
    "capacity_loss_per_100": {
@@ -1371,23 +1371,23 @@
     "papers": 124,
     "papers_carbonate": 74,
     "papers_other": 67,
-    "median_carbonate": 6.862167190916803,
-    "median_other": 6.517391287677963,
+    "median_carbonate": 6.862167190916792,
+    "median_other": 6.517391287677942,
     "iqr_carbonate": [
-     1.593232586948443,
-     16.468184214026593
+     1.5932325869484492,
+     16.468184214026547
     ],
     "iqr_other": [
-     0.2973332039801033,
-     19.88698931942254
+     0.29733320398019736,
+     19.88698931942251
     ],
     "p_series": 0.6901405634831816,
     "p_paper": 0.6305369339497644,
     "p_permutation_papers": 0.9443518827057648,
-    "median_difference": -0.34477590323883955,
+    "median_difference": -0.3447759032388502,
     "median_difference_ci95_boot_papers": [
-     -4.334377915556963,
-     4.21054612665295
+     -4.334377915556935,
+     4.210546126652962
     ]
    },
    "voltage_loss_per_100_mV": {
@@ -1403,16 +1403,16 @@
      76.27030231485055
     ],
     "iqr_other": [
-     7.756263007789687,
-     100.10395036754576
+     7.756263007789688,
+     100.10395036754578
     ],
     "p_series": 0.5485209582147671,
     "p_paper": 0.5618772231349933,
     "p_permutation_papers": 0.5728090636454515,
     "median_difference": -4.605630530026154,
     "median_difference_ci95_boot_papers": [
-     -19.45068203889084,
-     24.76601245101637
+     -19.450682038890843,
+     24.766012451016376
     ]
    },
    "liquids_only": {
@@ -1421,15 +1421,15 @@
     "papers": 116,
     "papers_carbonate": 74,
     "papers_other": 55,
-    "median_carbonate": 5.75041393893259,
-    "median_other": 3.9625283230654675,
+    "median_carbonate": 5.750413938932576,
+    "median_other": 3.9625283230654618,
     "iqr_carbonate": [
-     0.589593920448344,
-     15.188134283760606
+     0.5895939204483241,
+     15.188134283760586
     ],
     "iqr_other": [
-     -1.2138384185530964,
-     14.21139926484908
+     -1.2138384185530837,
+     14.211399264849062
     ],
     "p_series": 0.629410358913341,
     "p_paper": 0.926010082636443
@@ -1440,14 +1440,14 @@
     "papers": 113,
     "papers_carbonate": 72,
     "papers_other": 54,
-    "median_carbonate": 5.62516634966156,
-    "median_other": 3.588279569159398,
+    "median_carbonate": 5.625166349661552,
+    "median_other": 3.5882795691593543,
     "iqr_carbonate": [
-     0.6399485856576912,
-     14.80461253898553
+     0.6399485856576789,
+     14.804612538985523
     ],
     "iqr_other": [
-     -1.7894081388335097,
+     -1.789408138833469,
      14.173784440554218
     ],
     "p_series": 0.399297610595132,
@@ -1459,15 +1459,15 @@
     "papers": 98,
     "papers_carbonate": 74,
     "papers_other": 29,
-    "median_carbonate": 5.75041393893259,
-    "median_other": 3.9625283230654675,
+    "median_carbonate": 5.750413938932576,
+    "median_other": 3.9625283230654618,
     "iqr_carbonate": [
-     0.589593920448344,
-     15.188134283760606
+     0.5895939204483241,
+     15.188134283760586
     ],
     "iqr_other": [
-     -1.0305729073374197,
-     20.48359501961486
+     -1.0305729073373995,
+     20.483595019614846
     ],
     "p_series": 0.9550507461442108,
     "p_paper": 0.6051913354201416
@@ -1478,15 +1478,15 @@
     "papers": 90,
     "papers_carbonate": 74,
     "papers_other": 22,
-    "median_carbonate": 5.75041393893259,
-    "median_other": 5.327618422843939,
+    "median_carbonate": 5.750413938932576,
+    "median_other": 5.327618422843966,
     "iqr_carbonate": [
-     0.589593920448344,
-     15.188134283760606
+     0.5895939204483241,
+     15.188134283760586
     ],
     "iqr_other": [
-     0.8369254798424142,
-     12.484206355213317
+     0.8369254798424135,
+     12.484206355213242
     ],
     "p_series": 0.9593457204595859,
     "p_paper": 0.8925195514670559
@@ -1498,23 +1498,23 @@
      "papers": 82,
      "papers_carbonate": 74,
      "papers_other": 11,
-     "median_carbonate": 5.75041393893259,
-     "median_other": 9.703095429348231,
+     "median_carbonate": 5.750413938932576,
+     "median_other": 9.703095429348162,
      "iqr_carbonate": [
-      0.589593920448344,
-      15.188134283760606
+      0.5895939204483241,
+      15.188134283760586
      ],
      "iqr_other": [
-      4.823176536786399,
-      25.726599434435048
+      4.823176536786383,
+      25.72659943443502
      ],
      "p_series": 0.04716754298764436,
      "p_paper": 0.039198202428226206,
      "p_permutation_papers": 0.4405198267244252,
-     "median_difference": 3.9526814904156407,
+     "median_difference": 3.9526814904155856,
      "median_difference_ci95_boot_papers": [
-      -1.9449373071639027,
-      19.46245722329124
+      -1.9449373071639267,
+      19.4624572232912
      ]
     },
     "capacity": {
@@ -1523,23 +1523,23 @@
      "papers": 82,
      "papers_carbonate": 74,
      "papers_other": 11,
-     "median_carbonate": 6.862167190916803,
-     "median_other": 12.300984719190586,
+     "median_carbonate": 6.862167190916792,
+     "median_other": 12.300984719190556,
      "iqr_carbonate": [
-      1.593232586948443,
-      16.468184214026593
+      1.5932325869484492,
+      16.468184214026547
      ],
      "iqr_other": [
-      5.705282683079659,
-      33.409303968782325
+      5.705282683079643,
+      33.409303968782254
      ],
      "p_series": 0.04177472282880426,
      "p_paper": 0.04309149763148572,
      "p_permutation_papers": 0.24058647117627457,
-     "median_difference": 5.438817528273783,
+     "median_difference": 5.438817528273764,
      "median_difference_ci95_boot_papers": [
-      -2.622665843636182,
-      27.886339630205963
+      -2.622665843636156,
+      27.886339630205885
      ]
     }
    },
@@ -1549,15 +1549,15 @@
     "papers": 67,
     "papers_carbonate": 41,
     "papers_other": 32,
-    "median_carbonate": 3.1886094926645345,
-    "median_other": 3.9625283230654675,
+    "median_carbonate": 3.1886094926645243,
+    "median_other": 3.9625283230654618,
     "iqr_carbonate": [
-     1.3156530771446844,
-     14.261953108843537
+     1.315653077144699,
+     14.261953108843525
     ],
     "iqr_other": [
-     0.8504477785174216,
-     9.566403718035097
+     0.8504477785174254,
+     9.566403718035112
     ],
     "p_series": 0.36882534980241233,
     "p_paper": 0.8894746643773354
@@ -1623,32 +1623,32 @@
     "HCE": {
      "series": 6,
      "papers": 6,
-     "active_material_loss": 5.5104587319435545,
-     "capacity_loss": 7.914573396242496,
+     "active_material_loss": 5.510458731943627,
+     "capacity_loss": 7.914573396242485,
      "voltage_loss_mV": 70.79086535212879,
      "median_span": 90.0
     },
     "LHCE": {
      "series": 34,
      "papers": 14,
-     "active_material_loss": 5.380782995273746,
-     "capacity_loss": 7.402373667539328,
-     "voltage_loss_mV": 39.33575815247557,
+     "active_material_loss": 5.380782995273712,
+     "capacity_loss": 7.40237366753936,
+     "voltage_loss_mV": 39.33575815247558,
      "median_span": 81.0
     },
     "carbonate": {
      "series": 135,
      "papers": 74,
-     "active_material_loss": 5.75041393893259,
-     "capacity_loss": 6.862167190916803,
+     "active_material_loss": 5.750413938932576,
+     "capacity_loss": 6.862167190916792,
      "voltage_loss_mV": 41.979145165980164,
      "median_span": 100.0
     },
     "ether (dilute)": {
      "series": 49,
      "papers": 29,
-     "active_material_loss": 3.9625283230654675,
-     "capacity_loss": 9.89716254101553,
+     "active_material_loss": 3.9625283230654618,
+     "capacity_loss": 9.897162541015552,
      "voltage_loss_mV": 38.878454291606154,
      "median_span": 90.0
     },
@@ -1656,31 +1656,31 @@
      "series": 3,
      "papers": 2,
      "active_material_loss": 1.1274563046036457,
-     "capacity_loss": 0.9941026149522598,
+     "capacity_loss": 0.9941026149522629,
      "voltage_loss_mV": 59.368276682545314,
      "median_span": 63.0
     },
     "not reported": {
      "series": 3,
      "papers": 2,
-     "active_material_loss": 30.714218755199656,
-     "capacity_loss": 32.84131342761369,
-     "voltage_loss_mV": 125.92204230781088,
+     "active_material_loss": 30.714218755199653,
+     "capacity_loss": 32.84131342761372,
+     "voltage_loss_mV": 125.92204230781086,
      "median_span": 60.0
     },
     "other liquid": {
      "series": 19,
      "papers": 10,
      "active_material_loss": 3.3530706140554845,
-     "capacity_loss": 3.1440764845679836,
-     "voltage_loss_mV": 17.20409229689705,
+     "capacity_loss": 3.144076484567936,
+     "voltage_loss_mV": 17.204092296897063,
      "median_span": 145.0
     },
     "polymer / solid": {
      "series": 18,
      "papers": 11,
-     "active_material_loss": 9.703095429348231,
-     "capacity_loss": 12.300984719190586,
+     "active_material_loss": 9.703095429348162,
+     "capacity_loss": 12.300984719190556,
      "voltage_loss_mV": 45.72738770661532,
      "median_span": 170.0
     }
@@ -1690,67 +1690,67 @@
      "formula": "yn ~ carb",
      "n": 267,
      "papers": 124,
-     "beta_carbonate": -0.041658605221511075,
+     "beta_carbonate": -0.04165860522151098,
      "ci95": [
-      -0.30900445841627433,
-      0.22568724797325215
+      -0.30900445841627416,
+      0.22568724797325218
      ],
-     "p": 0.7600559891466523
+     "p": 0.7600559891466527
     },
     {
      "formula": "yn ~ carb + lnspan",
      "n": 267,
      "papers": 124,
-     "beta_carbonate": -0.02387047530912458,
+     "beta_carbonate": -0.02387047530912814,
      "ci95": [
-      -0.28676422004844015,
-      0.239023269430191
+      -0.2867642200484437,
+      0.23902326943018745
      ],
-     "p": 0.8587522952421875
+     "p": 0.8587522952421667
     },
     {
      "formula": "yn ~ carb + lnspan + lnref",
      "n": 267,
      "papers": 124,
-     "beta_carbonate": -0.03174261897189655,
+     "beta_carbonate": -0.03174261897189701,
      "ci95": [
-      -0.2918774133722673,
-      0.22839217542847418
+      -0.29187741337226775,
+      0.22839217542847373
      ],
-     "p": 0.8109798711455118
+     "p": 0.8109798711455092
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + doped",
      "n": 267,
      "papers": 124,
-     "beta_carbonate": -0.043528489616408275,
+     "beta_carbonate": -0.0435284896164087,
      "ci95": [
-      -0.2974102990579549,
-      0.21035331982513839
+      -0.2974102990579554,
+      0.210353319825138
      ],
-     "p": 0.7368412117317948
+     "p": 0.7368412117317924
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnload",
      "n": 183,
      "papers": 92,
-     "beta_carbonate": 0.182881185587237,
+     "beta_carbonate": 0.18288118558723762,
      "ci95": [
-      -0.12008722763230559,
-      0.4858495988067796
+      -0.1200872276323052,
+      0.48584959880678047
      ],
-     "p": 0.23677133917937287
+     "p": 0.23677133917937188
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnrate",
      "n": 119,
      "papers": 57,
-     "beta_carbonate": 0.1876899167756184,
+     "beta_carbonate": 0.18768991677561794,
      "ci95": [
-      -0.17325699084624738,
-      0.5486368243974842
+      -0.17325699084624793,
+      0.5486368243974838
      ],
-     "p": 0.3081232957098293
+     "p": 0.30812329570983066
     }
    ]
   },
@@ -1773,23 +1773,23 @@
     "papers": 124,
     "papers_carbonate": 76,
     "papers_other": 64,
-    "median_carbonate": 5.198110029538411,
-    "median_other": 6.898354725462086,
+    "median_carbonate": 5.1981100295383555,
+    "median_other": 6.898354725462094,
     "iqr_carbonate": [
-     0.7069486952649586,
-     15.852260018959925
+     0.7069486952649562,
+     15.852260018959887
     ],
     "iqr_other": [
-     0.5429887411308778,
-     20.75526685794155
+     0.5429887411308769,
+     20.75526685794153
     ],
     "p_series": 0.3357575817116555,
     "p_paper": 0.3124061037911079,
     "p_permutation_papers": 0.5768077307564146,
-    "median_difference": 1.7002446959236757,
+    "median_difference": 1.7002446959237387,
     "median_difference_ci95_boot_papers": [
-     -3.2539197409339287,
-     5.957601268934414
+     -3.253919740933756,
+     5.95760126893441
     ]
    },
    "capacity_loss_per_100": {
@@ -1798,23 +1798,23 @@
     "papers": 124,
     "papers_carbonate": 76,
     "papers_other": 64,
-    "median_carbonate": 7.107127992996453,
-    "median_other": 7.405101331877496,
+    "median_carbonate": 7.10712799299642,
+    "median_other": 7.405101331877541,
     "iqr_carbonate": [
-     1.7611781141071678,
-     16.468184214026593
+     1.7611781141071692,
+     16.468184214026547
     ],
     "iqr_other": [
-     1.5680956003613318,
-     22.572824993954697
+     1.5680956003613327,
+     22.572824993954665
     ],
     "p_series": 0.3573570748086313,
     "p_paper": 0.4705640857954807,
     "p_permutation_papers": 0.8930356547817394,
-    "median_difference": 0.29797333888104305,
+    "median_difference": 0.2979733388811203,
     "median_difference_ci95_boot_papers": [
-     -3.5037801117022918,
-     5.666228714246262
+     -3.5037801117023157,
+     5.666228714246295
     ]
    },
    "voltage_loss_per_100_mV": {
@@ -1824,7 +1824,7 @@
     "papers_carbonate": 76,
     "papers_other": 64,
     "median_carbonate": 43.17363657165719,
-    "median_other": 41.91869768725937,
+    "median_other": 41.91869768725936,
     "iqr_carbonate": [
      13.417183527511758,
      81.28303885559612
@@ -1836,10 +1836,10 @@
     "p_series": 0.7598155423794738,
     "p_paper": 0.755321024932874,
     "p_permutation_papers": 0.8417194268577141,
-    "median_difference": -1.2549388843978235,
+    "median_difference": -1.2549388843978306,
     "median_difference_ci95_boot_papers": [
-     -19.562689293191966,
-     26.340748155010072
+     -19.562689293191976,
+     26.340748155010058
     ]
    },
    "liquids_only": {
@@ -1848,15 +1848,15 @@
     "papers": 116,
     "papers_carbonate": 76,
     "papers_other": 53,
-    "median_carbonate": 5.198110029538411,
-    "median_other": 5.433947567703553,
+    "median_carbonate": 5.1981100295383555,
+    "median_other": 5.433947567703459,
     "iqr_carbonate": [
-     0.7069486952649586,
-     15.852260018959925
+     0.7069486952649562,
+     15.852260018959887
     ],
     "iqr_other": [
-     0.09522914279168374,
-     15.21594297320366
+     0.09522914279167219,
+     15.215942973203646
     ],
     "p_series": 0.7392749028882727,
     "p_paper": 0.7647913157383117
@@ -1867,15 +1867,15 @@
     "papers": 113,
     "papers_carbonate": 74,
     "papers_other": 52,
-    "median_carbonate": 5.065085639192277,
-    "median_other": 4.972708716982535,
+    "median_carbonate": 5.065085639192246,
+    "median_other": 4.972708716982532,
     "iqr_carbonate": [
-     0.7152714174639188,
-     15.80080114178451
+     0.7152714174639175,
+     15.800801141784476
     ],
     "iqr_other": [
-     -0.03651653918059558,
-     14.437271649781987
+     -0.036516539180659675,
+     14.437271649781975
     ],
     "p_series": 0.9992042263469008,
     "p_paper": 0.8448176459662907
@@ -1886,15 +1886,15 @@
     "papers": 98,
     "papers_carbonate": 76,
     "papers_other": 27,
-    "median_carbonate": 5.198110029538411,
-    "median_other": 6.724068253415785,
+    "median_carbonate": 5.1981100295383555,
+    "median_other": 6.724068253415809,
     "iqr_carbonate": [
-     0.7069486952649586,
-     15.852260018959925
+     0.7069486952649562,
+     15.852260018959887
     ],
     "iqr_other": [
-     -0.5570627158893434,
-     24.00443441736428
+     -0.5570627158893482,
+     24.004434417364312
     ],
     "p_series": 0.8240569538932376,
     "p_paper": 0.5815284144218853
@@ -1905,15 +1905,15 @@
     "papers": 92,
     "papers_carbonate": 76,
     "papers_other": 22,
-    "median_carbonate": 5.198110029538411,
-    "median_other": 5.433947567703553,
+    "median_carbonate": 5.1981100295383555,
+    "median_other": 5.433947567703459,
     "iqr_carbonate": [
-     0.7069486952649586,
-     15.852260018959925
+     0.7069486952649562,
+     15.852260018959887
     ],
     "iqr_other": [
-     2.2363212073634755,
-     12.998952835726
+     2.236321207363481,
+     12.998952835725841
     ],
     "p_series": 0.5425456929350956,
     "p_paper": 0.6365341803185891
@@ -1925,23 +1925,23 @@
      "papers": 84,
      "papers_carbonate": 76,
      "papers_other": 10,
-     "median_carbonate": 5.198110029538411,
-     "median_other": 9.703095429348231,
+     "median_carbonate": 5.1981100295383555,
+     "median_other": 9.703095429348162,
      "iqr_carbonate": [
-      0.7069486952649586,
-      15.852260018959925
+      0.7069486952649562,
+      15.852260018959887
      ],
      "iqr_other": [
-      5.042080443258887,
-      25.726599434435048
+      5.042080443258866,
+      25.72659943443502
      ],
      "p_series": 0.037949791341554205,
      "p_paper": 0.048425853293116064,
      "p_permutation_papers": 0.3195601466177941,
-     "median_difference": 4.50498539980982,
+     "median_difference": 4.504985399809806,
      "median_difference_ci95_boot_papers": [
-      -1.364785100867186,
-      19.439153533631178
+      -1.3647851008672038,
+      19.439153533631142
      ]
     },
     "capacity": {
@@ -1950,23 +1950,23 @@
      "papers": 84,
      "papers_carbonate": 76,
      "papers_other": 10,
-     "median_carbonate": 7.107127992996453,
-     "median_other": 12.300984719190586,
+     "median_carbonate": 7.10712799299642,
+     "median_other": 12.300984719190556,
      "iqr_carbonate": [
-      1.7611781141071678,
-      16.468184214026593
+      1.7611781141071692,
+      16.468184214026547
      ],
      "iqr_other": [
-      5.906492679326468,
-      26.43775088842591
+      5.906492679326446,
+      26.437750888425864
      ],
      "p_series": 0.05107891475854407,
      "p_paper": 0.07426007793961004,
      "p_permutation_papers": 0.2609130289903366,
-     "median_difference": 5.193856726194133,
+     "median_difference": 5.193856726194135,
      "median_difference_ci95_boot_papers": [
-      -2.6514163568261306,
-      19.331571766859234
+      -2.6514163568260773,
+      19.331571766859287
      ]
     }
    },
@@ -1976,15 +1976,15 @@
     "papers": 66,
     "papers_carbonate": 40,
     "papers_other": 32,
-    "median_carbonate": 4.724230342303509,
-    "median_other": 4.365019986165027,
+    "median_carbonate": 4.724230342303489,
+    "median_other": 4.365019986165004,
     "iqr_carbonate": [
-     1.7365558777688483,
-     14.685259274960343
+     1.7365558777688426,
+     14.685259274960321
     ],
     "iqr_other": [
-     1.5521954017897963,
-     10.968103863940359
+     1.5521954017897976,
+     10.968103863940346
     ],
     "p_series": 0.679584497230018,
     "p_paper": 0.995479026618159
@@ -2050,64 +2050,64 @@
     "HCE": {
      "series": 6,
      "papers": 6,
-     "active_material_loss": 5.5104587319435545,
-     "capacity_loss": 7.914573396242496,
+     "active_material_loss": 5.510458731943627,
+     "capacity_loss": 7.914573396242485,
      "voltage_loss_mV": 70.79086535212879,
      "median_span": 90.0
     },
     "LHCE": {
      "series": 32,
      "papers": 14,
-     "active_material_loss": 6.25329438260597,
-     "capacity_loss": 7.996685477203517,
-     "voltage_loss_mV": 44.85679679293744,
+     "active_material_loss": 6.253294382605919,
+     "capacity_loss": 7.996685477203581,
+     "voltage_loss_mV": 44.856796792937445,
      "median_span": 50.0
     },
     "carbonate": {
      "series": 135,
      "papers": 76,
-     "active_material_loss": 5.198110029538411,
-     "capacity_loss": 7.107127992996453,
+     "active_material_loss": 5.1981100295383555,
+     "capacity_loss": 7.10712799299642,
      "voltage_loss_mV": 43.17363657165719,
      "median_span": 100.0
     },
     "ether (dilute)": {
      "series": 49,
      "papers": 27,
-     "active_material_loss": 6.724068253415785,
-     "capacity_loss": 10.624134924212806,
-     "voltage_loss_mV": 41.964654983722454,
+     "active_material_loss": 6.724068253415809,
+     "capacity_loss": 10.624134924212802,
+     "voltage_loss_mV": 41.96465498372245,
      "median_span": 90.0
     },
     "fluorinated": {
      "series": 3,
      "papers": 2,
      "active_material_loss": 1.1274563046036457,
-     "capacity_loss": 0.9941026149522598,
+     "capacity_loss": 0.9941026149522629,
      "voltage_loss_mV": 59.368276682545314,
      "median_span": 63.0
     },
     "not reported": {
      "series": 3,
      "papers": 2,
-     "active_material_loss": 30.714218755199656,
-     "capacity_loss": 32.84131342761369,
-     "voltage_loss_mV": 125.92204230781088,
+     "active_material_loss": 30.714218755199653,
+     "capacity_loss": 32.84131342761372,
+     "voltage_loss_mV": 125.92204230781086,
      "median_span": 60.0
     },
     "other liquid": {
      "series": 17,
      "papers": 10,
-     "active_material_loss": 5.197469218396254,
-     "capacity_loss": 5.757578279759615,
-     "voltage_loss_mV": 14.548326240212415,
+     "active_material_loss": 5.1974692183962485,
+     "capacity_loss": 5.757578279759625,
+     "voltage_loss_mV": 14.54832624021241,
      "median_span": 150.0
     },
     "polymer / solid": {
      "series": 18,
      "papers": 10,
-     "active_material_loss": 9.703095429348231,
-     "capacity_loss": 12.300984719190586,
+     "active_material_loss": 9.703095429348162,
+     "capacity_loss": 12.300984719190556,
      "voltage_loss_mV": 43.35287292454561,
      "median_span": 190.0
     }
@@ -2117,67 +2117,67 @@
      "formula": "yn ~ carb",
      "n": 263,
      "papers": 124,
-     "beta_carbonate": -0.1052349120018458,
+     "beta_carbonate": -0.10523491200184572,
      "ci95": [
-      -0.37418302198387865,
-      0.16371319798018702
+      -0.3741830219838789,
+      0.16371319798018752
      ],
-     "p": 0.4431402399058558
+     "p": 0.4431402399058567
     },
     {
      "formula": "yn ~ carb + lnspan",
      "n": 263,
      "papers": 124,
-     "beta_carbonate": -0.09052048683717688,
+     "beta_carbonate": -0.09052048683717796,
      "ci95": [
-      -0.35454231877222825,
-      0.17350134509787446
+      -0.35454231877222975,
+      0.17350134509787385
      ],
-     "p": 0.5015976261332403
+     "p": 0.501597626133236
     },
     {
      "formula": "yn ~ carb + lnspan + lnref",
      "n": 263,
      "papers": 124,
-     "beta_carbonate": -0.07847063932753344,
+     "beta_carbonate": -0.07847063932753486,
      "ci95": [
-      -0.3403589586358358,
-      0.1834176799807689
+      -0.34035895863583726,
+      0.18341767998076758
      ],
-     "p": 0.5570211716265518
+     "p": 0.557021171626545
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + doped",
      "n": 263,
      "papers": 124,
-     "beta_carbonate": -0.10257157994640143,
+     "beta_carbonate": -0.1025715799464034,
      "ci95": [
-      -0.3604983757783396,
-      0.15535521588553675
+      -0.36049837577834143,
+      0.15535521588553466
      ],
-     "p": 0.4357248135239087
+     "p": 0.4357248135238997
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnload",
      "n": 182,
      "papers": 93,
-     "beta_carbonate": 0.08364963313980231,
+     "beta_carbonate": 0.08364963313980234,
      "ci95": [
-      -0.2299141084850849,
-      0.39721337476468954
+      -0.22991410848508492,
+      0.3972133747646896
      ],
-     "p": 0.6010709490221042
+     "p": 0.6010709490221041
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnrate",
      "n": 118,
      "papers": 57,
-     "beta_carbonate": 0.08221092497543657,
+     "beta_carbonate": 0.08221092497543722,
      "ci95": [
-      -0.2977998734946458,
-      0.462221723445519
+      -0.2977998734946451,
+      0.4622217234455196
      ],
-     "p": 0.6715545411979711
+     "p": 0.6715545411979684
     }
    ]
   },
@@ -2200,23 +2200,23 @@
     "papers": 109,
     "papers_carbonate": 65,
     "papers_other": 56,
-    "median_carbonate": 6.986232341095682,
-    "median_other": 7.946991535876544,
+    "median_carbonate": 6.9862323410956595,
+    "median_other": 7.946991535876531,
     "iqr_carbonate": [
-     1.3156530771446844,
-     17.661387764891717
+     1.315653077144699,
+     17.661387764891582
     ],
     "iqr_other": [
-     2.9097341757565482,
-     23.122588422013262
+     2.9097341757565456,
+     23.122588422013227
     ],
     "p_series": 0.19060410980031017,
     "p_paper": 0.14480782621810187,
     "p_permutation_papers": 0.7054315228257247,
-    "median_difference": 0.960759194780862,
+    "median_difference": 0.9607591947808718,
     "median_difference_ci95_boot_papers": [
-     -4.163262218477691,
-     7.383371052551466
+     -4.163262218477553,
+     7.383371052551603
     ]
    },
    "capacity_loss_per_100": {
@@ -2225,23 +2225,23 @@
     "papers": 109,
     "papers_carbonate": 65,
     "papers_other": 56,
-    "median_carbonate": 6.717170436570233,
-    "median_other": 9.386418172347494,
+    "median_carbonate": 6.717170436570267,
+    "median_other": 9.386418172347458,
     "iqr_carbonate": [
-     1.7433642904840219,
-     17.07050849996256
+     1.7433642904840265,
+     17.070508499962557
     ],
     "iqr_other": [
-     3.188952603334807,
-     22.31622502768237
+     3.1889526033349043,
+     22.31622502768232
     ],
     "p_series": 0.06600707282355292,
     "p_paper": 0.08770384006463651,
     "p_permutation_papers": 0.3768743752082639,
-    "median_difference": 2.669247735777261,
+    "median_difference": 2.6692477357771907,
     "median_difference_ci95_boot_papers": [
-     -2.878503629765074,
-     8.897869657860426
+     -2.8785036297649294,
+     8.897869657860575
     ]
    },
    "voltage_loss_per_100_mV": {
@@ -2250,11 +2250,11 @@
     "papers": 109,
     "papers_carbonate": 65,
     "papers_other": 56,
-    "median_carbonate": 39.93939260820129,
+    "median_carbonate": 39.939392608201274,
     "median_other": 38.507692367611725,
     "iqr_carbonate": [
-     11.48311439844713,
-     62.62758984724197
+     11.483114398447126,
+     62.62758984724195
     ],
     "iqr_other": [
      12.729955762903401,
@@ -2263,10 +2263,10 @@
     "p_series": 0.29368720547765237,
     "p_paper": 0.44323200517221706,
     "p_permutation_papers": 0.9063645451516161,
-    "median_difference": -1.4317002405895636,
+    "median_difference": -1.4317002405895494,
     "median_difference_ci95_boot_papers": [
-     -17.023138188689703,
-     25.27039108453702
+     -17.023138188689707,
+     25.270391084537035
     ]
    },
    "liquids_only": {
@@ -2275,15 +2275,15 @@
     "papers": 102,
     "papers_carbonate": 65,
     "papers_other": 48,
-    "median_carbonate": 6.986232341095682,
-    "median_other": 7.6216720192484395,
+    "median_carbonate": 6.9862323410956595,
+    "median_other": 7.62167201924843,
     "iqr_carbonate": [
-     1.3156530771446844,
-     17.661387764891717
+     1.315653077144699,
+     17.661387764891582
     ],
     "iqr_other": [
-     2.531998211951108,
-     19.425852696328928
+     2.5319982119511106,
+     19.425852696328853
     ],
     "p_series": 0.4634845733593479,
     "p_paper": 0.3664116303530299
@@ -2294,15 +2294,15 @@
     "papers": 99,
     "papers_carbonate": 63,
     "papers_other": 47,
-    "median_carbonate": 6.990966921386123,
-    "median_other": 6.682708119327932,
+    "median_carbonate": 6.990966921386127,
+    "median_other": 6.682708119327944,
     "iqr_carbonate": [
-     1.2772717361014352,
+     1.2772717361014339,
      20.518057323379786
     ],
     "iqr_other": [
-     2.1102801394578625,
-     18.337575393328166
+     2.1102801394578696,
+     18.33757539332808
     ],
     "p_series": 0.6584103660308667,
     "p_paper": 0.4112093665846063
@@ -2313,15 +2313,15 @@
     "papers": 83,
     "papers_carbonate": 65,
     "papers_other": 23,
-    "median_carbonate": 6.986232341095682,
+    "median_carbonate": 6.9862323410956595,
     "median_other": 8.782691685226409,
     "iqr_carbonate": [
-     1.3156530771446844,
-     17.661387764891717
+     1.315653077144699,
+     17.661387764891582
     ],
     "iqr_other": [
-     0.010272467298077521,
-     26.274269484658934
+     0.010272467298060549,
+     26.274269484658863
     ],
     "p_series": 0.6404632990515263,
     "p_paper": 0.28321153885320804
@@ -2332,15 +2332,15 @@
     "papers": 82,
     "papers_carbonate": 65,
     "papers_other": 20,
-    "median_carbonate": 6.986232341095682,
-    "median_other": 7.814338210198329,
+    "median_carbonate": 6.9862323410956595,
+    "median_other": 7.814338210198345,
     "iqr_carbonate": [
-     1.3156530771446844,
-     17.661387764891717
+     1.315653077144699,
+     17.661387764891582
     ],
     "iqr_other": [
-     3.11475749512546,
-     14.437271649781987
+     3.1147574951254433,
+     14.437271649781975
     ],
     "p_series": 0.22963345478996966,
     "p_paper": 0.22744458485963648
@@ -2352,23 +2352,23 @@
      "papers": 72,
      "papers_carbonate": 65,
      "papers_other": 8,
-     "median_carbonate": 6.986232341095682,
-     "median_other": 14.19373672707254,
+     "median_carbonate": 6.9862323410956595,
+     "median_other": 14.193736727072544,
      "iqr_carbonate": [
-      1.3156530771446844,
-      17.661387764891717
+      1.315653077144699,
+      17.661387764891582
      ],
      "iqr_other": [
-      5.749050252986364,
-      23.99910419545253
+      5.749050252986352,
+      23.999104195452485
      ],
      "p_series": 0.03994953966991138,
      "p_paper": 0.03975520241753388,
      "p_permutation_papers": 0.26257914028657114,
-     "median_difference": 7.207504385976859,
+     "median_difference": 7.207504385976884,
      "median_difference_ci95_boot_papers": [
-      -2.5657488372428925,
-      19.749841844705667
+      -2.5657488372428436,
+      19.749841844705742
      ]
     },
     "capacity": {
@@ -2377,23 +2377,23 @@
      "papers": 72,
      "papers_carbonate": 65,
      "papers_other": 8,
-     "median_carbonate": 6.717170436570233,
-     "median_other": 14.90711059803117,
+     "median_carbonate": 6.717170436570267,
+     "median_other": 14.907110598031156,
      "iqr_carbonate": [
-      1.7433642904840219,
-      17.07050849996256
+      1.7433642904840265,
+      17.070508499962557
      ],
      "iqr_other": [
-      5.75965742998163,
-      24.120747307751166
+      5.75965742998161,
+      24.12074730775118
      ],
      "p_series": 0.03926341100505478,
      "p_paper": 0.04353000588352093,
      "p_permutation_papers": 0.22859046984338555,
-     "median_difference": 8.189940161460939,
+     "median_difference": 8.189940161460889,
      "median_difference_ci95_boot_papers": [
-      -2.6185851286711976,
-      19.916592428209665
+      -2.6185851286710617,
+      19.91659242820968
      ]
     }
    },
@@ -2403,15 +2403,15 @@
     "papers": 67,
     "papers_carbonate": 40,
     "papers_other": 33,
-    "median_carbonate": 5.97904900671023,
-    "median_other": 5.197469218396254,
+    "median_carbonate": 5.979049006710191,
+    "median_other": 5.1974692183962485,
     "iqr_carbonate": [
-     1.3937535372667438,
-     17.02583579775305
+     1.3937535372667549,
+     17.02583579775304
     ],
     "iqr_other": [
-     1.9971131169264094,
-     11.68390807563286
+     1.9971131169264025,
+     11.683908075632864
     ],
     "p_series": 0.6940047875661381,
     "p_paper": 0.8030629924289512
@@ -2477,65 +2477,65 @@
     "HCE": {
      "series": 5,
      "papers": 5,
-     "active_material_loss": 9.189096084865819,
-     "capacity_loss": 9.551692197521675,
-     "voltage_loss_mV": 106.93843967169958,
+     "active_material_loss": 9.189096084865838,
+     "capacity_loss": 9.551692197521728,
+     "voltage_loss_mV": 106.93843967169951,
      "median_span": 70.0
     },
     "LHCE": {
      "series": 26,
      "papers": 13,
-     "active_material_loss": 7.814338210198329,
-     "capacity_loss": 8.780770178310435,
+     "active_material_loss": 7.814338210198345,
+     "capacity_loss": 8.780770178310506,
      "voltage_loss_mV": 42.27902318125723,
      "median_span": 95.0
     },
     "carbonate": {
      "series": 113,
      "papers": 65,
-     "active_material_loss": 6.986232341095682,
-     "capacity_loss": 6.717170436570233,
-     "voltage_loss_mV": 39.93939260820129,
+     "active_material_loss": 6.9862323410956595,
+     "capacity_loss": 6.717170436570267,
+     "voltage_loss_mV": 39.939392608201274,
      "median_span": 100.0
     },
     "ether (dilute)": {
      "series": 44,
      "papers": 23,
      "active_material_loss": 8.782691685226409,
-     "capacity_loss": 11.94980222294661,
-     "voltage_loss_mV": 40.28798943652829,
+     "capacity_loss": 11.949802222946555,
+     "voltage_loss_mV": 40.28798943652828,
      "median_span": 100.0
     },
     "fluorinated": {
      "series": 3,
      "papers": 2,
      "active_material_loss": 1.1274563046036457,
-     "capacity_loss": 0.9941026149522598,
-     "voltage_loss_mV": 66.9181521747501,
+     "capacity_loss": 0.9941026149522629,
+     "voltage_loss_mV": 66.91815217475009,
      "median_span": 63.0
     },
     "not reported": {
      "series": 3,
      "papers": 2,
-     "active_material_loss": 30.714218755199656,
-     "capacity_loss": 32.84131342761369,
-     "voltage_loss_mV": 125.92204230781088,
+     "active_material_loss": 30.714218755199653,
+     "capacity_loss": 32.84131342761372,
+     "voltage_loss_mV": 125.92204230781086,
      "median_span": 60.0
     },
     "other liquid": {
      "series": 17,
      "papers": 10,
-     "active_material_loss": 5.4625711331157945,
-     "capacity_loss": 6.131971000420041,
-     "voltage_loss_mV": 23.371668193297925,
+     "active_material_loss": 5.462571133115798,
+     "capacity_loss": 6.13197100042004,
+     "voltage_loss_mV": 23.371668193297914,
      "median_span": 150.0
     },
     "polymer / solid": {
      "series": 16,
      "papers": 8,
-     "active_material_loss": 14.19373672707254,
-     "capacity_loss": 14.90711059803117,
-     "voltage_loss_mV": 35.739712482198,
+     "active_material_loss": 14.193736727072544,
+     "capacity_loss": 14.907110598031156,
+     "voltage_loss_mV": 35.739712482197994,
      "median_span": 150.0
     }
    },
@@ -2544,74 +2544,74 @@
      "formula": "yn ~ carb",
      "n": 227,
      "papers": 109,
-     "beta_carbonate": -0.22634310084460013,
+     "beta_carbonate": -0.22634310084460021,
      "ci95": [
-      -0.5131073537092177,
-      0.060421152020017466
+      -0.5131073537092178,
+      0.06042115202001738
      ],
-     "p": 0.1218632232610803
+     "p": 0.12186322326108014
     },
     {
      "formula": "yn ~ carb + lnspan",
      "n": 227,
      "papers": 109,
-     "beta_carbonate": -0.22949751271847324,
+     "beta_carbonate": -0.2294975127184735,
      "ci95": [
-      -0.5031526476286419,
-      0.044157622191695445
+      -0.5031526476286421,
+      0.044157622191695084
      ],
-     "p": 0.10023825075132442
+     "p": 0.10023825075132396
     },
     {
      "formula": "yn ~ carb + lnspan + lnref",
      "n": 227,
      "papers": 109,
-     "beta_carbonate": -0.23331321183767523,
+     "beta_carbonate": -0.2333132118376744,
      "ci95": [
-      -0.509944689621725,
-      0.04331826594637456
+      -0.5099446896217241,
+      0.04331826594637528
      ],
-     "p": 0.09832081459237803
+     "p": 0.09832081459237915
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + doped",
      "n": 227,
      "papers": 109,
-     "beta_carbonate": -0.23847835387274613,
+     "beta_carbonate": -0.23847835387274605,
      "ci95": [
-      -0.5131740681754772,
-      0.03621736042998491
+      -0.5131740681754771,
+      0.036217360429984996
      ],
-     "p": 0.0888394212588815
+     "p": 0.08883942125888161
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnload",
      "n": 155,
      "papers": 82,
-     "beta_carbonate": -0.06694857379972344,
+     "beta_carbonate": -0.06694857379972306,
      "ci95": [
-      -0.39848497525183435,
-      0.26458782765238753
+      -0.3984849752518339,
+      0.26458782765238775
      ],
-     "p": 0.6922644026853019
+     "p": 0.6922644026853034
     },
     {
      "formula": "yn ~ carb + lnspan + lnref + lnrate",
      "n": 103,
      "papers": 51,
-     "beta_carbonate": 0.01875171439663184,
+     "beta_carbonate": 0.01875171439663199,
      "ci95": [
-      -0.38788102023166215,
-      0.4253844490249259
+      -0.38788102023166154,
+      0.4253844490249255
      ],
-     "p": 0.9279828685350849
+     "p": 0.9279828685350843
     }
    ]
   }
  },
  "within_paper": {
   "papers": 13,
-  "median_difference": -9.088535316408231,
+  "median_difference": -9.088535316408219,
   "carbonate_loses_more_in": 10,
   "carbonate_loses_less_in": 3,
   "p_sign": 0.09228515625,
@@ -2624,9 +2624,9 @@
     "other_classes": [
      "other liquid"
     ],
-    "active_material_loss_other_minus_carbonate": -9.088535316408231,
-    "capacity_loss_other_minus_carbonate": -10.994641921516521,
-    "voltage_loss_other_minus_carbonate_mV": -6.349070042470565
+    "active_material_loss_other_minus_carbonate": -9.088535316408219,
+    "capacity_loss_other_minus_carbonate": -10.994641921516516,
+    "voltage_loss_other_minus_carbonate_mV": -6.349070042470569
    },
    {
     "paper": "2018_Yang_05014",
@@ -2635,9 +2635,9 @@
     "other_classes": [
      "fluorinated"
     ],
-    "active_material_loss_other_minus_carbonate": -13.42321435828821,
-    "capacity_loss_other_minus_carbonate": -10.279164864578627,
-    "voltage_loss_other_minus_carbonate_mV": 7.348096620976182
+    "active_material_loss_other_minus_carbonate": -13.423214358288202,
+    "capacity_loss_other_minus_carbonate": -10.279164864578583,
+    "voltage_loss_other_minus_carbonate_mV": 7.348096620976179
    },
    {
     "paper": "2018_Zhou_c8cc02552e",
@@ -2646,9 +2646,9 @@
     "other_classes": [
      "HCE"
     ],
-    "active_material_loss_other_minus_carbonate": -8.61769798922031,
-    "capacity_loss_other_minus_carbonate": -12.664249434044995,
-    "voltage_loss_other_minus_carbonate_mV": -57.70174999334959
+    "active_material_loss_other_minus_carbonate": -8.617697989220304,
+    "capacity_loss_other_minus_carbonate": -12.664249434045017,
+    "voltage_loss_other_minus_carbonate_mV": -57.701749993349566
    },
    {
     "paper": "2019_Chen_9b09215",
@@ -2658,8 +2658,8 @@
      "LHCE"
     ],
     "active_material_loss_other_minus_carbonate": -15.716298709851099,
-    "capacity_loss_other_minus_carbonate": -15.290511329082658,
-    "voltage_loss_other_minus_carbonate_mV": -9.891154223113048
+    "capacity_loss_other_minus_carbonate": -15.290511329082666,
+    "voltage_loss_other_minus_carbonate_mV": -9.891154223113041
    },
    {
     "paper": "2019_Wang_201902929",
@@ -2669,8 +2669,8 @@
      "ether (dilute)"
     ],
     "active_material_loss_other_minus_carbonate": 34.718575931866596,
-    "capacity_loss_other_minus_carbonate": 36.72334480379225,
-    "voltage_loss_other_minus_carbonate_mV": 38.997711737830386
+    "capacity_loss_other_minus_carbonate": 36.72334480379217,
+    "voltage_loss_other_minus_carbonate_mV": 38.99771173783039
    },
    {
     "paper": "2019_Xing_06022",
@@ -2679,8 +2679,8 @@
     "other_classes": [
      "HCE"
     ],
-    "active_material_loss_other_minus_carbonate": -135.8336957994066,
-    "capacity_loss_other_minus_carbonate": -133.30572021704933,
+    "active_material_loss_other_minus_carbonate": -135.8336957994063,
+    "capacity_loss_other_minus_carbonate": -133.3057202170491,
     "voltage_loss_other_minus_carbonate_mV": 427.4097351702108
    },
    {
@@ -2690,9 +2690,9 @@
     "other_classes": [
      "fluorinated"
     ],
-    "active_material_loss_other_minus_carbonate": 0.7992151517840771,
-    "capacity_loss_other_minus_carbonate": 3.2103210469862287,
-    "voltage_loss_other_minus_carbonate_mV": 16.276699750121466
+    "active_material_loss_other_minus_carbonate": 0.7992151517840664,
+    "capacity_loss_other_minus_carbonate": 3.2103210469862002,
+    "voltage_loss_other_minus_carbonate_mV": 16.276699750121438
    },
    {
     "paper": "2023_Li_d3ta01803b",
@@ -2701,8 +2701,8 @@
     "other_classes": [
      "ether (dilute)"
     ],
-    "active_material_loss_other_minus_carbonate": -22.89909066776192,
-    "capacity_loss_other_minus_carbonate": -30.05463222468808,
+    "active_material_loss_other_minus_carbonate": -22.89909066776189,
+    "capacity_loss_other_minus_carbonate": -30.0546322246881,
     "voltage_loss_other_minus_carbonate_mV": -66.17272951627231
    },
    {
@@ -2712,9 +2712,9 @@
     "other_classes": [
      "ether (dilute)"
     ],
-    "active_material_loss_other_minus_carbonate": 30.18742492202452,
-    "capacity_loss_other_minus_carbonate": 26.62578580664362,
-    "voltage_loss_other_minus_carbonate_mV": -140.26321147618097
+    "active_material_loss_other_minus_carbonate": 30.187424922024547,
+    "capacity_loss_other_minus_carbonate": 26.625785806643705,
+    "voltage_loss_other_minus_carbonate_mV": -140.2632114761809
    },
    {
     "paper": "2023_Zhang_102885",
@@ -2723,9 +2723,9 @@
     "other_classes": [
      "other liquid"
     ],
-    "active_material_loss_other_minus_carbonate": -19.9367679062543,
-    "capacity_loss_other_minus_carbonate": -19.921592137402616,
-    "voltage_loss_other_minus_carbonate_mV": -32.8693221187948
+    "active_material_loss_other_minus_carbonate": -19.93676790625431,
+    "capacity_loss_other_minus_carbonate": -19.921592137402627,
+    "voltage_loss_other_minus_carbonate_mV": -32.869322118794784
    },
    {
     "paper": "2023_Zhang_3c16173",
@@ -2734,9 +2734,9 @@
     "other_classes": [
      "other liquid"
     ],
-    "active_material_loss_other_minus_carbonate": -8.15908961761631,
-    "capacity_loss_other_minus_carbonate": -7.819820377829501,
-    "voltage_loss_other_minus_carbonate_mV": -24.905915333593118
+    "active_material_loss_other_minus_carbonate": -8.159089617616306,
+    "capacity_loss_other_minus_carbonate": -7.819820377829496,
+    "voltage_loss_other_minus_carbonate_mV": -24.90591533359312
    },
    {
     "paper": "2023_Zhang_d3ee04556k",
@@ -2746,9 +2746,9 @@
      "ether (dilute)",
      "other liquid"
     ],
-    "active_material_loss_other_minus_carbonate": -23.863606676202565,
-    "capacity_loss_other_minus_carbonate": -35.29916497741902,
-    "voltage_loss_other_minus_carbonate_mV": -172.4121009658458
+    "active_material_loss_other_minus_carbonate": -23.863606676202597,
+    "capacity_loss_other_minus_carbonate": -35.29916497741903,
+    "voltage_loss_other_minus_carbonate_mV": -172.41210096584587
    },
    {
     "paper": "2024_Liao_202403733",
@@ -2758,8 +2758,8 @@
      "HCE",
      "ether (dilute)"
     ],
-    "active_material_loss_other_minus_carbonate": -7.892219353776845,
-    "capacity_loss_other_minus_carbonate": -8.539921020200836,
+    "active_material_loss_other_minus_carbonate": -7.892219353776831,
+    "capacity_loss_other_minus_carbonate": -8.53992102020085,
     "voltage_loss_other_minus_carbonate_mV": 137.6581166874151
    }
   ]
@@ -2885,20 +2885,20 @@
   },
   "mixed_model_with_test_length": {
    "carb": {
-    "beta": -0.06796265471274286,
-    "p": 0.6378789837051031
+    "beta": -0.06796265471274152,
+    "p": 0.6378789837051098
    },
    "lnN": {
-    "beta": -0.6296343686086494,
-    "p": 3.94563849482358e-22
+    "beta": -0.629634368608654,
+    "p": 3.9456384948224195e-22
    },
    "doped": {
-    "beta": -0.21496719216409094,
-    "p": 0.19291926514006863
+    "beta": -0.21496719216408872,
+    "p": 0.19291926514007296
    },
    "polymer_solid": {
     "beta": 0.23318561425655315,
-    "p": 0.31895337935070567
+    "p": 0.3189533793507061
    }
   }
  },
@@ -2911,15 +2911,15 @@
    "papers": 132,
    "papers_carbonate": 77,
    "papers_other": 72,
-   "median_carbonate": 5.75041393893259,
-   "median_other": 7.192584310613192,
+   "median_carbonate": 5.750413938932576,
+   "median_other": 7.192584310613171,
    "iqr_carbonate": [
     0.7235941396628789,
-    16.880452480966852
+    16.880452480966806
    ],
    "iqr_other": [
-    0.8504477785174216,
-    21.646256501347715
+    0.8504477785174254,
+    21.64625650134768
    ],
    "p_series": 0.300533225569644,
    "p_paper": 0.18429682706497352
@@ -2930,15 +2930,15 @@
    "papers": 118,
    "papers_carbonate": 77,
    "papers_other": 55,
-   "median_carbonate": 5.75041393893259,
-   "median_other": 5.433947567703553,
+   "median_carbonate": 5.750413938932576,
+   "median_other": 5.433947567703459,
    "iqr_carbonate": [
     0.7235941396628789,
-    16.880452480966852
+    16.880452480966806
    ],
    "iqr_other": [
-    0.1567913150459534,
-    14.704559798695938
+    0.15679131504592372,
+    14.70455979869596
    ],
    "p_series": 0.807767122574895,
    "p_paper": 0.8789359055392205
@@ -2949,15 +2949,15 @@
    "papers": 91,
    "papers_carbonate": 77,
    "papers_other": 16,
-   "median_carbonate": 5.75041393893259,
-   "median_other": 11.722495158959422,
+   "median_carbonate": 5.750413938932576,
+   "median_other": 11.722495158959404,
    "iqr_carbonate": [
     0.7235941396628789,
-    16.880452480966852
+    16.880452480966806
    ],
    "iqr_other": [
-    4.365019986165027,
-    31.368939206515588
+    4.365019986165004,
+    31.368939206515577
    ],
    "p_series": 0.01899422396907348,
    "p_paper": 0.0037791179995599854

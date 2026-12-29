@@ -88,3 +88,11 @@ def test_anode_reference():
     assert F.anode_reference("Li metal (pressed onto SE layer) - NOT Li-In; voltages are vs Li") == "Li"
     assert F.anode_reference("Li in excess, 16 mm") == "Li"          # the word "in" is not indium
 
+
+
+def test_current_basis_is_read_from_the_value_per_1C():
+    from lispan_spandb_fit import current_basis_from_c_rate
+    assert current_basis_from_c_rate(1666.7, 1.0, 0.436) == "S"          # already per g of sulfur
+    assert current_basis_from_c_rate(200.0, 0.28, 0.42) == "SPAN"        # per g of composite: 0.28 C x 1672 x 0.42
+    assert current_basis_from_c_rate(200.0, None, 0.42) is None          # no C-rate stored
+    assert current_basis_from_c_rate(500.0, 1.0, 0.42) is None           # fits neither basis

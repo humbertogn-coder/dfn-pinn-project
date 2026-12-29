@@ -7,9 +7,6 @@ A first full draft, written as an exercise at the owner's request: "Mining the p
 batteries with a physics-informed neural network and model-free curve registration", with Supporting Information.
 It is a different paper from `paper/manuscript/` (the single-cell PINN paper of October 2026).
 
-Working document (the version to edit; two tabs, Manuscript and Supporting Information; private until the owner shares
-it; it downloads as Word or PDF): https://claude.ai/artifact/KNPRHm4YRhxJq388PGPsEt
-
 | File | Content |
 |---|---|
 | `manuscript.md`, `supporting_information.md` | Markdown copies of the two tabs, exported 2026-11-28, with links to `figures/` |

@@ -5,7 +5,7 @@ Analysis code and frozen results of the article
 > C. H. Guerrero Navarro, J. Tran and P. B. Balbuena, *Rate Capability and Capacity Fade in Li–SPAN Batteries:
 > Physics-Informed Modeling and Curve Registration* (submitted to the Journal of The Electrochemical Society).
 
-The archived release, with the trained networks and the stored fits, is on Zenodo (https://doi.org/10.5281/zenodo.25518426); see
+The archived release, with the trained networks and the stored fits, is on Zenodo (https://doi.org/10.5281/zenodo.25772401); see
 `zenodo/README_DEPOSIT.md`. The text of the article is not part of this repository.
 
 ## What is here
@@ -30,8 +30,8 @@ The archived release, with the trained networks and the stored fits, is on Zenod
 | Level | Needs | Gives |
 | --- | --- | --- |
 | 1. From the frozen results | this repository | the tables of the SI, the companion files, the manifest, Figures 1–3, 5, 6, 8, 9 and S2, S4–S10 |
-| 2. With the public deposit | + `LiSPAN_weights.zip`, `LiSPAN_simulated_tests.zip` | the surrogate itself, its tests against the finite-volume solver (`a4`, `a5`), Figure S1, Table S6 and the last columns of Table S10 from the stored files |
-| 3. Complete | + database snapshot and the fits with their points (not public) | every analysis script (`a1 … a8`), Figures 4, 7 and S3 |
+| 2. With the public deposit | + `LiSPAN_weights.zip`, `LiSPAN_simulated_tests.zip` | the surrogate itself, its tests against the finite-volume solver (`a4`, `a5`, `a10`), Figure S1, Table S6 and the last columns of Table S10 from the stored files |
+| 3. Complete | + database snapshot and the fits with their points (not public) | every analysis script (`a1 … a9`), Figures 4, 7 and S3 |
 
 The digitized curves and the tables of the database are not distributed: the curves were read from figures of
 published articles and their redistribution has not been cleared. The public deposit therefore contains the fitted
@@ -54,13 +54,14 @@ python paper/jes_revision/make_manifest.py
 python paper/jes_revision/check_inputs.py --public
 python paper/jes_revision/analysis/a4_fv_tests.py --workers 2
 python paper/jes_revision/analysis/a5_locked_test_set.py --workers 2
+python paper/jes_revision/analysis/a10_fixed_cathode_control.py --workers 2
 python paper/jes_revision/make_si_figures.py figS1
 
 # Level 3: database snapshot and complete fits at hand
 export SPANDB=/path/to/spandb_final
 python paper/jes_revision/check_inputs.py
 python report/explore/explore_spandb.py
-for a in a1_corpus_ratefits a2_registration a3_statistics a6_unique_cell_checks a7_flag_sensitivity a8_method_comparison; do
+for a in a1_corpus_ratefits a2_registration a3_statistics a6_unique_cell_checks a7_flag_sensitivity a8_method_comparison a9_review_checks; do
     python paper/jes_revision/analysis/$a.py
 done
 python paper/jes_revision/make_figures.py && python paper/jes_revision/make_si_figures.py

@@ -2,7 +2,7 @@
 """Build the files of the Zenodo deposit that are not in the Git repository.
 
     python paper/jes_revision/zenodo/make_packages.py [--out zenodo_packages] [--restricted] [--code]
-    python paper/jes_revision/zenodo/make_packages.py --finalize <folder with the public files> --tag lispan-jes-v1.0.0
+    python paper/jes_revision/zenodo/make_packages.py --finalize <folder with the public files> --tag lispan-jes-v1.1.0
 
 The second form needs only Git: it adds the code archive of the tagged commit to a folder of public files written
 earlier, writes the commit into README.md and PUBLIC_MANIFEST.json and rewrites SHA256SUMS.

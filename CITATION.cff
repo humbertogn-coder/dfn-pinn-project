@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article and the archived release."
 title: "Code and results for 'Rate Capability and Capacity Fade in Li-SPAN Batteries: Physics-Informed Modeling and Curve Registration'"
 type: software
-doi: "10.5281/zenodo.25518426"
-version: 1.0.0
-date-released: "2026-12-22"
+doi: "10.5281/zenodo.25772401"
+version: 1.1.0
+date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/humbertogn-coder/dfn-pinn-project"
 authors:

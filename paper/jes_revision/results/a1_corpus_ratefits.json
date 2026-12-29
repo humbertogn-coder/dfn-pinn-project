@@ -145,8 +145,8 @@
    "with_scored_in_between_prediction": 88,
    "with_only_extrapolated_predictions": 11,
    "without_any_scored_prediction": 29,
-   "in_between_predictions_total": 155,
-   "extrapolated_predictions_total": 56,
+   "in_between_predictions_total": 154,
+   "extrapolated_predictions_total": 58,
    "cycle_of_rate_curves_stated": 29
   },
   "funnel_25mV": {
@@ -163,10 +163,10 @@
   "threshold_sensitivity": {
    "15": {
     "eligible": 128,
-    "calibration_within": 50,
-    "and_solver_check": 40,
-    "and_scale_factor": 37,
-    "interpolation_tested": 28,
+    "calibration_within": 52,
+    "and_solver_check": 42,
+    "and_scale_factor": 39,
+    "interpolation_tested": 30,
     "interpolation_passed": 3,
     "calibration_only": 9,
     "all_criteria": 12,
@@ -185,34 +185,34 @@
    },
    "35": {
     "eligible": 128,
-    "calibration_within": 103,
-    "and_solver_check": 88,
-    "and_scale_factor": 85,
-    "interpolation_tested": 62,
-    "interpolation_passed": 44,
+    "calibration_within": 102,
+    "and_solver_check": 87,
+    "and_scale_factor": 84,
+    "interpolation_tested": 61,
+    "interpolation_passed": 43,
     "calibration_only": 23,
-    "all_criteria": 67,
-    "publications_all_criteria": 43
+    "all_criteria": 66,
+    "publications_all_criteria": 42
    },
    "50": {
     "eligible": 128,
-    "calibration_within": 109,
-    "and_solver_check": 94,
-    "and_scale_factor": 91,
-    "interpolation_tested": 65,
-    "interpolation_passed": 50,
+    "calibration_within": 108,
+    "and_solver_check": 93,
+    "and_scale_factor": 90,
+    "interpolation_tested": 64,
+    "interpolation_passed": 49,
     "calibration_only": 26,
-    "all_criteria": 76,
-    "publications_all_criteria": 46
+    "all_criteria": 75,
+    "publications_all_criteria": 45
    }
   },
   "threshold_sensitivity_theta_le_0.006": {
    "15": {
     "eligible": 107,
-    "calibration_within": 40,
-    "and_solver_check": 38,
-    "and_scale_factor": 36,
-    "interpolation_tested": 27,
+    "calibration_within": 42,
+    "and_solver_check": 40,
+    "and_scale_factor": 38,
+    "interpolation_tested": 29,
     "interpolation_passed": 3,
     "calibration_only": 9,
     "all_criteria": 12,
@@ -231,25 +231,25 @@
    },
    "35": {
     "eligible": 107,
-    "calibration_within": 87,
-    "and_solver_check": 85,
-    "and_scale_factor": 83,
-    "interpolation_tested": 60,
-    "interpolation_passed": 42,
+    "calibration_within": 86,
+    "and_solver_check": 84,
+    "and_scale_factor": 82,
+    "interpolation_tested": 59,
+    "interpolation_passed": 41,
     "calibration_only": 23,
-    "all_criteria": 65,
-    "publications_all_criteria": 42
+    "all_criteria": 64,
+    "publications_all_criteria": 41
    },
    "50": {
     "eligible": 107,
-    "calibration_within": 92,
-    "and_solver_check": 90,
-    "and_scale_factor": 88,
-    "interpolation_tested": 62,
-    "interpolation_passed": 48,
+    "calibration_within": 91,
+    "and_solver_check": 89,
+    "and_scale_factor": 87,
+    "interpolation_tested": 61,
+    "interpolation_passed": 47,
     "calibration_only": 26,
-    "all_criteria": 74,
-    "publications_all_criteria": 45
+    "all_criteria": 73,
+    "publications_all_criteria": 44
    }
   },
   "described": {
@@ -258,8 +258,8 @@
    "interpolation_tested": 33,
    "calibration_only": 21,
    "check_matches_recomputed_all_criteria": true,
-   "median_solver_vs_network_mV": 1.3612843659035498,
-   "median_solver_vs_data_mV": 14.059108471890003,
+   "median_solver_vs_network_mV": 1.3715053390597893,
+   "median_solver_vs_data_mV": 13.954690528562924,
    "theta_above_0.006": 2
   },
   "calibration_compatible_not_described": {
@@ -269,35 +269,35 @@
    "scale_factor_above_1.6": 4
   },
   "in_between_predictions": {
-   "n": 155,
-   "median_mV": 25.089512544058977,
-   "within_25": 77,
-   "described_cells_median_mV": 17.63043979102934
+   "n": 154,
+   "median_mV": 25.502822179710694,
+   "within_25": 76,
+   "described_cells_median_mV": 17.317587884683906
   },
   "extrapolated_predictions": {
-   "n": 56,
-   "median_mV": 36.9269468069528,
+   "n": 58,
+   "median_mV": 36.50924244892003,
    "within_25": 18
   },
-  "misfit_all_median_mV": 16.386095086475528,
-  "solver_vs_data_all_median_mV": 17.303401031037787,
+  "misfit_all_median_mV": 16.17049944810391,
+  "solver_vs_data_all_median_mV": 17.094423143215927,
   "flags": {
    "misfit": 128,
    "box_edge": 73,
-   "poorly_identified": 58,
-   "Z_CC_zero": 35,
-   "beyond_window": 33,
-   "correlated": 32,
+   "poorly_identified": 59,
+   "Z_CC_zero": 34,
+   "beyond_window": 34,
+   "correlated": 33,
    "non_unique": 27,
    "transport_load": 21,
    "rate_edge": 10,
    "outside_domain": 1
   },
   "transport_load": {
-   "median": 0.0022620388794672547,
+   "median": 0.0023231149804302693,
    "share_le_0.006": 0.8359375,
    "p10_p90": [
-    0.0005898020178371238,
+    0.0006403292026359022,
     0.008433182801901671
    ],
    "above_0.03": 1,
@@ -310,9 +310,9 @@
   },
   "fit_wall_time_s": {
    "n": 128,
-   "median": 78.80781614780426,
-   "q25": 68.3167575597763,
-   "q75": 92.10825026035309,
+   "median": 78.86216378211975,
+   "q25": 68.39686453342438,
+   "q75": 93.26893573999405,
    "note": "one CPU core; includes multistart, geometry refits and the solver check; single precision network"
   },
   "loading": {
@@ -336,7 +336,7 @@
       0.43478260869565216,
       0.8
      ],
-     "calibration_within_25": 22
+     "calibration_within_25": 21
     },
     {
      "n": 33,
@@ -401,12 +401,12 @@
    },
    "gee_outcome_calibration_within_25": {
     "n": 95,
-    "odds_ratio_per_e_fold": 0.27268904766829555,
+    "odds_ratio_per_e_fold": 0.3079743098417746,
     "ci95": [
-     0.10042154439623793,
-     0.7404717500145087
+     0.11941192895737789,
+     0.794293973396677
     ],
-    "p": 0.010788187864960734
+    "p": 0.014834716841002066
    },
    "classes_dropped_in_the_original_model": [
     "not reported"
@@ -436,7 +436,7 @@
    "carbonate": {
     "fitted": 62,
     "publications": 40,
-    "within_25": 50,
+    "within_25": 49,
     "described": 26,
     "wilson95": [
      0.30477395467281665,
@@ -446,7 +446,7 @@
    "ether (dilute)": {
     "fitted": 30,
     "publications": 22,
-    "within_25": 18,
+    "within_25": 19,
     "described": 14,
     "wilson95": [
      0.30232127224128236,

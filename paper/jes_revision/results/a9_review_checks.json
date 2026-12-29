@@ -1,0 +1,415 @@
+{
+ "deviations": {
+  "categories": {
+   "pooled_tests": {
+    "cells": 20,
+    "calibration_compatible": 6,
+    "all_criteria": 5,
+    "interpolation_tested": 0
+   },
+   "fitted_curves_from_different_tests": {
+    "cells": 13,
+    "calibration_compatible": 6,
+    "all_criteria": 5,
+    "interpolation_tested": 0
+   },
+   "geometry_set_to_a_limit": {
+    "cells": 19,
+    "calibration_compatible": 15,
+    "all_criteria": 7,
+    "interpolation_tested": 5
+   },
+   "fitted_curve_labeled_cycle_1": {
+    "cells": 4,
+    "calibration_compatible": 0,
+    "all_criteria": 0,
+    "interpolation_tested": 0
+   },
+   "mass_basis_unknown": {
+    "cells": 20,
+    "calibration_compatible": 13,
+    "all_criteria": 6,
+    "interpolation_tested": 4
+   },
+   "separator_not_polyolefin": {
+    "cells": 9,
+    "calibration_compatible": 5,
+    "all_criteria": 3,
+    "interpolation_tested": 2
+   },
+   "data_beyond_time_window": {
+    "cells": 34,
+    "calibration_compatible": 8,
+    "all_criteria": 4,
+    "interpolation_tested": 0
+   },
+   "geometry_refitted_with_u": {
+    "cells": 104,
+    "calibration_compatible": 77,
+    "all_criteria": 48,
+    "interpolation_tested": 31
+   }
+  },
+  "thickness": {
+   "reported": 14,
+   "kept": 5,
+   "recalculated": 9,
+   "accepted_cells_that_keep_it": 1
+  },
+  "all_cells": {
+   "eligible": 128,
+   "calibration_compatible": 94,
+   "all_criteria": 54,
+   "interpolation_tested": 33,
+   "calibration_only": 21,
+   "loading_trend": {
+    "cells": 95,
+    "publications": 56,
+    "odds_ratio_per_efold": 0.3200006097925632,
+    "ci95": [
+     0.1591735957819397,
+     0.6433252309503391
+    ],
+    "p": 0.0013838765704287123
+   }
+  },
+  "without_pooled_limit_or_cycle1": {
+   "cells_left_out": 40,
+   "accepted_left_out": 10,
+   "eligible": 88,
+   "calibration_compatible": 75,
+   "all_criteria": 44,
+   "interpolation_tested": 28,
+   "calibration_only": 16,
+   "loading_trend": {
+    "cells": 66,
+    "publications": 40,
+    "odds_ratio_per_efold": 0.14685813386640176,
+    "ci95": [
+     0.050518923579179316,
+     0.4269154992766048
+    ],
+    "p": 0.00042621573779354666
+   }
+  },
+  "held_out_currents": {
+   "total": 329,
+   "scored": 212,
+   "not_scored": 117
+  },
+  "loading_and_surrogate_accuracy": {
+   "highest_loading_group": {
+    "cells": 24,
+    "fail_solver_check": 14,
+    "with_interpolated_prediction": 16,
+    "of_these_all_criteria": 0
+   },
+   "trend_theta_le_0.006": {
+    "cells": 76,
+    "publications": 49,
+    "odds_ratio_per_efold": 0.5698480873722075,
+    "ci95": [
+     0.23501297270331534,
+     1.381740075649799
+    ],
+    "p": 0.21332996769046886
+   },
+   "trend_without_solver_check": {
+    "cells": 95,
+    "publications": 56,
+    "odds_ratio_per_efold": 0.35341036755422206,
+    "ci95": [
+     0.17968806922314992,
+     0.6950872611341918
+    ],
+    "p": 0.0025793324493364866
+   }
+  },
+  "scale_factor_per_gram_sulfur": {
+   "cells_meeting_all_criteria_with_value": 43,
+   "above_1.6": 2,
+   "largest": 1.721885577939062,
+   "note": "the bound u <= 1.6 is applied on the mass basis of the source"
+  }
+ },
+ "capacity": {
+  "note": "end capacities of the two fitted curves; measured = last fitted point / 0.90; the solver stops at 1.0 V, the cut-off voltages of the experiments differ",
+  "all_criteria": {
+   "cells": 54,
+   "median_loss_measured": 0.11181790024869165,
+   "median_loss_solver": 0.05358216325320747,
+   "cells_losing_more_than_5pct": 50,
+   "median_share_explained": 0.5301943855122648,
+   "solver_over_measured_slow_q": [
+    0.9813960034994165,
+    1.0002326876098189,
+    1.02529748657593
+   ],
+   "solver_over_measured_fast_q": [
+    1.0350532753225958,
+    1.0706837136684153,
+    1.1209049170558183
+   ]
+  },
+  "eligible": {
+   "cells": 128,
+   "median_loss_measured": 0.1425058856533572,
+   "median_loss_solver": 0.07296315607264908,
+   "cells_losing_more_than_5pct": 116,
+   "median_share_explained": 0.5063736719769674,
+   "solver_over_measured_slow_q": [
+    0.9568633866269821,
+    0.9875981731200555,
+    1.024653129852127
+   ],
+   "solver_over_measured_fast_q": [
+    1.0381758956824956,
+    1.0887983963067498,
+    1.2318056004301234
+   ]
+  }
+ },
+ "baseline": {
+  "note": "same points for the three predictors: capacities inside both fitted curves",
+  "interpolation_all": {
+   "predictions": 154,
+   "cells": 88,
+   "median_share_of_points": 0.8625,
+   "median_model_mV": 21.476987538596806,
+   "median_linear_mV": 18.36872373134459,
+   "median_log_mV": 37.0847781520027,
+   "model_within_25mV": 0.564935064935065,
+   "linear_within_25mV": 0.6753246753246753,
+   "model_better_than_linear": 42,
+   "model_better_than_log": 130
+  },
+  "interpolation_cells_meeting_all_criteria": {
+   "predictions": 60,
+   "cells": 33,
+   "median_share_of_points": 0.90625,
+   "median_model_mV": 15.962480851326639,
+   "median_linear_mV": 11.223405544721825,
+   "median_log_mV": 28.824190499181686,
+   "model_within_25mV": 1.0,
+   "linear_within_25mV": 0.95,
+   "model_better_than_linear": 17,
+   "model_better_than_log": 57
+  },
+  "extrapolation_all": {
+   "predictions": 58,
+   "cells": 51,
+   "median_share_of_points": 0.9875,
+   "median_model_mV": 36.567379353830745,
+   "median_linear_mV": 45.449031791943426,
+   "median_log_mV": 68.35361640006624,
+   "model_within_25mV": 0.3275862068965517,
+   "linear_within_25mV": 0.29310344827586204,
+   "model_better_than_linear": 26,
+   "model_better_than_log": 49
+  },
+  "extrapolation_cells_meeting_all_criteria": {
+   "predictions": 31,
+   "cells": 29,
+   "median_share_of_points": 0.9875,
+   "median_model_mV": 27.734285059027425,
+   "median_linear_mV": 42.700206286502834,
+   "median_log_mV": 63.273450562959965,
+   "model_within_25mV": 0.4838709677419355,
+   "linear_within_25mV": 0.41935483870967744,
+   "model_better_than_linear": 15,
+   "model_better_than_log": 27,
+   "cells_above_25mV_at_least_once": 17
+  },
+  "calibration_compatible_cells_with_interpolation": {
+   "cells": 69,
+   "all_within_25mV_model": 44,
+   "all_within_25mV_linear": 50
+  }
+ },
+ "rate_share": {
+  "cells_in_table": 115,
+  "publications_in_table": 62,
+  "note": "registration of each rate curve on the slowest curve of its test; no limit on the misfit",
+  "5x": {
+   "cells": 102,
+   "publications": 58,
+   "median_relative_capacity": 0.8557459331978654,
+   "median_capacity_scale": 0.9205916430100887,
+   "scale_below_0.90": 45,
+   "largest_scale": 1.4328567338636713,
+   "loss_at_least_10pct": {
+    "cells": 69,
+    "median_share_of_scale": 0.7259334687400127,
+    "ci95_publications": [
+     0.6532525108690888,
+     0.8041981733084289
+    ]
+   },
+   "loss_at_least_23pct": {
+    "cells": 37,
+    "median_share_of_scale": 0.8896058847029437,
+    "ci95_publications": [
+     0.8039041079558729,
+     0.9404121496722748
+    ]
+   }
+  },
+  "10x": {
+   "cells": 84,
+   "publications": 50,
+   "median_relative_capacity": 0.7642142387083812,
+   "median_capacity_scale": 0.848383030487701,
+   "scale_below_0.90": 52,
+   "largest_scale": 1.1497929997493168,
+   "loss_at_least_10pct": {
+    "cells": 73,
+    "median_share_of_scale": 0.7531074496580291,
+    "ci95_publications": [
+     0.6329320214593733,
+     0.8609864652018664
+    ]
+   },
+   "loss_at_least_23pct": {
+    "cells": 44,
+    "median_share_of_scale": 0.8534974145515166,
+    "ci95_publications": [
+     0.764452406173229,
+     0.9046267180825823
+    ]
+   }
+  },
+  "cycling_reference": {
+   "series": 125,
+   "median_share_of_scale": 0.968064811219443,
+   "series_with_loss_at_least_23pct": 63,
+   "median_share_of_scale_loss_at_least_23pct": 0.9709551297414036,
+   "pearson_scale_vs_relative_capacity": {
+    "series": 273,
+    "r": 0.9608860317676414
+   }
+  }
+ },
+ "modifier": {
+  "all": {
+   "series": 263,
+   "modified": 74,
+   "median_comparison": 7.939928356807904,
+   "median_modified": 2.5136115157112635,
+   "p_mixed_normal_scores": 0.001474570803292187
+  },
+  "shorter_than_100_cycles": {
+   "series": 135,
+   "modified": 28,
+   "median_comparison": 10.12274833295691,
+   "median_modified": -0.728507486094394,
+   "p_mixed_normal_scores": 0.0001869241511261339
+  },
+  "100_cycles_or_more": {
+   "series": 128,
+   "modified": 46,
+   "median_comparison": 5.064765233621192,
+   "median_modified": 3.4467146786306686,
+   "p_mixed_normal_scores": 0.6259348568638115
+  },
+  "current_reported": {
+   "series": 176,
+   "modified": 47,
+   "median_comparison": 8.49252633126656,
+   "median_modified": 3.991300935219689,
+   "p_mixed_normal_scores": 0.14002425074037783
+  },
+  "current_not_reported": {
+   "series": 87,
+   "modified": 27,
+   "median_comparison": 6.8005547226362495,
+   "median_modified": 1.0481630339134873,
+   "p_mixed_normal_scores": 0.0018279658958244157
+  },
+  "three_or_more_later_cycles": {
+   "series": 76,
+   "modified": 23,
+   "median_comparison": 6.724068253415809,
+   "median_modified": 3.991300935219689,
+   "p_mixed_normal_scores": 0.7833899824852735
+  },
+  "measured_capacity_all": {
+   "series": 263,
+   "modified": 74,
+   "median_comparison": 9.303039459736784,
+   "median_modified": 3.844201111425485,
+   "p_mixed_normal_scores": 0.0037713231468818275
+  },
+  "series_with_one_later_cycle": 95,
+  "series_with_two_later_cycles": 92,
+  "interaction_with_log_length_p": 0.00875684420558254,
+  "modifier_with_log_length_as_covariate_p": 0.002131243251105556,
+  "series_of_exactly_400_cycles": 7
+ },
+ "balance": {
+  "series": 125,
+  "share_scale_first_q": [
+   0.8456450883806553,
+   0.968064811219443,
+   1.0375350658111195
+  ],
+  "share_cut_scale_first_q": [
+   0.04152046774096208,
+   0.08492785197554353,
+   0.13941484473551627
+  ],
+  "share_scale_cut_first_q": [
+   0.787172706854127,
+   0.9255244033314403,
+   1.0139232307697905
+  ],
+  "share_cut_cut_first_q": [
+   0.053008026702693965,
+   0.11766511171126917,
+   0.20967691184614598
+  ],
+  "note": "1 - s x = (1 - s) + s (1 - x) (article) or (1 - x) + x (1 - s) (other order)"
+ },
+ "class_U1": {
+  "cells": 49,
+  "publications": 33,
+  "random_intercept": {
+   "difference_mV": 46.90148161626077,
+   "ci95": [
+    14.32786234778819,
+    79.47510088473334
+   ],
+   "p": 0.004771393419060131,
+   "sd_between_publications_mV": 1.3477736356686734
+  },
+  "clustered_by_publication": {
+   "difference_mV": 46.88466872304417,
+   "ci95": [
+    -0.43243689269083774,
+    94.20177433877919
+   ],
+   "p": 0.05213085021495766
+  }
+ },
+ "resistance": {
+  "cells_with_flag": 34,
+  "below_1_ohm_cm2": 26,
+  "from_1_to_40_ohm_cm2": 8,
+  "largest_ohm_cm2": 37.60354489964127,
+  "meeting_all_criteria": 14,
+  "note": "the flag is set when Z lies within 2 % of its range (0-2000 Ohm cm2) from the lower bound, that is below 40 Ohm cm2"
+ },
+ "recovery_test": {
+  "fixed_geometry_surrogate_without_thinnest_cathode": {
+   "cathode_left_out_um": 30.0,
+   "cells": 16,
+   "rms_U1_mV": 4.379454641249562,
+   "rms_U2_mV": 7.5646998914206804,
+   "rms_U3_mV": 13.170815600585348
+  },
+  "loading_only": {
+   "cells_where_the_assumed_f_is_true": 8,
+   "other_cells": 12,
+   "rms_Z_over_true_Z_in_the_other_cells": 0.36647182520509625
+  }
+ }
+}
