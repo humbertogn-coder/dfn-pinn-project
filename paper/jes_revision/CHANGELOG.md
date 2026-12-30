@@ -2,6 +2,45 @@
 
 Only changes that affect a number, a figure, a table or what can be reproduced are listed.
 
+## 1.1.1 — 2026-12-30 (labels and notes in line with the article; no number of the article changed)
+
+Corrected wording
+- Table S31: the first row read "Loading of the model cell rescaled by the fitted u and the fit repeated" (104 cells).
+  The fit is repeated when the fitted u differs from its first estimate by more than about 5% (|ln ratio| > 0.05). The
+  loading of the model cell changes with u only when the loading on the capacity basis is known: 74 of the 104 cells.
+  In the other 30 the loading is assumed (19 without a reported loading, 11 with a sulfur loading and a capacity on
+  another basis), so the repeated fit has the same model cell. The row now reads "Fit repeated after the
+  capacity-scale check" and the note gives the two counts (`a9_review_checks.json`, `deviations.fit_repeated`;
+  columns `loading_source` and `loading_rescaled_with_u` of `a9_cell_checks.csv`).
+- Table S34, note: the correlation of 0.96 between s and the relative capacity uses the last accepted cycle of each of
+  the 273 series (`report/explore/tables/cycling_last_cycle.csv`), not every accepted cycle. The note also says that
+  the values at five times the lowest current are interpolated in the logarithm of the current ratio and that cycling
+  curves are grouped by current when it is reported.
+- Table S20, note, and the message of the flag `Z_CC_zero` in `src/dfn_pinn/lispan/two_curve.py`: "resistance at zero"
+  became "resistance near its lower bound". The flag covers the lowest 2% of the range (below 40 Ω cm²; the largest
+  flagged value among the cells that meet all criteria is 37.6 Ω cm²). The stored fits keep the earlier message.
+- Figure S8b: the groups of test length are labeled 20–59, 60–149, 150–399 and ≥ 400 cycles, as in Table S26, and the
+  counts under the axis are labeled "comparison group / modified". The data are the same.
+
+Added checks
+- `analysis/a9_review_checks.py`, comparison with interpolation between the fitted curves (Table S33): the script now
+  applies the time window of the surrogate explicitly and counts the points that it removes
+  (`baseline.time_window`). None of the 14,231 compared points lies beyond the window (five predictions have points
+  beyond it, all outside the capacity range of the two fitted curves), and the error stored by the fitting script is
+  reproduced for the 212 predictions. Table S33 is unchanged. New columns in `a9_prediction_baseline.csv`:
+  `points_compared`, `share_of_points_in_time_window`, `points_beyond_time_window_left_out`.
+
+Companion files
+- `companion/publications.csv`: two DOIs that the database snapshot holds cut short were completed
+  (`2002_NR_409520020705`, `2019_Liu_1016`). The corrections are in `companion/doi_corrections.csv` and are applied by
+  `make_si_tables.py` only while the snapshot holds the cut value.
+
+Release
+- `zenodo/make_packages.py --finalize ... --split-mib N` stores the code archive as parts of at most N MiB and writes
+  the instructions to join them into the README of the deposit.
+- Release 1.1.0 was tagged in the repository and not deposited on Zenodo; the deposit 10.5281/zenodo.25772401 is
+  release 1.1.1.
+
 ## 1.1.0 — 2026-12-29 (revision after internal review, before submission)
 
 Corrected data

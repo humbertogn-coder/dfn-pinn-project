@@ -2,10 +2,12 @@
 """Build the files of the Zenodo deposit that are not in the Git repository.
 
     python paper/jes_revision/zenodo/make_packages.py [--out zenodo_packages] [--restricted] [--code]
-    python paper/jes_revision/zenodo/make_packages.py --finalize <folder with the public files> --tag lispan-jes-v1.1.0
+    python paper/jes_revision/zenodo/make_packages.py --finalize <folder with the public files> --tag lispan-jes-v1.1.1 [--split-mib 20]
 
 The second form needs only Git: it adds the code archive of the tagged commit to a folder of public files written
-earlier, writes the commit into README.md and PUBLIC_MANIFEST.json and rewrites SHA256SUMS.
+earlier, writes the commit into README.md and PUBLIC_MANIFEST.json and rewrites SHA256SUMS.  With --split-mib N the
+code archive is written as parts of at most N MiB (LiSPAN_code_and_results.zip.001, .002, ...), for uploads that fail
+with one large file; README.md then explains how to join them and gives the checksum of the joined file.
 
 Public packages (written to <out>/public/):
     LiSPAN_weights.zip                trained surrogates: best.pt, metrics, configuration and training history of the four
@@ -37,6 +39,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -137,7 +140,25 @@ def write_sums(folder: Path):
     (folder / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
 
 
-def finalize(folder: Path, tag):
+CODE = "LiSPAN_code_and_results.zip"
+
+
+def split_section(n, size, digest, mib):
+    """Text added to README.md of the deposit when the code archive is stored in parts."""
+    parts = [f"{CODE}.{k:03d}" for k in range(1, n + 1)]
+    return (f"## The code archive is stored in {n} parts\n\n"
+            f"`{CODE}` ({size:,d} bytes) is stored in this record as {n} parts of at most {mib} MiB,\n"
+            f"`{parts[0]}` to `{parts[-1]}`. Download all parts into one folder and join them before unzipping:\n\n"
+            "```bash\n# Linux and macOS\n"
+            f"cat {CODE}.??? > {CODE}\n```\n\n"
+            "```bat\nrem Windows (Command Prompt)\n"
+            f"copy /b {'+'.join(parts)} {CODE}\n```\n\n"
+            "The joined file is the archive that `git archive` writes for the tagged commit. Its SHA-256 checksum is\n"
+            f"`{digest}`. `SHA256SUMS` lists the parts. Programs that read split archives\n"
+            "(7-Zip, for example) can also open the file ending in `.001` directly.\n\n")
+
+
+def finalize(folder: Path, tag, split_mib=0):
     """Add the code archive of the tagged commit to a folder of public files and record the commit."""
     if not tag:
         raise SystemExit("--finalize needs --tag")
@@ -148,13 +169,27 @@ def finalize(folder: Path, tag):
     if r.returncode:
         raise SystemExit(f"tag {tag} not found: create it first (git tag -a {tag} -m ...)")
     commit = r.stdout.strip()
-    subprocess.run(["git", "-C", str(REPO), *LF, "archive", "--format=zip", "--prefix=dfn-pinn-project/", "-o",
-                    str(folder / "LiSPAN_code_and_results.zip"), tag], check=True)
-    with zipfile.ZipFile(folder / "LiSPAN_code_and_results.zip") as z:
-        names = z.namelist()
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["git", "-C", str(REPO), *LF, "archive", "--format=zip", "--prefix=dfn-pinn-project/", "-o",
+                        str(Path(tmp) / CODE), tag], check=True)
+        with zipfile.ZipFile(Path(tmp) / CODE) as z:
+            names = z.namelist()
+        data = (Path(tmp) / CODE).read_bytes()
     left = [n for n in names if n.split("/", 1)[-1].startswith(EXCLUDED_FROM_ARCHIVE)]
     if left:
         raise SystemExit("the code archive contains paths that .gitattributes should exclude: " + ", ".join(left[:5]))
+    # an earlier run may have left the archive in the other form (whole or in parts)
+    for old in [folder / CODE, *sorted(folder.glob(CODE + ".[0-9][0-9][0-9]"))]:
+        if old.exists():
+            old.unlink()
+    parts = []
+    if split_mib:
+        step = split_mib * 1024 * 1024
+        for k, i in enumerate(range(0, len(data), step), 1):
+            parts.append(f"{CODE}.{k:03d}")
+            (folder / parts[-1]).write_bytes(data[i:i + step])
+    else:
+        (folder / CODE).write_bytes(data)
     # the documents of the deposit are those of the tagged commit
     for src, name in DOCUMENTS:
         r = subprocess.run(["git", "-C", str(REPO), *LF, "show", f"{tag}:{src}"], capture_output=True)
@@ -165,9 +200,16 @@ def finalize(folder: Path, tag):
             text = text.replace("{{COMMIT}}", commit).replace("{{TAG}}", tag)
             if "DOI to be added" in text:
                 print("NOTE: README.md still says 'DOI to be added' (zenodo/set_doi.py was not run before the commit)")
+            if parts:
+                if text.count("## Files\n") != 1:
+                    raise SystemExit("README_DEPOSIT.md: the heading '## Files' was expected once")
+                text = text.replace("## Files\n", split_section(len(parts), len(data), sha(data), split_mib) + "## Files\n")
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
     manifest = json.loads((folder / "PUBLIC_MANIFEST.json").read_text(encoding="utf-8"))
-    manifest["git"] = {"commit": commit, "tag": tag, "code_archive": "LiSPAN_code_and_results.zip", "files_in_code_archive": len(names)}
+    manifest["git"] = {"commit": commit, "tag": tag, "code_archive": CODE, "files_in_code_archive": len(names),
+                       "code_archive_bytes": len(data), "code_archive_sha256": sha(data)}
+    if parts:
+        manifest["git"]["code_archive_parts"] = parts
     (folder / "PUBLIC_MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
     write_sums(folder)
     print(f"commit {commit} ({tag}); {len(names)} entries in the code archive")
@@ -184,9 +226,13 @@ def main():
     ap.add_argument("--code", action="store_true", help="also write LiSPAN_code_and_results.zip with `git archive` of HEAD")
     ap.add_argument("--finalize", metavar="FOLDER", help="add the code archive of --tag to FOLDER and rewrite README.md, the manifest and SHA256SUMS")
     ap.add_argument("--tag", help="tag of the release (with --finalize)")
+    ap.add_argument("--split-mib", type=int, default=0, metavar="N",
+                    help="with --finalize: store the code archive as parts of at most N MiB (0: one file)")
     a = ap.parse_args()
+    if a.split_mib < 0 or (a.split_mib and not a.finalize):
+        raise SystemExit("--split-mib needs --finalize and a positive size")
     if a.finalize:
-        return finalize(Path(a.finalize), a.tag)
+        return finalize(Path(a.finalize), a.tag, a.split_mib)
     out = Path(a.out)
     pub = out / "public"
     pub.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@
 > **Li–SPAN article (December 2026).** The analysis, frozen results, figures and tables of *Rate Capability and Capacity
 > Fade in Li–SPAN Batteries: Physics-Informed Modeling and Curve Registration* (C. H. Guerrero Navarro, J. Tran and
 > P. B. Balbuena, submitted to the Journal of The Electrochemical Society) are in
-> [`paper/jes_revision/`](paper/jes_revision/README.md); release tag `lispan-jes-v1.1.0`. The trained networks and the
+> [`paper/jes_revision/`](paper/jes_revision/README.md); release tag `lispan-jes-v1.1.1`. The trained networks and the
 > stored fits are in the archived deposit on Zenodo (https://doi.org/10.5281/zenodo.25772401). To cite, see [`CITATION.cff`](CITATION.cff).
 > Code: MIT ([`LICENSE`](LICENSE)); results, figures and weights: CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)).
 

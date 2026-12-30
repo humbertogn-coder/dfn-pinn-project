@@ -59,7 +59,7 @@ top-level keys; their nested keys carry descriptive names. `RESULTS_MAP.md` says
 | `a6_unique_cell_checks.json` | | checks with one row per cell: voltage gaps, fitted Z against the charge-branch slope, first cycle |
 | `a7_flag_sensitivity.json` | | model-based results with and without flagged fits |
 | `a8_method_comparison.json`, `.csv` | 118 later cycles | registration against the cycle fits of the continuum model; see below |
-| `a9_review_checks.json` | | checks added in version 1.1.0: `deviations`, `capacity`, `baseline`, `rate_share`, `modifier`, `balance`, `class_U1`, `resistance`, `recovery_test` (Tables S31–S35 and notes of Tables S7 and S10) |
+| `a9_review_checks.json` | | checks added in version 1.1.0 (`deviations.fit_repeated` and `baseline.time_window` in 1.1.1): `deviations`, `capacity`, `baseline`, `rate_share`, `modifier`, `balance`, `class_U1`, `resistance`, `recovery_test` (Tables S31–S35 and notes of Tables S7 and S10) |
 | `a9_cell_checks.csv` | 128 eligible cells | see below |
 | `a9_prediction_baseline.csv` | 212 scored predictions | see below |
 | `a10_fixed_cathode_control.json` | | 20 simulated cells fitted with the geometry-dependent surrogate and a cathode fixed at 100 µm, f = 1, and with the true geometry: r.m.s. errors (`rms_*`) and one record per cell (`cells`) |
@@ -158,8 +158,13 @@ its tests were pooled. `fitted_curves_from_different_tests`: the two fitted curv
 fitted curve carries the label cycle 1. `current_basis_note`: note of the fitting script on the basis of the current.
 `mass_basis_unknown`: the mass basis of the capacity is not stated. `separator_not_polyolefin`: a separator other
 than a polyolefin is reported. `data_beyond_time_window`: flag of Table S7. `geometry_refitted_with_u`: the fit was
-repeated with the loading rescaled by the fitted u. `thickness_reported_um`, `thickness_used_um`, `f_used`: cathode of
-the model cell. `Z_ohm_cm2`, `flag_resistance_at_lower_bound`: fitted resistance and its flag. `currents_in_test`,
+repeated because the fitted u differed from its first estimate by more than about 5%. `loading_source`: how the
+loading of the model cell was set (`w_S x loading (data basis)`: u times the loading on the capacity basis;
+`typical utilization x loading_S`: sulfur loading with a capacity on another basis; `prior (no loading)`: no loading
+reported). `loading_rescaled_with_u`: the fit was repeated and the loading of the model cell changed with u (first
+source only). `thickness_reported_um`, `thickness_used_um`, `f_used`: cathode of
+the model cell. `Z_ohm_cm2`, `flag_resistance_at_lower_bound`: fitted resistance and its flag (`Z_CC_zero` of the fitting tool:
+within 2% of the range of Z from its lower bound, that is, below 40 Ω cm²). `currents_in_test`,
 `held_out_currents`, `scored_predictions`: currents of the test, currents not fitted, predictions with an error.
 `i_slow_A_g`, `i_fast_A_g`: the two fitted specific currents (mass basis of the source). `q_end_measured_*`: last
 fitted point divided by 0.90 (mAh g⁻¹, basis of the source); `q_end_solver_*`: end capacity of the finite-volume solver
@@ -173,12 +178,16 @@ extrapolation in the current. `share_of_points_compared`: share of the points of
 reached by both fitted curves. `rmse_model_all_points_mV`: error of the model over all scored points (Figure 4b).
 `rmse_model_mV`, `rmse_linear_in_current_mV`, `rmse_linear_in_log_current_mV`: errors on the compared points of the
 model and of the voltage interpolated or extrapolated at equal capacity between the two fitted experimental curves.
+`points_compared`: number of compared points. `share_of_points_in_time_window`: share of the points of the predicted
+curve inside the time window of the surrogate (`coverage` of the stored fit). `points_beyond_time_window_left_out`:
+points inside both fitted curves and beyond the window, which are not compared (none in this release).
 
 ## `companion/`
 
 | File | Content |
 | --- | --- |
 | `publications.csv` | 297 publications: identifier, DOI, year, first author, journal |
+| `doi_corrections.csv` | two DOIs that the database snapshot holds cut short: identifier, value in the database, completed DOI, note |
 | `table_S22_electrolyte_pairs.csv` | Table S22 with identifiers, electrolytes, flags and unrounded values |
 | `table_S25_contrasts_full.csv` | all 19 contrasts; p-values of the mixed model on normal scores, of the Mann–Whitney test on publication medians, of the permutation between publications and of the Mann–Whitney test on series |
 | `table_S28_modifier_pairs.csv` | Table S28 with identifiers, tests, currents, mass bases and unrounded differences (percentage points; mV) |

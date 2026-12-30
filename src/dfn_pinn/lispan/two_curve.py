@@ -401,8 +401,10 @@ class TwoCurveFit:
             at_lo, at_hi = x[j] - self.lo[j] < EDGE * width, self.hi[j] - x[j] < EDGE * width
             if n == "Z_CC":
                 if at_lo:
-                    flags.append({"flag": "Z_CC_zero", "level": "info", "msg": "contact resistance at its lower "
-                                  "bound 0 (the data ask for no extra ohmic drop)"})
+                    # the flag covers the lowest EDGE (2 %) of the range of Z_CC, not only the value 0; fits stored before
+                    # release 1.1.1 carry the earlier wording of the message ("at its lower bound 0")
+                    flags.append({"flag": "Z_CC_zero", "level": "info", "msg": f"contact resistance within {100 * EDGE:.0f} % of its "
+                                  "range from the lower bound 0 (the data ask for little or no extra ohmic drop)"})
                 elif at_hi:
                     flags.append({"flag": "box_edge", "level": "warn", "param": n, "msg": f"Z_CC at {self.z_max} Ohm m2"})
             elif n == "w_S" and (at_lo or at_hi):

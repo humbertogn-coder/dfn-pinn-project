@@ -125,11 +125,17 @@ A10 = jl(RES / "a10_fixed_cathode_control.json") if (RES / "a10_fixed_cathode_co
 FIGS = jl(HERE / "figures" / "figures.json")
 # Identifiers of the publications (DOI, year, first author, journal).  With the database snapshot (SPANDB) the list is
 # written to companion/publications.csv for the publications with extracted data; without it the stored list is read.
+# companion/doi_corrections.csv completes DOIs that are cut short in the snapshot; a correction applies only while the
+# snapshot still holds the value named in its column doi_in_database.
 PAPERS = {}
 sp = __import__("os").environ.get("SPANDB")
 if sp:
     with_data = {r["paper_id"] for r in rows(Path(sp) / "db" / "materials.csv")}
     PAPERS = {r["paper_id"]: r for r in rows(Path(sp) / "db" / "papers.csv") if r["paper_id"] in with_data}
+    if (COMP / "doi_corrections.csv").exists():
+        for r in rows(COMP / "doi_corrections.csv"):
+            if PAPERS.get(r["publication_id"], {}).get("doi") == r["doi_in_database"]:
+                PAPERS[r["publication_id"]]["doi"] = r["doi"]
     companion("publications", ["publication_id", "doi", "year", "first_author", "journal"],
               [(k, r["doi"], r["year"], r["first_author"], r["journal"]) for k, r in sorted(PAPERS.items())])
 elif (COMP / "publications.csv").exists():
@@ -559,7 +565,7 @@ def flag_sensitivity():
                      (f"{sgn(e[0], 0)} ({sgn(e[1], 0)} to {sgn(e[2], 0)}); {peq(e[3])}" if e else "not estimable")))
     table("flag_sensitivity", ["Result", "Cells", "Cells or pairs (publications)", "Estimate (95% interval)"], body,
           f"Flags of the fitting tool among the {F['cells_meeting_all_criteria']} cells that meet all criteria: poorly identified {F['flag_counts_in_these_cells']['poorly_identified']}, "
-          f"parameter at a bound {F['flag_counts_in_these_cells']['box_edge']}, resistance at zero {F['flag_counts_in_these_cells']['Z_CC_zero']}, correlated {F['flag_counts_in_these_cells']['correlated']}, "
+          f"parameter at a bound {F['flag_counts_in_these_cells']['box_edge']}, resistance near its lower bound {F['flag_counts_in_these_cells']['Z_CC_zero']}, correlated {F['flag_counts_in_these_cells']['correlated']}, "
           f"not unique {F['flag_counts_in_these_cells']['non_unique']}, beyond the window {F['flag_counts_in_these_cells']['beyond_window']}, transport load {F['flag_counts_in_these_cells']['transport_load']}, rate at the edge {F['flag_counts_in_these_cells']['rate_edge']}. "
           f"{F['cells_by_selection']['without_poorly_identified_or_box_edge']} cells carry neither of the first two and {F['cells_by_selection']['without_any_flag_except_misfit']} pass the strict screen (no flag other than the misfit flag). "
           "The misfit flag fires above 5 mV in every fit and is not a criterion. Figure 6a uses measured voltages and no fitted parameter.")
@@ -571,7 +577,7 @@ def review_checks():
         print("review checks: a9_review_checks.json not found, Tables S31-S35 kept as stored")
         return
     d = A9["deviations"]
-    lab = [("geometry_refitted_with_u", "Loading of the model cell rescaled by the fitted u and the fit repeated"),
+    lab = [("geometry_refitted_with_u", "Fit repeated after the capacity-scale check"),
            ("data_beyond_time_window", "Fitted data beyond the time window of the surrogate"),
            ("pooled_tests", "Rate curves pooled from several tests of the cell"),
            ("fitted_curves_from_different_tests", "of these, the two fitted curves come from different tests"),
@@ -585,10 +591,13 @@ def review_checks():
     body += [("All eligible cells", a["eligible"], a["calibration_compatible"], a["all_criteria"], a["interpolation_tested"]),
              ("Without pooled tests, geometry at a limit and cycle-1 curves", w["eligible"], w["calibration_compatible"], w["all_criteria"], w["interpolation_tested"])]
     ta, tw, th, ho = a["loading_trend"], w["loading_trend"], d["thickness"], d["held_out_currents"]
+    fr = d["fit_repeated"]
     la = d["loading_and_surrogate_accuracy"]
     hl, tl, tn = la["highest_loading_group"], la["trend_theta_le_0.006"], la["trend_without_solver_check"]
     table("deviations", ["Property of the fit", "Cells (of 128)", "Calibration-compatible", "All criteria", "Of these, interpolation tested"], body,
-          f"A cell can appear in several rows. Odds ratio of meeting all criteria per e-fold of sulfur loading: {ta['odds_ratio_per_efold']:.2f} "
+          f"A cell can appear in several rows. The fit is repeated when the fitted u differs from its first estimate by more than about 5%: "
+          f"in {fr['loading_rescaled_with_u']} of the {fr['cells']} cells the loading of the model cell is the loading on the capacity basis multiplied by u and changes with it, "
+          f"and in {fr['loading_assumed_same_geometry']} cells the loading is assumed, so the model cell is the same in the repeated fit. Odds ratio of meeting all criteria per e-fold of sulfur loading: {ta['odds_ratio_per_efold']:.2f} "
           f"({ta['ci95'][0]:.2f}–{ta['ci95'][1]:.2f}, {peq(ta['p'])}; {ta['cells']} cells) for all cells and {tw['odds_ratio_per_efold']:.2f} "
           f"({tw['ci95'][0]:.2f}–{tw['ci95'][1]:.2f}, {peq(tw['p'])}; {tw['cells']} cells) without the {w['cells_left_out']} cells of the last row. "
           f"A reported thickness is kept in {th['kept']} of {th['reported']} cells and changed in {th['recalculated']}, where f or the thickness is at a limit of the trained range. "
@@ -634,11 +643,11 @@ def review_checks():
              ("Cycling series, cut-off term taken first", "≥ 10%", f"{bl['series']} series", f"{bl['share_scale_cut_first_q'][1]:.2f} ({bl['share_scale_cut_first_q'][0]:.2f}–{bl['share_scale_cut_first_q'][2]:.2f})")]
     x5 = r["5x"]
     table("rate_share", ["Curves compared", "Relative capacity loss", "n", "Share of the loss in the capacity scale, (1 − s)/F_obs, median"], body,
-          f"In a rate test each curve is registered on the curve at the lowest current of the same test, without a limit on the misfit; in cycling the reference is an earlier cycle at the same current. "
+          f"In a rate test each curve is registered on the curve at the lowest current of the same test, without a limit on the misfit; in cycling the curves of a cell and test are grouped by current when it is reported and the reference is an earlier cycle of the group. "
           f"Intervals of the rate tests are 95% intervals from resampling publications; for the last row the quartiles are given. At five times the lowest current {x5['cells']} cells from "
-          f"{x5['publications']} publications have a curve: median relative capacity {x5['median_relative_capacity']:.2f}, median scale {x5['median_capacity_scale']:.2f}, scale below 0.90 in "
+          f"{x5['publications']} publications cover this ratio, with relative capacity and scale interpolated linearly in the logarithm of the current ratio when needed: median relative capacity {x5['median_relative_capacity']:.2f}, median scale {x5['median_capacity_scale']:.2f}, scale below 0.90 in "
           f"{x5['scale_below_0.90']} cells, largest scale {x5['largest_scale']:.2f}. The balance 1 − s x can be written as (1 − s) + s (1 − x), as in the article, or as (1 − x) + x (1 − s); "
-          f"the last row uses the second form, in which the cut-off term has a median share of {bl['share_cut_cut_first_q'][1]:.2f}. Over the accepted later cycles of the {cy['pearson_scale_vs_relative_capacity']['series']} "
+          f"the last row uses the second form, in which the cut-off term has a median share of {bl['share_cut_cut_first_q'][1]:.2f}. Using the last accepted cycle of each of the {cy['pearson_scale_vs_relative_capacity']['series']} "
           f"series, the Pearson correlation between s and the relative capacity is {cy['pearson_scale_vs_relative_capacity']['r']:.2f}.", cap=40)
     m = A9["modifier"]
     body = []

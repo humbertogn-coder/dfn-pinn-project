@@ -1435,12 +1435,12 @@
  ],
  "checked_against": {
   "manuscript": {
-   "file": "LiSPAN_JES_manuscript_2_clean.docx",
-   "sha256": "e25e42e0965229d7ae6d91ef67102b1d8a063de2c5415389c8021ea6726889eb"
+   "file": "LiSPAN_JES_Revision_MS_2.docx",
+   "sha256": "3ac4a52ebab02d0cfdf60758b4dc9d72db38e87d1b19c9cc1a3fdb6b43510d8d"
   },
   "si": {
-   "file": "LiSPAN_JES_SI_2_clean.docx",
-   "sha256": "74cfc91f8235848f748f328e7394f4f0c34575debd8aa2028c12f732a6599f0d"
+   "file": "LiSPAN_JES_Revision_SI_2.docx",
+   "sha256": "8a25d59e3fe4deb028e740a16c9b1e5b16b8062ebf475dfc7de67044ae701cd7"
   }
  },
  "missing": []

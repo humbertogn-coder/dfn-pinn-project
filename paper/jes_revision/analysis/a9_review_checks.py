@@ -12,10 +12,12 @@ the results of a1-a3, and writes
 Parts
   1 deviations   cells in which the choice of curves or of the geometry departs from the plain rule (pooled tests, fitted
                  curves from different tests, geometry set to a limit, a fitted curve labeled cycle 1, mass basis unknown,
-                 separator that is not a polyolefin, data beyond the time window) and the counts without them
+                 separator that is not a polyolefin, data beyond the time window) and the counts without them;
+                 `fit_repeated` separates the repeated fits in which the loading of the model cell changes with u
   2 capacity     end capacity of the two fitted curves, measured and computed by the finite-volume solver
   3 baseline     error of the predictions against a linear interpolation (or extrapolation) in the current between the
-                 two fitted curves at equal capacity, on the same points
+                 two fitted curves at equal capacity, on the same points (inside both fitted curves and inside the time
+                 window of the surrogate; `time_window` counts the points that the window removes)
   4 rate_share   share of the capacity lost with the current that the capacity scale accounts for, (1 - s) / (1 - q)
   5 modifier     contrast of the capacity-scale loss by length of the test, with the interaction
   6 balance      capacity balance with the other order of the two terms
@@ -101,6 +103,10 @@ def cells_and_predictions():
             "separator_not_polyolefin": "separator_not_polyolefin" in g.get("notes", []),
             "data_beyond_time_window": "beyond_window" in flags,
             "geometry_refitted_with_u": int(g.get("iterations", 1)) > 1,
+            # the repeated fit changes the model cell only when the loading on the capacity basis is known (m_eq = u x loading);
+            # with an assumed loading the geometry is the same and the repeat only restarts the search
+            "loading_source": g["loading_source"],
+            "loading_rescaled_with_u": int(g.get("iterations", 1)) > 1 and g["loading_source"].startswith("w_S"),
             "thickness_reported_um": g["reported"].get("thickness_um"), "thickness_used_um": g["L_cat_um"], "f_used": g["f"],
             "Z_ohm_cm2": 1e4 * f["params"]["Z_CC"], "flag_resistance_at_lower_bound": "Z_CC_zero" in flags,
             "currents_in_test": int(d["n_currents"]), "held_out_currents": int(d["n_currents"]) - 2, "scored_predictions": len(scored),
@@ -112,14 +118,21 @@ def cells_and_predictions():
         i1, i2 = c1["i_sp"], c2["i_sp"]
         for p in scored:
             q, vd, vm, i = np.asarray(p["q"], float), np.asarray(p["V_data"], float), np.asarray(p["V"], float), p["i_sp"]
-            ok = (q >= max(q1[0], q2[0])) & (q <= min(q1[-1], q2[-1])) & np.isfinite(vm)
+            # time window of the surrogate: the fitting script scores the leading points with t / t_end <= 1 and stores their
+            # share as `coverage` (time grows with capacity, so these are the first points); the stored error is reproduced
+            inside = np.arange(len(q)) < int(round(p["coverage"] * len(q)))
+            assert abs(1e3 * float(np.sqrt(np.mean((vm[inside] - vd[inside]) ** 2))) - p["rms_mV"]) < 1e-6 * max(1.0, p["rms_mV"]), (c, i)
+            common = (q >= max(q1[0], q2[0])) & (q <= min(q1[-1], q2[-1])) & np.isfinite(vm)
+            ok = common & inside
             if ok.sum() < 10:
                 continue
             a, b = np.interp(q[ok], q1, v1), np.interp(q[ok], q2, v2)
             w, wl = (i - i1) / (i2 - i1), (np.log(i) - np.log(i1)) / (np.log(i2) - np.log(i1))
             rm = lambda v: 1e3 * float(np.sqrt(np.mean((v - vd[ok]) ** 2)))   # noqa: E731
             preds.append({"cell": c, "current_A_g": i, "kind": "interpolation" if p.get("between") else "extrapolation",
-                          "share_of_points_compared": float(ok.mean()), "rmse_model_all_points_mV": p["rms_mV"],
+                          "share_of_points_compared": float(ok.mean()), "points_compared": int(ok.sum()),
+                          "share_of_points_in_time_window": float(inside.mean()),
+                          "points_beyond_time_window_left_out": int((common & ~inside).sum()), "rmse_model_all_points_mV": p["rms_mV"],
                           "rmse_model_mV": rm(vm[ok]), "rmse_linear_in_current_mV": rm(a + w * (b - a)),
                           "rmse_linear_in_log_current_mV": rm(a + wl * (b - a))})
     C = pd.DataFrame(rows).merge(R[["cell", "paper", "good", "described", "n_between", "between_max", "loading_S_mg_cm2", "w_S", "fv_net", "theta_max"]], on="cell")
@@ -134,6 +147,13 @@ def deviations(C):
     interp = C.described & (C.n_between > 0)
     out = {"categories": {k: {"cells": int(C[k].sum()), "calibration_compatible": int((C[k] & C.good).sum()),
                                "all_criteria": int((C[k] & C.described).sum()), "interpolation_tested": int((C[k] & interp).sum())} for k in cats}}
+    rf = C[C.geometry_refitted_with_u]
+    out["fit_repeated"] = {"cells": int(len(rf)), "loading_rescaled_with_u": int(rf.loading_rescaled_with_u.sum()),
+                           "loading_assumed_same_geometry": int((~rf.loading_rescaled_with_u).sum()),
+                           "by_loading_source": {str(k): int(v) for k, v in rf.loading_source.value_counts().items()},
+                           "without_reported_sulfur_loading": int(rf.loading_S_mg_cm2.isna().sum()),
+                           "note": "the fit is repeated when |ln(u fitted / u initial)| > 0.05; the model cell changes only when the "
+                                   "loading on the capacity basis is known"}
     th = C.thickness_reported_um.notna()
     out["thickness"] = {"reported": int(th.sum()), "kept": int((th & (np.abs(C.thickness_used_um - C.thickness_reported_um) < 0.5)).sum()),
                         "recalculated": int((th & (np.abs(C.thickness_used_um - C.thickness_reported_um) >= 0.5)).sum()),
@@ -192,7 +212,10 @@ def capacity(C):
 
 def baseline(P, C):
     acc, good = set(C.cell[C.described]), set(C.cell[C.good])
-    out = {"note": "same points for the three predictors: capacities inside both fitted curves"}
+    out = {"note": "same points for the three predictors: capacities inside both fitted curves and inside the time window of the surrogate",
+           "time_window": {"scored_predictions": int(len(P)), "points_compared": int(P.points_compared.sum()),
+                           "predictions_with_points_beyond_the_window": int((P.share_of_points_in_time_window < 1).sum()),
+                           "points_beyond_the_window_left_out": int(P.points_beyond_time_window_left_out.sum())}}
     for kind in ("interpolation", "extrapolation"):
         for name, d in (("all", P[P.kind == kind]), ("cells_meeting_all_criteria", P[(P.kind == kind) & P.cell.isin(acc)])):
             if not len(d):

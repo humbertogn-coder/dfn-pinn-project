@@ -3,8 +3,8 @@ message: "If you use this code or these results, please cite the article and the
 title: "Code and results for 'Rate Capability and Capacity Fade in Li-SPAN Batteries: Physics-Informed Modeling and Curve Registration'"
 type: software
 doi: "10.5281/zenodo.25772401"
-version: 1.1.0
-date-released: "2026-12-29"
+version: 1.1.1
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/humbertogn-coder/dfn-pinn-project"
 authors:

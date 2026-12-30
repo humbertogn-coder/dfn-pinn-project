@@ -271,8 +271,8 @@ def figS8():
     x = np.arange(len(bs))
     axs[1].plot(x, [b["median_unmodified"] for b in bs], "s-", color=GREY, ms=4, label="not reported or unmodified")
     axs[1].plot(x, [b["median_modified"] for b in bs], "^-", color=BLUE, ms=4.5, label="modified")
-    axs[1].set_xticks(x, [f"{l}\n{b['n'] - b['n_modified']} / {b['n_modified']}" for l, b in zip(["20–60", "60–150", "150–400", "> 400"], bs)])
-    axs[1].set_xlabel("test length after the reference (cycles)\nseries: not modified / modified")
+    axs[1].set_xticks(x, [f"{l}\n{b['n'] - b['n_modified']} / {b['n_modified']}" for l, b in zip(["20–59", "60–149", "150–399", "≥ 400"], bs)])
+    axs[1].set_xlabel("test length after the reference (cycles)\nseries: comparison group / modified")
     axs[1].set_ylabel("median capacity-scale loss\n(% of s per 100 cycles)"); axs[1].set_ylim(0, 15); axs[1].legend(loc="upper right", borderaxespad=0.0)
     panel(axs[0], "a", x=-0.12); panel(axs[1], "b", x=-0.14)
     LOG["figS8"] = {"horizon": out, "by_span": bs}

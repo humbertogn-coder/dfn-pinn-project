@@ -50,6 +50,18 @@
     "interpolation_tested": 31
    }
   },
+  "fit_repeated": {
+   "cells": 104,
+   "loading_rescaled_with_u": 74,
+   "loading_assumed_same_geometry": 30,
+   "by_loading_source": {
+    "w_S x loading (data basis)": 74,
+    "prior (no loading)": 19,
+    "typical utilization x loading_S": 11
+   },
+   "without_reported_sulfur_loading": 26,
+   "note": "the fit is repeated when |ln(u fitted / u initial)| > 0.05; the model cell changes only when the loading on the capacity basis is known"
+  },
   "thickness": {
    "reported": 14,
    "kept": 5,
@@ -170,7 +182,13 @@
   }
  },
  "baseline": {
-  "note": "same points for the three predictors: capacities inside both fitted curves",
+  "note": "same points for the three predictors: capacities inside both fitted curves and inside the time window of the surrogate",
+  "time_window": {
+   "scored_predictions": 212,
+   "points_compared": 14231,
+   "predictions_with_points_beyond_the_window": 5,
+   "points_beyond_the_window_left_out": 0
+  },
   "interpolation_all": {
    "predictions": 154,
    "cells": 88,

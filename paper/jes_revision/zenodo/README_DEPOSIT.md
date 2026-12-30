@@ -4,7 +4,7 @@ Carlos H. Guerrero Navarro, Joshua Tran and Perla B. Balbuena
 Texas A&M University, College Station, Texas, United States
 Corresponding author: Perla B. Balbuena (balbuena@tamu.edu)
 
-Version 1.1.0 (https://doi.org/10.5281/zenodo.25772401). Code archive: commit `{{COMMIT}}` (tag `{{TAG}}`) of
+Version 1.1.1 (https://doi.org/10.5281/zenodo.25772401). Code archive: commit `{{COMMIT}}` (tag `{{TAG}}`) of
 https://github.com/humbertogn-coder/dfn-pinn-project
 
 This deposit accompanies the article submitted to the Journal of The Electrochemical Society. The article analyses
@@ -13,9 +13,10 @@ methods: fits of a continuum discharge model through a physics-informed neural n
 geometry as input, and the registration of each later discharge curve of a cycling test on a reference curve of the
 same test.
 
-## Changes in version 1.1.0
+## Changes since version 1.0.0
 
-Version 1.1.0 replaces version 1.0.0 (10.5281/zenodo.25518426) and corresponds to the submitted article.
+Version 1.1.1 replaces version 1.0.0 (10.5281/zenodo.25518426) and corresponds to the submitted article. Release 1.1.0
+of the repository (tag `lispan-jes-v1.1.0`) was not deposited; its changes are the first three items below.
 
 - The specific currents of seven fitted cells (four of the 128 eligible cells) had been converted to another mass
   basis although they were already on the basis of the capacity. The cells were refitted. The counts of the selection
@@ -24,6 +25,11 @@ Version 1.1.0 replaces version 1.0.0 (10.5281/zenodo.25518426) and corresponds t
 - New checks: `analysis/a9_review_checks.py` and `analysis/a10_fixed_cathode_control.py` (Tables S31–S35 and a control
   row in Table S10).
 - Corrections of this file and of `DATA_DICTIONARY.md`; `SHA256SUMS` lists every file of the deposit.
+- Release 1.1.1 changes no number of the article. It brings the labels of Figure S8 and the notes of Tables S20, S31
+  and S34 in line with the Supporting Information, completes two DOIs in `companion/publications.csv`
+  (`companion/doi_corrections.csv`), and records in `a9_review_checks.json` that the comparison of Table S33 uses only
+  points inside the time window of the surrogate and in how many of the repeated fits the loading of the model cell
+  changes.
 
 ## Files
 
